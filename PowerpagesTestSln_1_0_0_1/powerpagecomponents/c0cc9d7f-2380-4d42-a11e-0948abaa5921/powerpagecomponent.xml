@@ -1,0 +1,11 @@
+<powerpagecomponent powerpagecomponentid="c0cc9d7f-2380-4d42-a11e-0948abaa5921">
+  <content>{"importsequencenumber":5}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Authentication/OpenAuth/Microsoft/ClientSecret</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>57897624-dc97-4917-a334-b3d8f0fadbc6</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

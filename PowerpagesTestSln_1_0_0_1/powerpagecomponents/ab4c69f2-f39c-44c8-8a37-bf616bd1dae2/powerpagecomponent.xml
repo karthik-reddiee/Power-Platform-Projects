@@ -1,0 +1,11 @@
+<powerpagecomponent powerpagecomponentid="ab4c69f2-f39c-44c8-8a37-bf616bd1dae2">
+  <content>{"importsequencenumber":5}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Authentication/OpenAuth/Facebook/AppSecret</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>57897624-dc97-4917-a334-b3d8f0fadbc6</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

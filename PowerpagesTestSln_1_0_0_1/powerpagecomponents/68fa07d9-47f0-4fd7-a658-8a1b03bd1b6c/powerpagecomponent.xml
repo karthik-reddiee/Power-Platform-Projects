@@ -1,0 +1,14 @@
+<powerpagecomponent powerpagecomponentid="68fa07d9-47f0-4fd7-a658-8a1b03bd1b6c">
+  <content>{"display_name":"Site name","value":"Civic Agenda"}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Site name</name>
+  <powerpagecomponenttype>7</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>57897624-dc97-4917-a334-b3d8f0fadbc6</powerpagesiteid>
+  </powerpagesiteid>
+  <powerpagesitelanguageid>
+    <powerpagesitelanguageid>425abff5-0da7-45b6-a8e6-16ade767f1e7</powerpagesitelanguageid>
+  </powerpagesitelanguageid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

@@ -1,0 +1,14 @@
+<powerpagecomponent powerpagecomponentid="46a1a829-390e-4f7d-b043-fdc7ce94867b">
+  <content>{"display_name":"Search/Results Title","value":"Results for {{ request.params.q }}\r\n"}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Search/ResultsTitle</name>
+  <powerpagecomponenttype>7</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>57897624-dc97-4917-a334-b3d8f0fadbc6</powerpagesiteid>
+  </powerpagesiteid>
+  <powerpagesitelanguageid>
+    <powerpagesitelanguageid>425abff5-0da7-45b6-a8e6-16ade767f1e7</powerpagesitelanguageid>
+  </powerpagesitelanguageid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

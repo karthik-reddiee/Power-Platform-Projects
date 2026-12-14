@@ -1,0 +1,14 @@
+<powerpagecomponent powerpagecomponentid="771aadc2-f22f-4af8-a63f-ae71df6c0298">
+  <content>{"display_name":"Search/No Results","value":"No results found.\r\n"}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Search/NoResults</name>
+  <powerpagecomponenttype>7</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>57897624-dc97-4917-a334-b3d8f0fadbc6</powerpagesiteid>
+  </powerpagesiteid>
+  <powerpagesitelanguageid>
+    <powerpagesitelanguageid>425abff5-0da7-45b6-a8e6-16ade767f1e7</powerpagesitelanguageid>
+  </powerpagesitelanguageid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

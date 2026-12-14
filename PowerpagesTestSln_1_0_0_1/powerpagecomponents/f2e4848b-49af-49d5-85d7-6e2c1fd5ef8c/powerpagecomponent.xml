@@ -1,0 +1,27 @@
+<powerpagecomponent powerpagecomponentid="f2e4848b-49af-49d5-85d7-6e2c1fd5ef8c">
+  <content>{"copy":"&lt;div class='row sectionBlockLayout' style='display: flex; flex-wrap: wrap; min-height: 50px; background: var(--portalThemeColor2);'&gt;&lt;/div&gt;\r\n&lt;div class='row sectionBlockLayout' style='display: flex; flex-wrap: wrap; min-height: 50px; background: var(--portalThemeColor6);'&gt;&lt;/div&gt;\r\n&lt;div class='row sectionBlockLayout' style='display: flex; flex-wrap: wrap; text-align: left; min-height: 374px;'&gt;\r\n  &lt;div class='container' style='padding: 0px; display: flex; flex-wrap: wrap;'&gt;\r\n    &lt;div class='col-md-12 columnBlockLayout' style='flex-grow: 1; display: flex; flex-direction: column; min-width: 300px; padding: 16px;'&gt;\r\n      &lt;img src='/Cat-PC.png' alt='' name='Cat-PC.png' style='width: 200px; height: 161px; margin-left: auto; margin-right: auto;'&gt;\r\n      &lt;h2 style='text-align: center; color: var(--portalThemeColor9);'&gt;You don’t have access to this&lt;/h2&gt;\r\n      &lt;p style='text-align: center; color: var(--portalThemeColor8);'&gt;Check your credentials or ask your admin to request access&lt;/p&gt;\r\n    &lt;/div&gt;\r\n  &lt;/div&gt;\r\n&lt;/div&gt;\r\n&lt;div class='row sectionBlockLayout' style='display: flex; flex-wrap: wrap; min-height: 315px; background: var(--portalThemeColor1);'&gt;&lt;/div&gt;\r\n","enablerating":false,"enabletracking":false,"excludefromsearch":true,"hiddenfromsitemap":true,"isroot":false,"pagetemplateid":"f6116c59-af01-4ed4-a1ab-b7c3041821b7","parentpageid":"1caf8470-3030-45f8-b539-27e85f62c03c","partialurl":"access-denied","publishingstateid":"eba515a2-256f-49d2-ba65-58c5dc0f6176","rootwebpageid":"60cfe1f3-2e9c-4a28-807f-a5fa5fb06500","sharedpageconfiguration":false}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Access Denied</name>
+  <powerpagecomponenttype>2</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>57897624-dc97-4917-a334-b3d8f0fadbc6</powerpagesiteid>
+  </powerpagesiteid>
+  <powerpagesitelanguageid>
+    <powerpagesitelanguageid>425abff5-0da7-45b6-a8e6-16ade767f1e7</powerpagesitelanguageid>
+  </powerpagesitelanguageid>
+  <searchcontent>&lt;div class='row sectionBlockLayout' style='display: flex; flex-wrap: wrap; min-height: 50px; background: var(--portalThemeColor2);'&gt;&lt;/div&gt;
+&lt;div class='row sectionBlockLayout' style='display: flex; flex-wrap: wrap; min-height: 50px; background: var(--portalThemeColor6);'&gt;&lt;/div&gt;
+&lt;div class='row sectionBlockLayout' style='display: flex; flex-wrap: wrap; text-align: left; min-height: 374px;'&gt;
+  &lt;div class='container' style='padding: 0px; display: flex; flex-wrap: wrap;'&gt;
+    &lt;div class='col-md-12 columnBlockLayout' style='flex-grow: 1; display: flex; flex-direction: column; min-width: 300px; padding: 16px;'&gt;
+      &lt;img src='/Cat-PC.png' alt='' name='Cat-PC.png' style='width: 200px; height: 161px; margin-left: auto; margin-right: auto;'&gt;
+      &lt;h2 style='text-align: center; color: var(--portalThemeColor9);'&gt;You don’t have access to this&lt;/h2&gt;
+      &lt;p style='text-align: center; color: var(--portalThemeColor8);'&gt;Check your credentials or ask your admin to request access&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class='row sectionBlockLayout' style='display: flex; flex-wrap: wrap; min-height: 315px; background: var(--portalThemeColor1);'&gt;&lt;/div&gt;
+Access Denied</searchcontent>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

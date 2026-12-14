@@ -1,0 +1,11 @@
+<powerpagecomponent powerpagecomponentid="b71e559d-ad3a-4f02-88b6-6a38465b4898">
+  <content>{"description":"Enables or disables Azure AD as an external identity provider. By default, it is set to true.","importsequencenumber":3,"value":"true"}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Authentication/Registration/AzureADLoginEnabled</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>57897624-dc97-4917-a334-b3d8f0fadbc6</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

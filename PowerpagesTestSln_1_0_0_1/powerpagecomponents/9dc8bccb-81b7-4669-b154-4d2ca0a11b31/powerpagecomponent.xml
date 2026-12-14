@@ -1,0 +1,11 @@
+<powerpagecomponent powerpagecomponentid="9dc8bccb-81b7-4669-b154-4d2ca0a11b31">
+  <content>{"source":"&lt;ul class='dropdown-menu' role='menu'&gt;\r\n  {% assign ordered_languages = page.languages | order_by: 'name' %}\r\n  {% for language in ordered_languages %}\r\n    &lt;li role='menuitem'&gt;\r\n      &lt;a href='/{{ language.url_substitution | escape }}' title='{{ language.name }}' data-code='{{ language.code }}'&gt;{{ language.name }}&lt;/a&gt;\r\n    &lt;/li&gt;\r\n  {% endfor %}\r\n&lt;/ul&gt;\r\n"}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Languages Dropdown</name>
+  <powerpagecomponenttype>8</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>57897624-dc97-4917-a334-b3d8f0fadbc6</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

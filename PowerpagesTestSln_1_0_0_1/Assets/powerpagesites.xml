@@ -1,0 +1,12 @@
+<powerpagesites>
+  <powerpagesite powerpagesiteid="57897624-dc97-4917-a334-b3d8f0fadbc6">
+    <content>{"defaultlanguage":"425abff5-0da7-45b6-a8e6-16ade767f1e7","footerwebtemplateid":"490c15cd-ab00-4b70-808f-cbb1297cb4ce","headerwebtemplateid":"e32b6cc7-ae54-4fec-8f80-078ae1ae930e","website_language":1033,"defaultbotconsumerid":"0e9163c5-d1ef-f111-84eb-0022480697a8"}</content>
+    <datamodelversion>2.0</datamodelversion>
+    <enhancedauthorization>0</enhancedauthorization>
+    <iscustomizable>1</iscustomizable>
+    <name>Civic Agenda</name>
+    <primarydomainname>civicagenda-bc7e.powerappsportals.com</primarydomainname>
+    <statecode>0</statecode>
+    <statuscode>1</statuscode>
+  </powerpagesite>
+</powerpagesites>

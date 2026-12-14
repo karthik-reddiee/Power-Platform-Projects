@@ -1,0 +1,11 @@
+<powerpagecomponent powerpagecomponentid="4a46c483-af3a-44b2-a61f-80ce0059ef78">
+  <content>{"adx_webpageaccesscontrolrule_webrole":["18b3f297-6a17-4eb0-83f5-487a938bb86f"],"right":1,"webpageid":"1caf8470-3030-45f8-b539-27e85f62c03c"}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Grant Change to Administrators</name>
+  <powerpagecomponenttype>10</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>57897624-dc97-4917-a334-b3d8f0fadbc6</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>
