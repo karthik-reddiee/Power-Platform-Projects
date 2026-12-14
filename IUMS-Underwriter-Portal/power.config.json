@@ -1,0 +1,96 @@
+{
+  "version": "1.0",
+  "appId": "1c7c49c7-315a-482d-b9ff-f8be30fbf93b",
+  "appDisplayName": "IUMS Underwriter Portal",
+  "region": "prod",
+  "appType": "CodeApp",
+  "environmentId": "c3a11860-6317-e2da-89c6-a35845dfcb0d",
+  "description": " ",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "localAppUrl": "http://localhost:3000",
+  "logoPath": "Default",
+  "connectionReferences": {
+    "77264bd1-338b-49c4-9514-8326f288bec0": {
+      "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+      "displayName": "Microsoft Dataverse",
+      "dataSources": [
+        "commondataserviceforapps"
+      ],
+      "authenticationType": "Oauth",
+      "dataSets": {}
+    }
+  },
+  "databaseReferences": {
+    "default.cds": {
+      "dataSources": {
+        "submissions": {
+          "entitySetName": "new_submissionses",
+          "logicalName": "new_submissions",
+          "isHidden": false
+        },
+        "insuredaccounts": {
+          "entitySetName": "new_insuredaccountses",
+          "logicalName": "new_insuredaccounts",
+          "isHidden": false
+        },
+        "brokerages": {
+          "entitySetName": "new_brokerageses",
+          "logicalName": "new_brokerages",
+          "isHidden": false
+        },
+        "brokers": {
+          "entitySetName": "new_brokerses",
+          "logicalName": "new_brokers",
+          "isHidden": false
+        },
+        "airiskassessments": {
+          "entitySetName": "new_airiskassessmentses",
+          "logicalName": "new_airiskassessments",
+          "isHidden": false
+        },
+        "policies": {
+          "entitySetName": "new_policieses",
+          "logicalName": "new_policies",
+          "isHidden": false
+        },
+        "underwriters": {
+          "entitySetName": "new_underwriterses",
+          "logicalName": "new_underwriters",
+          "isHidden": false
+        },
+        "risklocations": {
+          "entitySetName": "new_risklocationses",
+          "logicalName": "new_risklocations",
+          "isHidden": false
+        },
+        "coverages": {
+          "entitySetName": "new_coverageses",
+          "logicalName": "new_coverages",
+          "isHidden": false
+        },
+        "submissioncoverages": {
+          "entitySetName": "new_submissioncoverageses",
+          "logicalName": "new_submissioncoverages",
+          "isHidden": false
+        },
+        "submissiondocuments": {
+          "entitySetName": "new_submissiondocumentses",
+          "logicalName": "new_submissiondocuments",
+          "isHidden": false
+        },
+        "underwritingreviews": {
+          "entitySetName": "new_underwritingreviewses",
+          "logicalName": "new_underwritingreviews",
+          "isHidden": false
+        },
+        "submissionactivities": {
+          "entitySetName": "new_submissionactivitieses",
+          "logicalName": "new_submissionactivities",
+          "isHidden": false
+        }
+      },
+      "environmentVariableName": ""
+    }
+  }
+}
