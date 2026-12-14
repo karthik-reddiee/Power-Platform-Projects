@@ -1,0 +1,328 @@
+{
+  "forms": {
+    "new_purchaserequests": "c3a00acd-7f6d-58f6-a9c9-bce6a9eaeb81",
+    "new_prapproverconfiguration": "035fda3b-cf8b-5d51-991b-c65ecc6d3c4b",
+    "new_prapprovalpolicy": "d97d8ac0-f856-5adb-80fe-e34546ec3555",
+    "new_prapprovalhistory": "2cf54235-edbd-57c2-81aa-af0b9b099dac",
+    "new_prworkflowexecutionlog": "e1c16e33-5eab-56b4-bc7a-c59392c2d100"
+  },
+  "views": {
+    "new_purchaserequests": "47fdd317-432f-507d-bcef-de09a3251494",
+    "new_prapproverconfiguration": "f5f05e92-cc71-55ad-b0d9-f0c4625fd571",
+    "new_prapprovalpolicy": "2b7329ed-bfe9-526f-89a1-5fb77bd1487b",
+    "new_prapprovalhistory": "4fea6c5d-9703-54a3-9285-5195c3129494",
+    "new_prworkflowexecutionlog": "6cd10069-3205-5891-87a3-184f8770c2b2"
+  },
+  "validation": {
+    "@odata.context": "https://org3da143fd.crm.dynamics.com/api/data/v9.2/$metadata#Microsoft.Dynamics.CRM.ValidateAppResponse",
+    "AppValidationResponse": {
+      "ValidationSuccess": true,
+      "ValidationIssueList": [
+        {
+          "ErrorType": "Warning",
+          "Message": null,
+          "DisplayName": "Site Map",
+          "ComponentId": "a3e0d845-bfd6-52dc-ac2c-45f723750d33",
+          "ComponentType": 62,
+          "ComponentSubType": 0,
+          "ParentEntityId": "00000000-0000-0000-0000-000000000000",
+          "ParentEntityName": "",
+          "CRMErrorCode": 0,
+          "RequiredComponents": [
+            {
+              "DisplayName": "PR Approval History",
+              "SchemaName": "new_prapprovalhistory",
+              "ComponentType": 1,
+              "ComponentSubType": 0,
+              "ComponentId": "659eddf4-59e2-f111-84ea-0022480ba974",
+              "ParentEntityId": "00000000-0000-0000-0000-000000000000",
+              "ParentEntityName": null
+            },
+            {
+              "DisplayName": "PR Workflow Execution Log",
+              "SchemaName": "new_prworkflowexecutionlog",
+              "ComponentType": 1,
+              "ComponentSubType": 0,
+              "ComponentId": "36c9c10e-5ae2-f111-84ea-0022480ba974",
+              "ParentEntityId": "00000000-0000-0000-0000-000000000000",
+              "ParentEntityName": null
+            },
+            {
+              "DisplayName": "Purchase Requests",
+              "SchemaName": "new_purchaserequests",
+              "ComponentType": 1,
+              "ComponentSubType": 0,
+              "ComponentId": "b9f3fbf6-d2bf-40d0-ae3d-bfc9145acd89",
+              "ParentEntityId": "00000000-0000-0000-0000-000000000000",
+              "ParentEntityName": null
+            },
+            {
+              "DisplayName": "PR Approval Policy",
+              "SchemaName": "new_prapprovalpolicy",
+              "ComponentType": 1,
+              "ComponentSubType": 0,
+              "ComponentId": "37478bd8-59e2-f111-84ea-0022480ba974",
+              "ParentEntityId": "00000000-0000-0000-0000-000000000000",
+              "ParentEntityName": null
+            },
+            {
+              "DisplayName": "PR Approver Configuration",
+              "SchemaName": "new_prapproverconfiguration",
+              "ComponentType": 1,
+              "ComponentSubType": 0,
+              "ComponentId": "30721baa-59e2-f111-84ea-0022480ba974",
+              "ParentEntityId": "00000000-0000-0000-0000-000000000000",
+              "ParentEntityName": null
+            }
+          ]
+        },
+        {
+          "ErrorType": "Warning",
+          "Message": "App does not reference at least one entity",
+          "DisplayName": null,
+          "ComponentId": "00000000-0000-0000-0000-000000000000",
+          "ComponentType": 0,
+          "ComponentSubType": 0,
+          "ParentEntityId": "00000000-0000-0000-0000-000000000000",
+          "ParentEntityName": null,
+          "CRMErrorCode": -2147155683,
+          "RequiredComponents": []
+        },
+        {
+          "ErrorType": "Warning",
+          "Message": null,
+          "DisplayName": "PR \u2014 PR approvalhistory",
+          "ComponentId": "2cf54235-edbd-57c2-81aa-af0b9b099dac",
+          "ComponentType": 60,
+          "ComponentSubType": 2,
+          "ParentEntityId": "659eddf4-59e2-f111-84ea-0022480ba974",
+          "ParentEntityName": "PR Approval History",
+          "CRMErrorCode": 0,
+          "RequiredComponents": [
+            {
+              "DisplayName": "PR Approval History",
+              "SchemaName": "new_prapprovalhistory",
+              "ComponentType": 1,
+              "ComponentSubType": 0,
+              "ComponentId": "659eddf4-59e2-f111-84ea-0022480ba974",
+              "ParentEntityId": "00000000-0000-0000-0000-000000000000",
+              "ParentEntityName": null
+            }
+          ]
+        },
+        {
+          "ErrorType": "Warning",
+          "Message": null,
+          "DisplayName": "PR \u2014 Purchase Request",
+          "ComponentId": "c3a00acd-7f6d-58f6-a9c9-bce6a9eaeb81",
+          "ComponentType": 60,
+          "ComponentSubType": 2,
+          "ParentEntityId": "b9f3fbf6-d2bf-40d0-ae3d-bfc9145acd89",
+          "ParentEntityName": "Purchase Requests",
+          "CRMErrorCode": 0,
+          "RequiredComponents": [
+            {
+              "DisplayName": "Purchase Requests",
+              "SchemaName": "new_purchaserequests",
+              "ComponentType": 1,
+              "ComponentSubType": 0,
+              "ComponentId": "b9f3fbf6-d2bf-40d0-ae3d-bfc9145acd89",
+              "ParentEntityId": "00000000-0000-0000-0000-000000000000",
+              "ParentEntityName": null
+            }
+          ]
+        },
+        {
+          "ErrorType": "Warning",
+          "Message": null,
+          "DisplayName": "PR \u2014 PR workflowexecutionlog",
+          "ComponentId": "e1c16e33-5eab-56b4-bc7a-c59392c2d100",
+          "ComponentType": 60,
+          "ComponentSubType": 2,
+          "ParentEntityId": "36c9c10e-5ae2-f111-84ea-0022480ba974",
+          "ParentEntityName": "PR Workflow Execution Log",
+          "CRMErrorCode": 0,
+          "RequiredComponents": [
+            {
+              "DisplayName": "PR Workflow Execution Log",
+              "SchemaName": "new_prworkflowexecutionlog",
+              "ComponentType": 1,
+              "ComponentSubType": 0,
+              "ComponentId": "36c9c10e-5ae2-f111-84ea-0022480ba974",
+              "ParentEntityId": "00000000-0000-0000-0000-000000000000",
+              "ParentEntityName": null
+            }
+          ]
+        },
+        {
+          "ErrorType": "Warning",
+          "Message": null,
+          "DisplayName": "PR \u2014 PR approverconfiguration",
+          "ComponentId": "035fda3b-cf8b-5d51-991b-c65ecc6d3c4b",
+          "ComponentType": 60,
+          "ComponentSubType": 2,
+          "ParentEntityId": "30721baa-59e2-f111-84ea-0022480ba974",
+          "ParentEntityName": "PR Approver Configuration",
+          "CRMErrorCode": 0,
+          "RequiredComponents": [
+            {
+              "DisplayName": "PR Approver Configuration",
+              "SchemaName": "new_prapproverconfiguration",
+              "ComponentType": 1,
+              "ComponentSubType": 0,
+              "ComponentId": "30721baa-59e2-f111-84ea-0022480ba974",
+              "ParentEntityId": "00000000-0000-0000-0000-000000000000",
+              "ParentEntityName": null
+            }
+          ]
+        },
+        {
+          "ErrorType": "Warning",
+          "Message": null,
+          "DisplayName": "PR \u2014 PR approvalpolicy",
+          "ComponentId": "d97d8ac0-f856-5adb-80fe-e34546ec3555",
+          "ComponentType": 60,
+          "ComponentSubType": 2,
+          "ParentEntityId": "37478bd8-59e2-f111-84ea-0022480ba974",
+          "ParentEntityName": "PR Approval Policy",
+          "CRMErrorCode": 0,
+          "RequiredComponents": [
+            {
+              "DisplayName": "PR Approval Policy",
+              "SchemaName": "new_prapprovalpolicy",
+              "ComponentType": 1,
+              "ComponentSubType": 0,
+              "ComponentId": "37478bd8-59e2-f111-84ea-0022480ba974",
+              "ParentEntityId": "00000000-0000-0000-0000-000000000000",
+              "ParentEntityName": null
+            }
+          ]
+        },
+        {
+          "ErrorType": "Warning",
+          "Message": null,
+          "DisplayName": "PR \u2014 PR workflowexecutionlog",
+          "ComponentId": "6cd10069-3205-5891-87a3-184f8770c2b2",
+          "ComponentType": 26,
+          "ComponentSubType": 0,
+          "ParentEntityId": "36c9c10e-5ae2-f111-84ea-0022480ba974",
+          "ParentEntityName": "PR Workflow Execution Log",
+          "CRMErrorCode": 0,
+          "RequiredComponents": [
+            {
+              "DisplayName": "PR Workflow Execution Log",
+              "SchemaName": "new_prworkflowexecutionlog",
+              "ComponentType": 1,
+              "ComponentSubType": 0,
+              "ComponentId": "36c9c10e-5ae2-f111-84ea-0022480ba974",
+              "ParentEntityId": "00000000-0000-0000-0000-000000000000",
+              "ParentEntityName": null
+            }
+          ]
+        },
+        {
+          "ErrorType": "Warning",
+          "Message": null,
+          "DisplayName": "PR \u2014 PR approvalhistory",
+          "ComponentId": "4fea6c5d-9703-54a3-9285-5195c3129494",
+          "ComponentType": 26,
+          "ComponentSubType": 0,
+          "ParentEntityId": "659eddf4-59e2-f111-84ea-0022480ba974",
+          "ParentEntityName": "PR Approval History",
+          "CRMErrorCode": 0,
+          "RequiredComponents": [
+            {
+              "DisplayName": "PR Approval History",
+              "SchemaName": "new_prapprovalhistory",
+              "ComponentType": 1,
+              "ComponentSubType": 0,
+              "ComponentId": "659eddf4-59e2-f111-84ea-0022480ba974",
+              "ParentEntityId": "00000000-0000-0000-0000-000000000000",
+              "ParentEntityName": null
+            }
+          ]
+        },
+        {
+          "ErrorType": "Warning",
+          "Message": null,
+          "DisplayName": "PR \u2014 PR approvalpolicy",
+          "ComponentId": "2b7329ed-bfe9-526f-89a1-5fb77bd1487b",
+          "ComponentType": 26,
+          "ComponentSubType": 0,
+          "ParentEntityId": "37478bd8-59e2-f111-84ea-0022480ba974",
+          "ParentEntityName": "PR Approval Policy",
+          "CRMErrorCode": 0,
+          "RequiredComponents": [
+            {
+              "DisplayName": "PR Approval Policy",
+              "SchemaName": "new_prapprovalpolicy",
+              "ComponentType": 1,
+              "ComponentSubType": 0,
+              "ComponentId": "37478bd8-59e2-f111-84ea-0022480ba974",
+              "ParentEntityId": "00000000-0000-0000-0000-000000000000",
+              "ParentEntityName": null
+            }
+          ]
+        },
+        {
+          "ErrorType": "Warning",
+          "Message": null,
+          "DisplayName": "PR \u2014 My Purchase Requests",
+          "ComponentId": "47fdd317-432f-507d-bcef-de09a3251494",
+          "ComponentType": 26,
+          "ComponentSubType": 0,
+          "ParentEntityId": "b9f3fbf6-d2bf-40d0-ae3d-bfc9145acd89",
+          "ParentEntityName": "Purchase Requests",
+          "CRMErrorCode": 0,
+          "RequiredComponents": [
+            {
+              "DisplayName": "Purchase Requests",
+              "SchemaName": "new_purchaserequests",
+              "ComponentType": 1,
+              "ComponentSubType": 0,
+              "ComponentId": "b9f3fbf6-d2bf-40d0-ae3d-bfc9145acd89",
+              "ParentEntityId": "00000000-0000-0000-0000-000000000000",
+              "ParentEntityName": null
+            }
+          ]
+        },
+        {
+          "ErrorType": "Warning",
+          "Message": null,
+          "DisplayName": "PR \u2014 PR approverconfiguration",
+          "ComponentId": "f5f05e92-cc71-55ad-b0d9-f0c4625fd571",
+          "ComponentType": 26,
+          "ComponentSubType": 0,
+          "ParentEntityId": "30721baa-59e2-f111-84ea-0022480ba974",
+          "ParentEntityName": "PR Approver Configuration",
+          "CRMErrorCode": 0,
+          "RequiredComponents": [
+            {
+              "DisplayName": "PR Approver Configuration",
+              "SchemaName": "new_prapproverconfiguration",
+              "ComponentType": 1,
+              "ComponentSubType": 0,
+              "ComponentId": "30721baa-59e2-f111-84ea-0022480ba974",
+              "ParentEntityId": "00000000-0000-0000-0000-000000000000",
+              "ParentEntityName": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "appId": "160588fa-ddcf-5b55-ac4f-c38b329ff6b0",
+  "appUrl": "https://org3da143fd.crm.dynamics.com/main.aspx?appid=160588fa-ddcf-5b55-ac4f-c38b329ff6b0",
+  "publishedVerified": true,
+  "publishedRecord": [
+    {
+      "@odata.etag": "W/\"7698309\"",
+      "appmoduleid": "160588fa-ddcf-5b55-ac4f-c38b329ff6b0",
+      "name": "Purchase Request Management",
+      "publishedon": "2026-11-17T08:15:47Z"
+    }
+  ],
+  "submissionLibrary": "new_pr_submission_form.js",
+  "submissionLibraryId": "f1b8fdcc-863a-5152-9d6f-b04831a0d622",
+  "formEnhancements": "Create-time required fields; INR currency default/validation; Submitted-only choice; field permissions control administrator recovery flag visibility."
+}

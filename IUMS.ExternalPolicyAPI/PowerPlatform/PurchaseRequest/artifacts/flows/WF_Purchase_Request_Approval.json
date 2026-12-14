@@ -1,0 +1,2112 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "name": "shared-commondataser-bcd0053f-f634-48e9-b77a-dc525217084a",
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_51413"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "name": "shared-office365-30dad202-4585-4688-b11b-1b7aabd7b50f",
+          "connectionReferenceLogicalName": "new_sharedoffice365_f047f"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added_modified_or_deleted": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/entityname": "new_purchaserequests",
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "new_submissionstate",
+              "subscriptionRequest/filterexpression": "new_submissionstate eq 100000001"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "conditions": [
+            {
+              "expression": "@equals(triggerOutputs()?['body/new_submissionstate'],100000001)"
+            }
+          ],
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 20
+            }
+          }
+        }
+      },
+      "actions": {
+        "Initialize_varOutcome": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varOutcome",
+                "type": "string",
+                "value": "Processing"
+              }
+            ]
+          },
+          "runAfter": {}
+        },
+        "Initialize_varEmployeeEmail": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varEmployeeEmail",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          },
+          "runAfter": {
+            "Initialize_varOutcome": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Initialize_varEmployeeName": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varEmployeeName",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          },
+          "runAfter": {
+            "Initialize_varEmployeeEmail": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Initialize_varReason": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varReason",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          },
+          "runAfter": {
+            "Initialize_varEmployeeName": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Initialize_varRequiredLevels": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varRequiredLevels",
+                "type": "integer",
+                "value": 0
+              }
+            ]
+          },
+          "runAfter": {
+            "Initialize_varReason": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Get_Request": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem"
+            },
+            "parameters": {
+              "entityName": "new_purchaserequestses",
+              "recordId": "@triggerOutputs()?['body/new_purchaserequestsid']"
+            },
+            "authentication": "@parameters('$authentication')",
+            "retryPolicy": {
+              "type": "exponential",
+              "count": 4,
+              "interval": "PT5S",
+              "minimumInterval": "PT5S",
+              "maximumInterval": "PT1M"
+            }
+          },
+          "runAfter": {
+            "Initialize_varRequiredLevels": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Current_Submission_Only": {
+          "type": "If",
+          "expression": "@equals(outputs('Get_Request')?['body/new_submissionstate'],100000001)",
+          "actions": {},
+          "else": {
+            "actions": {
+              "Ignore_Stale_Event": {
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Succeeded"
+                },
+                "runAfter": {}
+              }
+            }
+          },
+          "runAfter": {
+            "Get_Request": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Claim_Token": {
+          "type": "Compose",
+          "inputs": "@if(empty(outputs('Get_Request')?['body/new_processingtoken']),triggerOutputs()?['body/new_purchaserequestsid'],outputs('Get_Request')?['body/new_processingtoken'])",
+          "runAfter": {
+            "Current_Submission_Only": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Claim_Execution": {
+          "type": "Scope",
+          "actions": {
+            "Create_Intake_Claim": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "new_prworkflowexecutionlogs",
+                  "item/new_name": "Intake @{outputs('Get_Request')?['body/new_requestnumber']}",
+                  "item/new_phase": "Intake",
+                  "item/new_PurchaseRequest@odata.bind": "@concat('new_purchaserequestses(',triggerOutputs()?['body/new_purchaserequestsid'],')')",
+                  "item/new_runid": "@workflow()?['run']?['name']",
+                  "item/new_processingtoken": "@outputs('Claim_Token')",
+                  "item/new_startedon": "@utcNow()",
+                  "item/new_executionstatus": 100000000,
+                  "item/new_prworkflowexecutionlogid": "@outputs('Claim_Token')"
+                },
+                "authentication": "@parameters('$authentication')",
+                "retryPolicy": {
+                  "type": "none"
+                }
+              },
+              "runAfter": {}
+            }
+          },
+          "runAfter": {
+            "Claim_Token": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Duplicate_Or_Claim_Failure": {
+          "type": "Scope",
+          "actions": {
+            "Read_Existing_Claim": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem"
+                },
+                "parameters": {
+                  "entityName": "new_prworkflowexecutionlogs",
+                  "recordId": "@outputs('Claim_Token')",
+                  "$select": "new_phase,_new_purchaserequest_value"
+                },
+                "authentication": "@parameters('$authentication')",
+                "retryPolicy": {
+                  "type": "exponential",
+                  "count": 4,
+                  "interval": "PT5S",
+                  "minimumInterval": "PT5S",
+                  "maximumInterval": "PT1M"
+                }
+              },
+              "runAfter": {}
+            },
+            "Claim_Is_For_This_Request": {
+              "type": "If",
+              "expression": "@equals(outputs('Read_Existing_Claim')?['body/_new_purchaserequest_value'],triggerOutputs()?['body/new_purchaserequestsid'])",
+              "actions": {
+                "Duplicate_Already_Claimed": {
+                  "type": "Terminate",
+                  "inputs": {
+                    "runStatus": "Succeeded"
+                  },
+                  "runAfter": {}
+                }
+              },
+              "else": {
+                "actions": {
+                  "Unexpected_Claim_Failure": {
+                    "type": "Terminate",
+                    "inputs": {
+                      "runStatus": "Failed"
+                    },
+                    "runAfter": {}
+                  }
+                }
+              },
+              "runAfter": {
+                "Read_Existing_Claim": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {
+            "Claim_Execution": [
+              "Failed",
+              "TimedOut"
+            ]
+          }
+        },
+        "TRY": {
+          "type": "Scope",
+          "actions": {
+            "Get_Environment_URL": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "environmentvariabledefinitions",
+                  "$filter": "schemaname eq 'new_PR_EnvironmentUrl'",
+                  "$top": 1,
+                  "$select": "schemaname,defaultvalue",
+                  "$expand": "environmentvariabledefinition_environmentvariablevalue($select=value)"
+                },
+                "authentication": "@parameters('$authentication')",
+                "retryPolicy": {
+                  "type": "exponential",
+                  "count": 4,
+                  "interval": "PT5S",
+                  "minimumInterval": "PT5S",
+                  "maximumInterval": "PT1M"
+                }
+              },
+              "runAfter": {}
+            },
+            "Environment_URL": {
+              "type": "Compose",
+              "inputs": "@coalesce(first(outputs('Get_Environment_URL')?['body/value'])?['environmentvariabledefinition_environmentvariablevalue']?[0]?['value'], first(outputs('Get_Environment_URL')?['body/value'])?['defaultvalue'])",
+              "runAfter": {
+                "Get_Environment_URL": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Get_Operations_Email": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "environmentvariabledefinitions",
+                  "$filter": "schemaname eq 'new_PR_OperationsEmail'",
+                  "$top": 1,
+                  "$select": "schemaname,defaultvalue",
+                  "$expand": "environmentvariabledefinition_environmentvariablevalue($select=value)"
+                },
+                "authentication": "@parameters('$authentication')",
+                "retryPolicy": {
+                  "type": "exponential",
+                  "count": 4,
+                  "interval": "PT5S",
+                  "minimumInterval": "PT5S",
+                  "maximumInterval": "PT1M"
+                }
+              },
+              "runAfter": {
+                "Environment_URL": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Operations_Email": {
+              "type": "Compose",
+              "inputs": "@coalesce(first(outputs('Get_Operations_Email')?['body/value'])?['environmentvariabledefinition_environmentvariablevalue']?[0]?['value'], first(outputs('Get_Operations_Email')?['body/value'])?['defaultvalue'])",
+              "runAfter": {
+                "Get_Operations_Email": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Get_Time_Zone": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "environmentvariabledefinitions",
+                  "$filter": "schemaname eq 'new_PR_TimeZone'",
+                  "$top": 1,
+                  "$select": "schemaname,defaultvalue",
+                  "$expand": "environmentvariabledefinition_environmentvariablevalue($select=value)"
+                },
+                "authentication": "@parameters('$authentication')",
+                "retryPolicy": {
+                  "type": "exponential",
+                  "count": 4,
+                  "interval": "PT5S",
+                  "minimumInterval": "PT5S",
+                  "maximumInterval": "PT1M"
+                }
+              },
+              "runAfter": {
+                "Operations_Email": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Time_Zone": {
+              "type": "Compose",
+              "inputs": "@coalesce(first(outputs('Get_Time_Zone')?['body/value'])?['environmentvariabledefinition_environmentvariablevalue']?[0]?['value'], first(outputs('Get_Time_Zone')?['body/value'])?['defaultvalue'])",
+              "runAfter": {
+                "Get_Time_Zone": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Get_Submitter": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "systemusers",
+                  "$filter": "@concat('systemuserid eq ',outputs('Get_Request')?['body/_ownerid_value'])",
+                  "$top": 1,
+                  "$select": "internalemailaddress"
+                },
+                "authentication": "@parameters('$authentication')",
+                "retryPolicy": {
+                  "type": "exponential",
+                  "count": 4,
+                  "interval": "PT5S",
+                  "minimumInterval": "PT5S",
+                  "maximumInterval": "PT1M"
+                }
+              },
+              "runAfter": {
+                "Time_Zone": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Set_Notification_Recipient": {
+              "type": "SetVariable",
+              "inputs": {
+                "name": "varEmployeeEmail",
+                "value": "@coalesce(first(outputs('Get_Submitter')?['body/value'])?['internalemailaddress'],'')"
+              },
+              "runAfter": {
+                "Get_Submitter": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Mark_Validating": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord"
+                },
+                "parameters": {
+                  "entityName": "new_purchaserequestses",
+                  "recordId": "@triggerOutputs()?['body/new_purchaserequestsid']",
+                  "item/new_submissionstate": 100000002,
+                  "item/new_approvalstatus": 100000000,
+                  "item/new_runid": "@workflow()?['run']?['name']"
+                },
+                "authentication": "@parameters('$authentication')",
+                "retryPolicy": {
+                  "type": "exponential",
+                  "count": 4,
+                  "interval": "PT5S",
+                  "minimumInterval": "PT5S",
+                  "maximumInterval": "PT1M"
+                }
+              },
+              "runAfter": {
+                "Set_Notification_Recipient": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Validate_Request_Fields": {
+              "type": "If",
+              "expression": "@and(or(equals(outputs('Get_Request')?['body/new_approvalstatus'],null),equals(outputs('Get_Request')?['body/new_approvalstatus'],100000000)),not(empty(trim(coalesce(outputs('Get_Request')?['body/new_requesttitle'],'')))),not(empty(outputs('Get_Request')?['body/_new_requestedby_value'])),greater(coalesce(outputs('Get_Request')?['body/new_requestedamount'],0),0),not(equals(outputs('Get_Request')?['body/new_purchasecategory'],null)),not(empty(trim(coalesce(outputs('Get_Request')?['body/new_businessjustification'],'')))),not(empty(outputs('Get_Request')?['body/_transactioncurrencyid_value'])),greaterOrEquals(ticks(formatDateTime(coalesce(outputs('Get_Request')?['body/new_requireddate'],'1900-01-01T00:00:00Z'),'yyyy-MM-dd')),ticks(convertTimeZone(utcNow(),'UTC',outputs('Time_Zone'),'yyyy-MM-dd'))))",
+              "actions": {
+                "Get_Currency": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "GetItem"
+                    },
+                    "parameters": {
+                      "entityName": "transactioncurrencies",
+                      "recordId": "@outputs('Get_Request')?['body/_transactioncurrencyid_value']",
+                      "$select": "isocurrencycode"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "retryPolicy": {
+                      "type": "exponential",
+                      "count": 4,
+                      "interval": "PT5S",
+                      "minimumInterval": "PT5S",
+                      "maximumInterval": "PT1M"
+                    }
+                  },
+                  "runAfter": {}
+                },
+                "Currency_Is_INR": {
+                  "type": "If",
+                  "expression": "@equals(outputs('Get_Currency')?['body/isocurrencycode'],'INR')",
+                  "actions": {
+                    "Find_Employee": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "ListRecords"
+                        },
+                        "parameters": {
+                          "entityName": "new_employeeonboardinggs",
+                          "$filter": "@concat('new_employeeonboardinggid eq ',outputs('Get_Request')?['body/_new_requestedby_value'])",
+                          "$top": 2,
+                          "$select": "new_employeeonboardinggid,new_employeeid,new_employeename,new_email,new_manageremail,new_department"
+                        },
+                        "authentication": "@parameters('$authentication')",
+                        "retryPolicy": {
+                          "type": "exponential",
+                          "count": 4,
+                          "interval": "PT5S",
+                          "minimumInterval": "PT5S",
+                          "maximumInterval": "PT1M"
+                        }
+                      },
+                      "runAfter": {}
+                    },
+                    "Employee_Exists": {
+                      "type": "If",
+                      "expression": "@equals(length(outputs('Find_Employee')?['body/value']),1)",
+                      "actions": {
+                        "Cache_Employee_Email": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "varEmployeeEmail",
+                            "value": "@trim(coalesce(first(outputs('Find_Employee')?['body/value'])?['new_email'],''))"
+                          },
+                          "runAfter": {}
+                        },
+                        "Cache_Employee_Name": {
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "varEmployeeName",
+                            "value": "@coalesce(first(outputs('Find_Employee')?['body/value'])?['new_employeename'],'')"
+                          },
+                          "runAfter": {
+                            "Cache_Employee_Email": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "Resolve_Requester_User": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "ListRecords"
+                            },
+                            "parameters": {
+                              "entityName": "systemusers",
+                              "$filter": "@concat('internalemailaddress eq ''', replace(variables('varEmployeeEmail'),'''',''''''),''' and isdisabled eq false and applicationid eq null and accessmode eq 0')",
+                              "$top": 2,
+                              "$select": "systemuserid,internalemailaddress"
+                            },
+                            "authentication": "@parameters('$authentication')",
+                            "retryPolicy": {
+                              "type": "exponential",
+                              "count": 4,
+                              "interval": "PT5S",
+                              "minimumInterval": "PT5S",
+                              "maximumInterval": "PT1M"
+                            }
+                          },
+                          "runAfter": {
+                            "Cache_Employee_Name": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "Validate_Requester_Identity": {
+                          "type": "If",
+                          "expression": "@and(not(empty(variables('varEmployeeEmail'))),equals(length(outputs('Resolve_Requester_User')?['body/value']),1),equals(first(outputs('Resolve_Requester_User')?['body/value'])?['systemuserid'],outputs('Get_Request')?['body/_ownerid_value']))",
+                          "actions": {
+                            "Identity_Validated": {
+                              "type": "Compose",
+                              "inputs": "Request owner matches the selected employee.",
+                              "runAfter": {}
+                            }
+                          },
+                          "else": {
+                            "actions": {
+                              "Invalid_Requester_Reason": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "varReason",
+                                  "value": "The selected employee must have an email that resolves to the request owner\u2019s enabled Microsoft 365 user."
+                                },
+                                "runAfter": {}
+                              },
+                              "Invalid_Requester_Status": {
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                    "connectionName": "shared_commondataserviceforapps",
+                                    "operationId": "UpdateOnlyRecord"
+                                  },
+                                  "parameters": {
+                                    "entityName": "new_purchaserequestses",
+                                    "recordId": "@triggerOutputs()?['body/new_purchaserequestsid']",
+                                    "item/new_submissionstate": 100000006,
+                                    "item/new_approvalstatus": 100000000,
+                                    "item/new_rejectionreason": "The selected employee must have an email that resolves to the request owner\u2019s enabled Microsoft 365 user."
+                                  },
+                                  "authentication": "@parameters('$authentication')",
+                                  "retryPolicy": {
+                                    "type": "exponential",
+                                    "count": 4,
+                                    "interval": "PT5S",
+                                    "minimumInterval": "PT5S",
+                                    "maximumInterval": "PT1M"
+                                  }
+                                },
+                                "runAfter": {
+                                  "Invalid_Requester_Reason": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              },
+                              "Invalid_Requester_History": {
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                    "connectionName": "shared_commondataserviceforapps",
+                                    "operationId": "CreateRecord"
+                                  },
+                                  "parameters": {
+                                    "entityName": "new_prapprovalhistories",
+                                    "item/new_name": "Validation / configuration: @{outputs('Get_Request')?['body/new_requestnumber']}",
+                                    "item/new_PurchaseRequest@odata.bind": "@concat('new_purchaserequestses(',triggerOutputs()?['body/new_purchaserequestsid'],')')",
+                                    "item/new_approvallevel": 100000000,
+                                    "item/new_decision": 100000006,
+                                    "item/new_comments": "The selected employee must have an email that resolves to the request owner\u2019s enabled Microsoft 365 user.",
+                                    "item/new_approvaldate": "@utcNow()",
+                                    "item/ownerid@odata.bind": "@concat('systemusers(',outputs('Get_Request')?['body/_ownerid_value'],')')",
+                                    "item/new_approvalsequence": 0,
+                                    "item/new_runid": "@workflow()?['run']?['name']",
+                                    "item/new_processingtoken": "@outputs('Claim_Token')"
+                                  },
+                                  "authentication": "@parameters('$authentication')",
+                                  "retryPolicy": {
+                                    "type": "none"
+                                  }
+                                },
+                                "runAfter": {
+                                  "Invalid_Requester_Status": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              },
+                              "Invalid_Requester_Outcome": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "varOutcome",
+                                  "value": "Failed"
+                                },
+                                "runAfter": {
+                                  "Invalid_Requester_History": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              },
+                              "Invalid_Requester_Notify": {
+                                "type": "If",
+                                "expression": "@not(empty(variables('varEmployeeEmail')))",
+                                "actions": {
+                                  "Invalid_Requester_Email": {
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                                        "connectionName": "shared_office365",
+                                        "operationId": "SendEmailV2"
+                                      },
+                                      "parameters": {
+                                        "emailMessage/To": "@variables('varEmployeeEmail')",
+                                        "emailMessage/Subject": "Purchase request @{outputs('Get_Request')?['body/new_requestnumber']} requires attention",
+                                        "emailMessage/Body": "<p>Your purchase request @{outputs('Get_Request')?['body/new_requestnumber']} could not proceed.</p><p>The selected employee must have an email that resolves to the request owner\u2019s enabled Microsoft 365 user.</p><p>Please contact the purchase-request administrator. No approval was issued.</p>",
+                                        "emailMessage/Importance": "Normal"
+                                      },
+                                      "authentication": "@parameters('$authentication')",
+                                      "retryPolicy": {
+                                        "type": "none"
+                                      }
+                                    },
+                                    "runAfter": {}
+                                  }
+                                },
+                                "else": {
+                                  "actions": {}
+                                },
+                                "runAfter": {
+                                  "Invalid_Requester_Outcome": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          "runAfter": {
+                            "Resolve_Requester_User": [
+                              "Succeeded"
+                            ]
+                          }
+                        }
+                      },
+                      "else": {
+                        "actions": {
+                          "Missing_Employee_Reason": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "varReason",
+                              "value": "Employee lookup does not resolve to an existing employee."
+                            },
+                            "runAfter": {}
+                          },
+                          "Missing_Employee_Status": {
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                "connectionName": "shared_commondataserviceforapps",
+                                "operationId": "UpdateOnlyRecord"
+                              },
+                              "parameters": {
+                                "entityName": "new_purchaserequestses",
+                                "recordId": "@triggerOutputs()?['body/new_purchaserequestsid']",
+                                "item/new_submissionstate": 100000006,
+                                "item/new_approvalstatus": 100000000,
+                                "item/new_rejectionreason": "Employee lookup does not resolve to an existing employee."
+                              },
+                              "authentication": "@parameters('$authentication')",
+                              "retryPolicy": {
+                                "type": "exponential",
+                                "count": 4,
+                                "interval": "PT5S",
+                                "minimumInterval": "PT5S",
+                                "maximumInterval": "PT1M"
+                              }
+                            },
+                            "runAfter": {
+                              "Missing_Employee_Reason": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "Missing_Employee_History": {
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                "connectionName": "shared_commondataserviceforapps",
+                                "operationId": "CreateRecord"
+                              },
+                              "parameters": {
+                                "entityName": "new_prapprovalhistories",
+                                "item/new_name": "Validation / configuration: @{outputs('Get_Request')?['body/new_requestnumber']}",
+                                "item/new_PurchaseRequest@odata.bind": "@concat('new_purchaserequestses(',triggerOutputs()?['body/new_purchaserequestsid'],')')",
+                                "item/new_approvallevel": 100000000,
+                                "item/new_decision": 100000006,
+                                "item/new_comments": "Employee lookup does not resolve to an existing employee.",
+                                "item/new_approvaldate": "@utcNow()",
+                                "item/ownerid@odata.bind": "@concat('systemusers(',outputs('Get_Request')?['body/_ownerid_value'],')')",
+                                "item/new_approvalsequence": 0,
+                                "item/new_runid": "@workflow()?['run']?['name']",
+                                "item/new_processingtoken": "@outputs('Claim_Token')"
+                              },
+                              "authentication": "@parameters('$authentication')",
+                              "retryPolicy": {
+                                "type": "none"
+                              }
+                            },
+                            "runAfter": {
+                              "Missing_Employee_Status": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "Missing_Employee_Outcome": {
+                            "type": "SetVariable",
+                            "inputs": {
+                              "name": "varOutcome",
+                              "value": "Failed"
+                            },
+                            "runAfter": {
+                              "Missing_Employee_History": [
+                                "Succeeded"
+                              ]
+                            }
+                          },
+                          "Missing_Employee_Notify": {
+                            "type": "If",
+                            "expression": "@not(empty(variables('varEmployeeEmail')))",
+                            "actions": {
+                              "Missing_Employee_Email": {
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                                    "connectionName": "shared_office365",
+                                    "operationId": "SendEmailV2"
+                                  },
+                                  "parameters": {
+                                    "emailMessage/To": "@variables('varEmployeeEmail')",
+                                    "emailMessage/Subject": "Purchase request @{outputs('Get_Request')?['body/new_requestnumber']} requires attention",
+                                    "emailMessage/Body": "<p>Your purchase request @{outputs('Get_Request')?['body/new_requestnumber']} could not proceed.</p><p>Employee lookup does not resolve to an existing employee.</p><p>Please contact the purchase-request administrator. No approval was issued.</p>",
+                                    "emailMessage/Importance": "Normal"
+                                  },
+                                  "authentication": "@parameters('$authentication')",
+                                  "retryPolicy": {
+                                    "type": "none"
+                                  }
+                                },
+                                "runAfter": {}
+                              }
+                            },
+                            "else": {
+                              "actions": {}
+                            },
+                            "runAfter": {
+                              "Missing_Employee_Outcome": [
+                                "Succeeded"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Find_Employee": [
+                          "Succeeded"
+                        ]
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {
+                      "Invalid_Currency_Reason": {
+                        "type": "SetVariable",
+                        "inputs": {
+                          "name": "varReason",
+                          "value": "Requested amount must be in INR; conversion from other currencies is not performed."
+                        },
+                        "runAfter": {}
+                      },
+                      "Invalid_Currency_Status": {
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "UpdateOnlyRecord"
+                          },
+                          "parameters": {
+                            "entityName": "new_purchaserequestses",
+                            "recordId": "@triggerOutputs()?['body/new_purchaserequestsid']",
+                            "item/new_submissionstate": 100000006,
+                            "item/new_approvalstatus": 100000000,
+                            "item/new_rejectionreason": "Requested amount must be in INR; conversion from other currencies is not performed."
+                          },
+                          "authentication": "@parameters('$authentication')",
+                          "retryPolicy": {
+                            "type": "exponential",
+                            "count": 4,
+                            "interval": "PT5S",
+                            "minimumInterval": "PT5S",
+                            "maximumInterval": "PT1M"
+                          }
+                        },
+                        "runAfter": {
+                          "Invalid_Currency_Reason": [
+                            "Succeeded"
+                          ]
+                        }
+                      },
+                      "Invalid_Currency_History": {
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "CreateRecord"
+                          },
+                          "parameters": {
+                            "entityName": "new_prapprovalhistories",
+                            "item/new_name": "Validation / configuration: @{outputs('Get_Request')?['body/new_requestnumber']}",
+                            "item/new_PurchaseRequest@odata.bind": "@concat('new_purchaserequestses(',triggerOutputs()?['body/new_purchaserequestsid'],')')",
+                            "item/new_approvallevel": 100000000,
+                            "item/new_decision": 100000006,
+                            "item/new_comments": "Requested amount must be in INR; conversion from other currencies is not performed.",
+                            "item/new_approvaldate": "@utcNow()",
+                            "item/ownerid@odata.bind": "@concat('systemusers(',outputs('Get_Request')?['body/_ownerid_value'],')')",
+                            "item/new_approvalsequence": 0,
+                            "item/new_runid": "@workflow()?['run']?['name']",
+                            "item/new_processingtoken": "@outputs('Claim_Token')"
+                          },
+                          "authentication": "@parameters('$authentication')",
+                          "retryPolicy": {
+                            "type": "none"
+                          }
+                        },
+                        "runAfter": {
+                          "Invalid_Currency_Status": [
+                            "Succeeded"
+                          ]
+                        }
+                      },
+                      "Invalid_Currency_Outcome": {
+                        "type": "SetVariable",
+                        "inputs": {
+                          "name": "varOutcome",
+                          "value": "Failed"
+                        },
+                        "runAfter": {
+                          "Invalid_Currency_History": [
+                            "Succeeded"
+                          ]
+                        }
+                      },
+                      "Invalid_Currency_Notify": {
+                        "type": "If",
+                        "expression": "@not(empty(variables('varEmployeeEmail')))",
+                        "actions": {
+                          "Invalid_Currency_Email": {
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                                "connectionName": "shared_office365",
+                                "operationId": "SendEmailV2"
+                              },
+                              "parameters": {
+                                "emailMessage/To": "@variables('varEmployeeEmail')",
+                                "emailMessage/Subject": "Purchase request @{outputs('Get_Request')?['body/new_requestnumber']} requires attention",
+                                "emailMessage/Body": "<p>Your purchase request @{outputs('Get_Request')?['body/new_requestnumber']} could not proceed.</p><p>Requested amount must be in INR; conversion from other currencies is not performed.</p><p>Please contact the purchase-request administrator. No approval was issued.</p>",
+                                "emailMessage/Importance": "Normal"
+                              },
+                              "authentication": "@parameters('$authentication')",
+                              "retryPolicy": {
+                                "type": "none"
+                              }
+                            },
+                            "runAfter": {}
+                          }
+                        },
+                        "else": {
+                          "actions": {}
+                        },
+                        "runAfter": {
+                          "Invalid_Currency_Outcome": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Get_Currency": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "Invalid_Request_Reason": {
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "varReason",
+                      "value": "Request title, employee, a positive INR amount, a current/future required date, category and business justification are required."
+                    },
+                    "runAfter": {}
+                  },
+                  "Invalid_Request_Status": {
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateOnlyRecord"
+                      },
+                      "parameters": {
+                        "entityName": "new_purchaserequestses",
+                        "recordId": "@triggerOutputs()?['body/new_purchaserequestsid']",
+                        "item/new_submissionstate": 100000006,
+                        "item/new_approvalstatus": 100000000,
+                        "item/new_rejectionreason": "Request title, employee, a positive INR amount, a current/future required date, category and business justification are required."
+                      },
+                      "authentication": "@parameters('$authentication')",
+                      "retryPolicy": {
+                        "type": "exponential",
+                        "count": 4,
+                        "interval": "PT5S",
+                        "minimumInterval": "PT5S",
+                        "maximumInterval": "PT1M"
+                      }
+                    },
+                    "runAfter": {
+                      "Invalid_Request_Reason": [
+                        "Succeeded"
+                      ]
+                    }
+                  },
+                  "Invalid_Request_History": {
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "CreateRecord"
+                      },
+                      "parameters": {
+                        "entityName": "new_prapprovalhistories",
+                        "item/new_name": "Validation / configuration: @{outputs('Get_Request')?['body/new_requestnumber']}",
+                        "item/new_PurchaseRequest@odata.bind": "@concat('new_purchaserequestses(',triggerOutputs()?['body/new_purchaserequestsid'],')')",
+                        "item/new_approvallevel": 100000000,
+                        "item/new_decision": 100000006,
+                        "item/new_comments": "Request title, employee, a positive INR amount, a current/future required date, category and business justification are required.",
+                        "item/new_approvaldate": "@utcNow()",
+                        "item/ownerid@odata.bind": "@concat('systemusers(',outputs('Get_Request')?['body/_ownerid_value'],')')",
+                        "item/new_approvalsequence": 0,
+                        "item/new_runid": "@workflow()?['run']?['name']",
+                        "item/new_processingtoken": "@outputs('Claim_Token')"
+                      },
+                      "authentication": "@parameters('$authentication')",
+                      "retryPolicy": {
+                        "type": "none"
+                      }
+                    },
+                    "runAfter": {
+                      "Invalid_Request_Status": [
+                        "Succeeded"
+                      ]
+                    }
+                  },
+                  "Invalid_Request_Outcome": {
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "varOutcome",
+                      "value": "Failed"
+                    },
+                    "runAfter": {
+                      "Invalid_Request_History": [
+                        "Succeeded"
+                      ]
+                    }
+                  },
+                  "Invalid_Request_Notify": {
+                    "type": "If",
+                    "expression": "@not(empty(variables('varEmployeeEmail')))",
+                    "actions": {
+                      "Invalid_Request_Email": {
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                            "connectionName": "shared_office365",
+                            "operationId": "SendEmailV2"
+                          },
+                          "parameters": {
+                            "emailMessage/To": "@variables('varEmployeeEmail')",
+                            "emailMessage/Subject": "Purchase request @{outputs('Get_Request')?['body/new_requestnumber']} requires attention",
+                            "emailMessage/Body": "<p>Your purchase request @{outputs('Get_Request')?['body/new_requestnumber']} could not proceed.</p><p>Request title, employee, a positive INR amount, a current/future required date, category and business justification are required.</p><p>Please contact the purchase-request administrator. No approval was issued.</p>",
+                            "emailMessage/Importance": "Normal"
+                          },
+                          "authentication": "@parameters('$authentication')",
+                          "retryPolicy": {
+                            "type": "none"
+                          }
+                        },
+                        "runAfter": {}
+                      }
+                    },
+                    "else": {
+                      "actions": {}
+                    },
+                    "runAfter": {
+                      "Invalid_Request_Outcome": [
+                        "Succeeded"
+                      ]
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Mark_Validating": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Continue_After_Identity_Validation": {
+              "type": "If",
+              "expression": "@equals(variables('varOutcome'),'Processing')",
+              "actions": {
+                "Get_Policy": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "ListRecords"
+                    },
+                    "parameters": {
+                      "entityName": "new_prapprovalpolicies",
+                      "$filter": "new_policykey eq 'Default-INR' and new_active eq true",
+                      "$top": 2
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "retryPolicy": {
+                      "type": "exponential",
+                      "count": 4,
+                      "interval": "PT5S",
+                      "minimumInterval": "PT5S",
+                      "maximumInterval": "PT1M"
+                    }
+                  },
+                  "runAfter": {}
+                },
+                "Validate_Policy": {
+                  "type": "If",
+                  "expression": "@and(equals(length(outputs('Get_Policy')?['body/value']),1),greaterOrEquals(coalesce(first(outputs('Get_Policy')?['body/value'])?['new_managerlimit'],0),0),greater(coalesce(first(outputs('Get_Policy')?['body/value'])?['new_financelimit'],0),coalesce(first(outputs('Get_Policy')?['body/value'])?['new_managerlimit'],0)),equals(first(outputs('Get_Policy')?['body/value'])?['new_currencycode'],'INR'),greater(coalesce(first(outputs('Get_Policy')?['body/value'])?['new_approvaltimeouthours'],0),0),greater(coalesce(first(outputs('Get_Policy')?['body/value'])?['new_reminderhours'],0),0))",
+                  "actions": {
+                    "Set_Required_Levels": {
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "varRequiredLevels",
+                        "value": "@if(lessOrEquals(outputs('Get_Request')?['body/new_requestedamount'],first(outputs('Get_Policy')?['body/value'])?['new_managerlimit']),1,if(lessOrEquals(outputs('Get_Request')?['body/new_requestedamount'],first(outputs('Get_Policy')?['body/value'])?['new_financelimit']),2,3))"
+                      },
+                      "runAfter": {}
+                    },
+                    "Persist_Required_Levels": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateOnlyRecord"
+                        },
+                        "parameters": {
+                          "entityName": "new_purchaserequestses",
+                          "recordId": "@triggerOutputs()?['body/new_purchaserequestsid']",
+                          "item/new_requiredlevels": "@variables('varRequiredLevels')",
+                          "item/new_policykey": "Default-INR"
+                        },
+                        "authentication": "@parameters('$authentication')",
+                        "retryPolicy": {
+                          "type": "exponential",
+                          "count": 4,
+                          "interval": "PT5S",
+                          "minimumInterval": "PT5S",
+                          "maximumInterval": "PT1M"
+                        }
+                      },
+                      "runAfter": {
+                        "Set_Required_Levels": [
+                          "Succeeded"
+                        ]
+                      }
+                    },
+                    "Resolve_Approvers": {
+                      "type": "Scope",
+                      "actions": {
+                        "Get_Manager_Config": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "ListRecords"
+                            },
+                            "parameters": {
+                              "entityName": "new_prapproverconfigurations",
+                              "$filter": "@concat('new_configurationkey eq ''',concat('Manager:',outputs('Get_Request')?['body/_new_requestedby_value']),'''')",
+                              "$top": 2
+                            },
+                            "authentication": "@parameters('$authentication')",
+                            "retryPolicy": {
+                              "type": "exponential",
+                              "count": 4,
+                              "interval": "PT5S",
+                              "minimumInterval": "PT5S",
+                              "maximumInterval": "PT1M"
+                            }
+                          },
+                          "runAfter": {}
+                        },
+                        "Get_Finance_Config": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "ListRecords"
+                            },
+                            "parameters": {
+                              "entityName": "new_prapproverconfigurations",
+                              "$filter": "new_configurationkey eq 'Finance:Default'",
+                              "$top": 2
+                            },
+                            "authentication": "@parameters('$authentication')",
+                            "retryPolicy": {
+                              "type": "exponential",
+                              "count": 4,
+                              "interval": "PT5S",
+                              "minimumInterval": "PT5S",
+                              "maximumInterval": "PT1M"
+                            }
+                          },
+                          "runAfter": {
+                            "Get_Manager_Config": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "Get_Director_Config": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "ListRecords"
+                            },
+                            "parameters": {
+                              "entityName": "new_prapproverconfigurations",
+                              "$filter": "new_configurationkey eq 'Director:Default'",
+                              "$top": 2
+                            },
+                            "authentication": "@parameters('$authentication')",
+                            "retryPolicy": {
+                              "type": "exponential",
+                              "count": 4,
+                              "interval": "PT5S",
+                              "minimumInterval": "PT5S",
+                              "maximumInterval": "PT1M"
+                            }
+                          },
+                          "runAfter": {
+                            "Get_Finance_Config": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "Manager_Email": {
+                          "type": "Compose",
+                          "inputs": "@if(equals(length(outputs('Get_Manager_Config')?['body/value']),1),first(outputs('Get_Manager_Config')?['body/value'])?['new_email'],first(outputs('Find_Employee')?['body/value'])?['new_manageremail'])",
+                          "runAfter": {
+                            "Get_Director_Config": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "Finance_Email": {
+                          "type": "Compose",
+                          "inputs": "@if(equals(length(outputs('Get_Finance_Config')?['body/value']),1),first(outputs('Get_Finance_Config')?['body/value'])?['new_email'],'')",
+                          "runAfter": {
+                            "Manager_Email": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "Director_Email": {
+                          "type": "Compose",
+                          "inputs": "@if(equals(length(outputs('Get_Director_Config')?['body/value']),1),first(outputs('Get_Director_Config')?['body/value'])?['new_email'],'')",
+                          "runAfter": {
+                            "Finance_Email": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "Resolve_Manager_User": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "ListRecords"
+                            },
+                            "parameters": {
+                              "entityName": "systemusers",
+                              "$filter": "@concat('internalemailaddress eq ''', replace(coalesce(outputs('Manager_Email'),''),'''',''''''),''' and isdisabled eq false and applicationid eq null and accessmode eq 0')",
+                              "$top": 2,
+                              "$select": "systemuserid,internalemailaddress,isdisabled"
+                            },
+                            "authentication": "@parameters('$authentication')",
+                            "retryPolicy": {
+                              "type": "exponential",
+                              "count": 4,
+                              "interval": "PT5S",
+                              "minimumInterval": "PT5S",
+                              "maximumInterval": "PT1M"
+                            }
+                          },
+                          "runAfter": {
+                            "Director_Email": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "Resolve_Finance_User": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "ListRecords"
+                            },
+                            "parameters": {
+                              "entityName": "systemusers",
+                              "$filter": "@concat('internalemailaddress eq ''', replace(coalesce(outputs('Finance_Email'),''),'''',''''''),''' and isdisabled eq false and applicationid eq null and accessmode eq 0')",
+                              "$top": 2,
+                              "$select": "systemuserid,internalemailaddress,isdisabled"
+                            },
+                            "authentication": "@parameters('$authentication')",
+                            "retryPolicy": {
+                              "type": "exponential",
+                              "count": 4,
+                              "interval": "PT5S",
+                              "minimumInterval": "PT5S",
+                              "maximumInterval": "PT1M"
+                            }
+                          },
+                          "runAfter": {
+                            "Resolve_Manager_User": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "Resolve_Director_User": {
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "ListRecords"
+                            },
+                            "parameters": {
+                              "entityName": "systemusers",
+                              "$filter": "@concat('internalemailaddress eq ''', replace(coalesce(outputs('Director_Email'),''),'''',''''''),''' and isdisabled eq false and applicationid eq null and accessmode eq 0')",
+                              "$top": 2,
+                              "$select": "systemuserid,internalemailaddress,isdisabled"
+                            },
+                            "authentication": "@parameters('$authentication')",
+                            "retryPolicy": {
+                              "type": "exponential",
+                              "count": 4,
+                              "interval": "PT5S",
+                              "minimumInterval": "PT5S",
+                              "maximumInterval": "PT1M"
+                            }
+                          },
+                          "runAfter": {
+                            "Resolve_Finance_User": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "Manager_Config_Valid": {
+                          "type": "Compose",
+                          "inputs": "@and(equals(length(outputs('Resolve_Manager_User')?['body/value']),1),not(equals(toLower(coalesce(outputs('Manager_Email'),'')),toLower(variables('varEmployeeEmail')))),or(equals(length(outputs('Get_Manager_Config')?['body/value']),0),and(equals(length(outputs('Get_Manager_Config')?['body/value']),1),equals(first(outputs('Get_Manager_Config')?['body/value'])?['new_active'],true),equals(first(outputs('Get_Manager_Config')?['body/value'])?['_new_user_value'],first(outputs('Resolve_Manager_User')?['body/value'])?['systemuserid']))))",
+                          "runAfter": {
+                            "Resolve_Director_User": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "Finance_Config_Valid": {
+                          "type": "Compose",
+                          "inputs": "@or(less(variables('varRequiredLevels'),2),and(equals(length(outputs('Get_Finance_Config')?['body/value']),1),equals(first(outputs('Get_Finance_Config')?['body/value'])?['new_active'],true),equals(length(outputs('Resolve_Finance_User')?['body/value']),1),equals(first(outputs('Get_Finance_Config')?['body/value'])?['_new_user_value'],first(outputs('Resolve_Finance_User')?['body/value'])?['systemuserid']),not(equals(toLower(coalesce(outputs('Finance_Email'),'')),toLower(variables('varEmployeeEmail')))),not(equals(toLower(coalesce(outputs('Finance_Email'),'')),toLower(coalesce(outputs('Manager_Email'),''))))))",
+                          "runAfter": {
+                            "Manager_Config_Valid": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "Director_Config_Valid": {
+                          "type": "Compose",
+                          "inputs": "@or(less(variables('varRequiredLevels'),3),and(equals(length(outputs('Get_Director_Config')?['body/value']),1),equals(first(outputs('Get_Director_Config')?['body/value'])?['new_active'],true),equals(length(outputs('Resolve_Director_User')?['body/value']),1),equals(first(outputs('Get_Director_Config')?['body/value'])?['_new_user_value'],first(outputs('Resolve_Director_User')?['body/value'])?['systemuserid']),not(equals(toLower(coalesce(outputs('Director_Email'),'')),toLower(variables('varEmployeeEmail')))),not(equals(toLower(coalesce(outputs('Director_Email'),'')),toLower(coalesce(outputs('Manager_Email'),'')))),not(equals(toLower(coalesce(outputs('Director_Email'),'')),toLower(coalesce(outputs('Finance_Email'),''))))))",
+                          "runAfter": {
+                            "Finance_Config_Valid": [
+                              "Succeeded"
+                            ]
+                          }
+                        },
+                        "Approver_Configuration_Valid": {
+                          "type": "If",
+                          "expression": "@and(outputs('Manager_Config_Valid'),outputs('Finance_Config_Valid'),outputs('Director_Config_Valid'))",
+                          "actions": {
+                            "Build_Submission_Snapshot": {
+                              "type": "Compose",
+                              "inputs": {
+                                "new_requesttitle": "@outputs('Get_Request')?['body/new_requesttitle']",
+                                "new_requestedamount": "@outputs('Get_Request')?['body/new_requestedamount']",
+                                "new_purchasecategory": "@outputs('Get_Request')?['body/new_purchasecategory']",
+                                "new_description": "@outputs('Get_Request')?['body/new_description']",
+                                "new_vendorname": "@outputs('Get_Request')?['body/new_vendorname']",
+                                "new_requireddate": "@outputs('Get_Request')?['body/new_requireddate']",
+                                "new_businessjustification": "@outputs('Get_Request')?['body/new_businessjustification']",
+                                "new_priority": "@outputs('Get_Request')?['body/new_priority']",
+                                "_new_requestedby_value": "@outputs('Get_Request')?['body/_new_requestedby_value']",
+                                "_transactioncurrencyid_value": "@outputs('Get_Request')?['body/_transactioncurrencyid_value']"
+                              },
+                              "runAfter": {}
+                            },
+                            "Build_Approval_Details": {
+                              "type": "Compose",
+                              "inputs": "Purchase request: @{outputs('Get_Request')?['body/new_requestnumber']}\nEmployee: @{variables('varEmployeeName')}\nDepartment: @{coalesce(first(outputs('Find_Employee')?['body/value'])?['new_department@OData.Community.Display.V1.FormattedValue'],string(first(outputs('Find_Employee')?['body/value'])?['new_department']))}\nCategory: @{coalesce(outputs('Get_Request')?['body/new_purchasecategory@OData.Community.Display.V1.FormattedValue'],string(outputs('Get_Request')?['body/new_purchasecategory']))}\nDescription: @{outputs('Get_Request')?['body/new_description']}\nVendor: @{outputs('Get_Request')?['body/new_vendorname']}\nRequested amount (INR): @{formatNumber(outputs('Get_Request')?['body/new_requestedamount'],'N2','en-IN')}\nRequired date: @{formatDateTime(outputs('Get_Request')?['body/new_requireddate'],'dd MMMM yyyy')}\nBusiness justification: @{outputs('Get_Request')?['body/new_businessjustification']}",
+                              "runAfter": {
+                                "Build_Submission_Snapshot": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "New_Worker_Claim": {
+                              "type": "Compose",
+                              "inputs": "@guid()",
+                              "runAfter": {
+                                "Build_Approval_Details": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "Mark_Ready_For_Approval": {
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                  "connectionName": "shared_commondataserviceforapps",
+                                  "operationId": "UpdateOnlyRecord"
+                                },
+                                "parameters": {
+                                  "entityName": "new_purchaserequestses",
+                                  "recordId": "@triggerOutputs()?['body/new_purchaserequestsid']",
+                                  "item/new_submissionstate": 100000002,
+                                  "item/new_approvalstatus": 100000000,
+                                  "item/new_submissiondate": "@utcNow()",
+                                  "item/new_processingtoken": "@outputs('Claim_Token')",
+                                  "item/new_workerclaimid": "@outputs('New_Worker_Claim')",
+                                  "item/new_runid": "@workflow()?['run']?['name']",
+                                  "item/new_submissionsnapshot": "@string(outputs('Build_Submission_Snapshot'))",
+                                  "item/new_approvaldetails": "@outputs('Build_Approval_Details')",
+                                  "item/new_employeeemail": "@variables('varEmployeeEmail')",
+                                  "item/new_department": "@coalesce(first(outputs('Find_Employee')?['body/value'])?['new_department@OData.Community.Display.V1.FormattedValue'],string(first(outputs('Find_Employee')?['body/value'])?['new_department']))",
+                                  "item/new_manageremail": "@outputs('Manager_Email')",
+                                  "item/new_financeemail": "@if(greaterOrEquals(variables('varRequiredLevels'),2),outputs('Finance_Email'),'')",
+                                  "item/new_directoremail": "@if(equals(variables('varRequiredLevels'),3),outputs('Director_Email'),'')",
+                                  "item/new_requiredlevels": "@variables('varRequiredLevels')",
+                                  "item/new_currentlevel": 0,
+                                  "item/new_currentapprovalid": "",
+                                  "item/new_managerapprovalstatus": 100000000,
+                                  "item/new_financeapprovalstatus": "@if(greaterOrEquals(variables('varRequiredLevels'),2),100000000,100000003)",
+                                  "item/new_directorapprovalstatus": "@if(equals(variables('varRequiredLevels'),3),100000000,100000003)",
+                                  "item/new_policykey": "Default-INR",
+                                  "item/new_invalidated": false,
+                                  "item/new_rejectionreason": ""
+                                },
+                                "authentication": "@parameters('$authentication')",
+                                "retryPolicy": {
+                                  "type": "exponential",
+                                  "count": 4,
+                                  "interval": "PT5S",
+                                  "minimumInterval": "PT5S",
+                                  "maximumInterval": "PT1M"
+                                }
+                              },
+                              "runAfter": {
+                                "New_Worker_Claim": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "Submission_History": {
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                  "connectionName": "shared_commondataserviceforapps",
+                                  "operationId": "CreateRecord"
+                                },
+                                "parameters": {
+                                  "entityName": "new_prapprovalhistories",
+                                  "item/new_name": "Submitted: @{outputs('Get_Request')?['body/new_requestnumber']}",
+                                  "item/new_PurchaseRequest@odata.bind": "@concat('new_purchaserequestses(',triggerOutputs()?['body/new_purchaserequestsid'],')')",
+                                  "item/new_approvallevel": 100000000,
+                                  "item/new_decision": 100000000,
+                                  "item/new_comments": "Validated; waiting for sequential approvals.",
+                                  "item/new_approvaldate": "@utcNow()",
+                                  "item/ownerid@odata.bind": "@concat('systemusers(',outputs('Get_Request')?['body/_ownerid_value'],')')",
+                                  "item/new_approvalsequence": 0,
+                                  "item/new_runid": "@workflow()?['run']?['name']",
+                                  "item/new_processingtoken": "@outputs('Claim_Token')"
+                                },
+                                "authentication": "@parameters('$authentication')",
+                                "retryPolicy": {
+                                  "type": "none"
+                                }
+                              },
+                              "runAfter": {
+                                "Mark_Ready_For_Approval": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "Intake_Outcome": {
+                              "type": "SetVariable",
+                              "inputs": {
+                                "name": "varOutcome",
+                                "value": "Validated"
+                              },
+                              "runAfter": {
+                                "Submission_History": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "Notify_Submission": {
+                              "type": "If",
+                              "expression": "@not(empty(variables('varEmployeeEmail')))",
+                              "actions": {
+                                "Email_Submitted": {
+                                  "type": "OpenApiConnection",
+                                  "inputs": {
+                                    "host": {
+                                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                                      "connectionName": "shared_office365",
+                                      "operationId": "SendEmailV2"
+                                    },
+                                    "parameters": {
+                                      "emailMessage/To": "@variables('varEmployeeEmail')",
+                                      "emailMessage/Subject": "Purchase request @{outputs('Get_Request')?['body/new_requestnumber']} submitted",
+                                      "emailMessage/Body": "<p>Your purchase request @{outputs('Get_Request')?['body/new_requestnumber']} has been validated and submitted.</p><p>Required approval levels: @{variables('varRequiredLevels')}.</p><p>You will receive a notification when each approval stage begins.</p>",
+                                      "emailMessage/Importance": "Normal"
+                                    },
+                                    "authentication": "@parameters('$authentication')",
+                                    "retryPolicy": {
+                                      "type": "none"
+                                    }
+                                  },
+                                  "runAfter": {}
+                                }
+                              },
+                              "else": {
+                                "actions": {}
+                              },
+                              "runAfter": {
+                                "Intake_Outcome": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "Confirm_Intake_Claim_Validated": {
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                  "connectionName": "shared_commondataserviceforapps",
+                                  "operationId": "UpdateOnlyRecord"
+                                },
+                                "parameters": {
+                                  "entityName": "new_prworkflowexecutionlogs",
+                                  "recordId": "@outputs('Claim_Token')",
+                                  "item/new_executionstatus": 100000003,
+                                  "item/new_completedon": "@utcNow()"
+                                },
+                                "authentication": "@parameters('$authentication')",
+                                "retryPolicy": {
+                                  "type": "exponential",
+                                  "count": 4,
+                                  "interval": "PT5S",
+                                  "minimumInterval": "PT5S",
+                                  "maximumInterval": "PT1M"
+                                }
+                              },
+                              "runAfter": {
+                                "Notify_Submission": [
+                                  "Succeeded"
+                                ]
+                              }
+                            },
+                            "Publish_Ready_Event": {
+                              "type": "OpenApiConnection",
+                              "inputs": {
+                                "host": {
+                                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                  "connectionName": "shared_commondataserviceforapps",
+                                  "operationId": "UpdateOnlyRecord"
+                                },
+                                "parameters": {
+                                  "entityName": "new_purchaserequestses",
+                                  "recordId": "@triggerOutputs()?['body/new_purchaserequestsid']",
+                                  "item/new_submissionstate": 100000003
+                                },
+                                "authentication": "@parameters('$authentication')",
+                                "retryPolicy": {
+                                  "type": "exponential",
+                                  "count": 4,
+                                  "interval": "PT5S",
+                                  "minimumInterval": "PT5S",
+                                  "maximumInterval": "PT1M"
+                                }
+                              },
+                              "runAfter": {
+                                "Confirm_Intake_Claim_Validated": [
+                                  "Succeeded"
+                                ]
+                              }
+                            }
+                          },
+                          "else": {
+                            "actions": {
+                              "Invalid_Approver_Config_Reason": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "varReason",
+                                  "value": "Required approver configuration is missing, inactive, duplicated, not linked to an enabled internal user, or violates separation of duties."
+                                },
+                                "runAfter": {}
+                              },
+                              "Invalid_Approver_Config_Status": {
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                    "connectionName": "shared_commondataserviceforapps",
+                                    "operationId": "UpdateOnlyRecord"
+                                  },
+                                  "parameters": {
+                                    "entityName": "new_purchaserequestses",
+                                    "recordId": "@triggerOutputs()?['body/new_purchaserequestsid']",
+                                    "item/new_submissionstate": 100000007,
+                                    "item/new_approvalstatus": 100000000,
+                                    "item/new_rejectionreason": "Required approver configuration is missing, inactive, duplicated, not linked to an enabled internal user, or violates separation of duties."
+                                  },
+                                  "authentication": "@parameters('$authentication')",
+                                  "retryPolicy": {
+                                    "type": "exponential",
+                                    "count": 4,
+                                    "interval": "PT5S",
+                                    "minimumInterval": "PT5S",
+                                    "maximumInterval": "PT1M"
+                                  }
+                                },
+                                "runAfter": {
+                                  "Invalid_Approver_Config_Reason": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              },
+                              "Invalid_Approver_Config_History": {
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                  "host": {
+                                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                                    "connectionName": "shared_commondataserviceforapps",
+                                    "operationId": "CreateRecord"
+                                  },
+                                  "parameters": {
+                                    "entityName": "new_prapprovalhistories",
+                                    "item/new_name": "Validation / configuration: @{outputs('Get_Request')?['body/new_requestnumber']}",
+                                    "item/new_PurchaseRequest@odata.bind": "@concat('new_purchaserequestses(',triggerOutputs()?['body/new_purchaserequestsid'],')')",
+                                    "item/new_approvallevel": 100000000,
+                                    "item/new_decision": 100000007,
+                                    "item/new_comments": "Required approver configuration is missing, inactive, duplicated, not linked to an enabled internal user, or violates separation of duties.",
+                                    "item/new_approvaldate": "@utcNow()",
+                                    "item/ownerid@odata.bind": "@concat('systemusers(',outputs('Get_Request')?['body/_ownerid_value'],')')",
+                                    "item/new_approvalsequence": 0,
+                                    "item/new_runid": "@workflow()?['run']?['name']",
+                                    "item/new_processingtoken": "@outputs('Claim_Token')"
+                                  },
+                                  "authentication": "@parameters('$authentication')",
+                                  "retryPolicy": {
+                                    "type": "none"
+                                  }
+                                },
+                                "runAfter": {
+                                  "Invalid_Approver_Config_Status": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              },
+                              "Invalid_Approver_Config_Outcome": {
+                                "type": "SetVariable",
+                                "inputs": {
+                                  "name": "varOutcome",
+                                  "value": "Failed"
+                                },
+                                "runAfter": {
+                                  "Invalid_Approver_Config_History": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              },
+                              "Invalid_Approver_Config_Notify": {
+                                "type": "If",
+                                "expression": "@not(empty(variables('varEmployeeEmail')))",
+                                "actions": {
+                                  "Invalid_Approver_Config_Email": {
+                                    "type": "OpenApiConnection",
+                                    "inputs": {
+                                      "host": {
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                                        "connectionName": "shared_office365",
+                                        "operationId": "SendEmailV2"
+                                      },
+                                      "parameters": {
+                                        "emailMessage/To": "@variables('varEmployeeEmail')",
+                                        "emailMessage/Subject": "Purchase request @{outputs('Get_Request')?['body/new_requestnumber']} requires attention",
+                                        "emailMessage/Body": "<p>Your purchase request @{outputs('Get_Request')?['body/new_requestnumber']} could not proceed.</p><p>Required approver configuration is missing, inactive, duplicated, not linked to an enabled internal user, or violates separation of duties.</p><p>Please contact the purchase-request administrator. No approval was issued.</p>",
+                                        "emailMessage/Importance": "Normal"
+                                      },
+                                      "authentication": "@parameters('$authentication')",
+                                      "retryPolicy": {
+                                        "type": "none"
+                                      }
+                                    },
+                                    "runAfter": {}
+                                  }
+                                },
+                                "else": {
+                                  "actions": {}
+                                },
+                                "runAfter": {
+                                  "Invalid_Approver_Config_Outcome": [
+                                    "Succeeded"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          "runAfter": {
+                            "Director_Config_Valid": [
+                              "Succeeded"
+                            ]
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Persist_Required_Levels": [
+                          "Succeeded"
+                        ]
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {
+                      "Invalid_Policy_Reason": {
+                        "type": "SetVariable",
+                        "inputs": {
+                          "name": "varReason",
+                          "value": "The active INR approval policy is missing, duplicated or invalid."
+                        },
+                        "runAfter": {}
+                      },
+                      "Invalid_Policy_Status": {
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "UpdateOnlyRecord"
+                          },
+                          "parameters": {
+                            "entityName": "new_purchaserequestses",
+                            "recordId": "@triggerOutputs()?['body/new_purchaserequestsid']",
+                            "item/new_submissionstate": 100000007,
+                            "item/new_approvalstatus": 100000000,
+                            "item/new_rejectionreason": "The active INR approval policy is missing, duplicated or invalid."
+                          },
+                          "authentication": "@parameters('$authentication')",
+                          "retryPolicy": {
+                            "type": "exponential",
+                            "count": 4,
+                            "interval": "PT5S",
+                            "minimumInterval": "PT5S",
+                            "maximumInterval": "PT1M"
+                          }
+                        },
+                        "runAfter": {
+                          "Invalid_Policy_Reason": [
+                            "Succeeded"
+                          ]
+                        }
+                      },
+                      "Invalid_Policy_History": {
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "CreateRecord"
+                          },
+                          "parameters": {
+                            "entityName": "new_prapprovalhistories",
+                            "item/new_name": "Validation / configuration: @{outputs('Get_Request')?['body/new_requestnumber']}",
+                            "item/new_PurchaseRequest@odata.bind": "@concat('new_purchaserequestses(',triggerOutputs()?['body/new_purchaserequestsid'],')')",
+                            "item/new_approvallevel": 100000000,
+                            "item/new_decision": 100000007,
+                            "item/new_comments": "The active INR approval policy is missing, duplicated or invalid.",
+                            "item/new_approvaldate": "@utcNow()",
+                            "item/ownerid@odata.bind": "@concat('systemusers(',outputs('Get_Request')?['body/_ownerid_value'],')')",
+                            "item/new_approvalsequence": 0,
+                            "item/new_runid": "@workflow()?['run']?['name']",
+                            "item/new_processingtoken": "@outputs('Claim_Token')"
+                          },
+                          "authentication": "@parameters('$authentication')",
+                          "retryPolicy": {
+                            "type": "none"
+                          }
+                        },
+                        "runAfter": {
+                          "Invalid_Policy_Status": [
+                            "Succeeded"
+                          ]
+                        }
+                      },
+                      "Invalid_Policy_Outcome": {
+                        "type": "SetVariable",
+                        "inputs": {
+                          "name": "varOutcome",
+                          "value": "Failed"
+                        },
+                        "runAfter": {
+                          "Invalid_Policy_History": [
+                            "Succeeded"
+                          ]
+                        }
+                      },
+                      "Invalid_Policy_Notify": {
+                        "type": "If",
+                        "expression": "@not(empty(variables('varEmployeeEmail')))",
+                        "actions": {
+                          "Invalid_Policy_Email": {
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                                "connectionName": "shared_office365",
+                                "operationId": "SendEmailV2"
+                              },
+                              "parameters": {
+                                "emailMessage/To": "@variables('varEmployeeEmail')",
+                                "emailMessage/Subject": "Purchase request @{outputs('Get_Request')?['body/new_requestnumber']} requires attention",
+                                "emailMessage/Body": "<p>Your purchase request @{outputs('Get_Request')?['body/new_requestnumber']} could not proceed.</p><p>The active INR approval policy is missing, duplicated or invalid.</p><p>Please contact the purchase-request administrator. No approval was issued.</p>",
+                                "emailMessage/Importance": "Normal"
+                              },
+                              "authentication": "@parameters('$authentication')",
+                              "retryPolicy": {
+                                "type": "none"
+                              }
+                            },
+                            "runAfter": {}
+                          }
+                        },
+                        "else": {
+                          "actions": {}
+                        },
+                        "runAfter": {
+                          "Invalid_Policy_Outcome": [
+                            "Succeeded"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Get_Policy": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "Validate_Request_Fields": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {
+            "Claim_Execution": [
+              "Succeeded"
+            ]
+          }
+        },
+        "CATCH": {
+          "type": "Scope",
+          "actions": {
+            "Set_Failure": {
+              "type": "SetVariable",
+              "inputs": {
+                "name": "varOutcome",
+                "value": "Failed"
+              },
+              "runAfter": {}
+            },
+            "Record_Request_Failure": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord"
+                },
+                "parameters": {
+                  "entityName": "new_purchaserequestses",
+                  "recordId": "@triggerOutputs()?['body/new_purchaserequestsid']",
+                  "item/new_submissionstate": 100000008,
+                  "item/new_approvalstatus": 100000000,
+                  "item/new_rejectionreason": "Workflow failed or timed out. Review run @{workflow()?['run']?['name']} before recovery."
+                },
+                "authentication": "@parameters('$authentication')",
+                "retryPolicy": {
+                  "type": "exponential",
+                  "count": 4,
+                  "interval": "PT5S",
+                  "minimumInterval": "PT5S",
+                  "maximumInterval": "PT1M"
+                }
+              },
+              "runAfter": {
+                "Set_Failure": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Failure_History": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "new_prapprovalhistories",
+                  "item/new_name": "Execution failure: @{outputs('Get_Request')?['body/new_requestnumber']}",
+                  "item/new_PurchaseRequest@odata.bind": "@concat('new_purchaserequestses(',triggerOutputs()?['body/new_purchaserequestsid'],')')",
+                  "item/new_approvallevel": 100000000,
+                  "item/new_decision": 100000008,
+                  "item/new_comments": "Processing failed or timed out. Flow run: @{workflow()?['run']?['name']}",
+                  "item/new_approvaldate": "@utcNow()",
+                  "item/ownerid@odata.bind": "@concat('systemusers(',outputs('Get_Request')?['body/_ownerid_value'],')')",
+                  "item/new_approvalsequence": 0,
+                  "item/new_runid": "@workflow()?['run']?['name']",
+                  "item/new_processingtoken": "@outputs('Claim_Token')"
+                },
+                "authentication": "@parameters('$authentication')",
+                "retryPolicy": {
+                  "type": "none"
+                }
+              },
+              "runAfter": {
+                "Record_Request_Failure": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Alert_Operations": {
+              "type": "If",
+              "expression": "@not(empty(outputs('Operations_Email')))",
+              "actions": {
+                "Email_Operations": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@outputs('Operations_Email')",
+                      "emailMessage/Subject": "Purchase request @{outputs('Get_Request')?['body/new_requestnumber']} workflow failure",
+                      "emailMessage/Body": "<p>The workflow failed or timed out for purchase request @{outputs('Get_Request')?['body/new_requestnumber']}.</p><p>Run ID: @{workflow()?['run']?['name']}.</p><p>The request is blocked pending administrator review. Review run history for the failing connector/action.</p>",
+                      "emailMessage/Importance": "Normal"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "retryPolicy": {
+                      "type": "none"
+                    }
+                  },
+                  "runAfter": {}
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "Failure_History": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "runAfter": {
+            "TRY": [
+              "Failed",
+              "TimedOut"
+            ]
+          }
+        },
+        "FINALLY": {
+          "type": "Scope",
+          "actions": {
+            "Only_Complete_Own_Claim": {
+              "type": "If",
+              "expression": "@equals(actions('Claim_Execution')?['status'],'Succeeded')",
+              "actions": {
+                "Complete_Intake_Log": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord"
+                    },
+                    "parameters": {
+                      "entityName": "new_prworkflowexecutionlogs",
+                      "recordId": "@outputs('Claim_Token')",
+                      "item/new_executionstatus": "@if(or(equals(variables('varOutcome'),'Validated'),equals(variables('varOutcome'),'Approved'),equals(variables('varOutcome'),'Rejected')),100000003,100000004)",
+                      "item/new_completedon": "@utcNow()",
+                      "item/new_errordetails": "@if(equals(variables('varOutcome'),'Failed'),concat('Workflow failed. Review run ',workflow()?['run']?['name']),variables('varOutcome'))"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "retryPolicy": {
+                      "type": "exponential",
+                      "count": 4,
+                      "interval": "PT5S",
+                      "minimumInterval": "PT5S",
+                      "maximumInterval": "PT1M"
+                    }
+                  },
+                  "runAfter": {}
+                }
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {}
+            }
+          },
+          "runAfter": {
+            "CATCH": [
+              "Succeeded",
+              "Skipped",
+              "Failed",
+              "TimedOut"
+            ]
+          }
+        },
+        "Report_Intake_Failure": {
+          "type": "If",
+          "expression": "@or(equals(actions('TRY')?['status'],'Failed'),equals(actions('TRY')?['status'],'TimedOut'))",
+          "actions": {
+            "Intake_Failed": {
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed"
+              },
+              "runAfter": {}
+            }
+          },
+          "else": {
+            "actions": {}
+          },
+          "runAfter": {
+            "FINALLY": [
+              "Succeeded"
+            ]
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

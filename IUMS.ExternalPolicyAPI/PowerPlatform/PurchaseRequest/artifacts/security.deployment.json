@@ -1,0 +1,76 @@
+{
+  "requesterRole": {
+    "@odata.etag": "W/\"7698351\"",
+    "name": "PR Requester \u2014 Own Requests (Create Only)",
+    "roleid": "b91459ab-5ce2-f111-84ea-0022480ba974"
+  },
+  "approverRole": {
+    "@odata.etag": "W/\"7698356\"",
+    "name": "PR Approver \u2014 Assigned Requests (Read Only)",
+    "roleid": "a37812b2-5ce2-f111-84ea-0022480ba974"
+  },
+  "operatorRole": {
+    "@odata.etag": "W/\"7698359\"",
+    "name": "PR Automation Operator",
+    "roleid": "b17812b2-5ce2-f111-84ea-0022480ba974"
+  },
+  "readOnlyProfile": {
+    "@odata.etag": "W/\"7693785\"",
+    "createdon": "2026-11-17T07:58:53Z",
+    "name": "PR Request Status Read Only",
+    "_createdby_value": "3cdcde84-03a2-f111-b8db-7ced8d6f1037",
+    "modifiedon": "2026-11-17T07:59:31Z",
+    "ismanaged": false,
+    "description": "Read business approval results on accessible requests; cannot set or overwrite workflow-controlled columns.",
+    "_createdonbehalfby_value": null,
+    "componentstate": 0,
+    "_modifiedby_value": "3cdcde84-03a2-f111-b8db-7ced8d6f1037",
+    "versionnumber": 7693785,
+    "_modifiedonbehalfby_value": null,
+    "_organizationid_value": "cfc43d94-d9a2-f111-aaa0-000d3a35772c",
+    "overwritetime": "1900-01-01T00:00:00Z",
+    "fieldsecurityprofileidunique": "0f469b76-0261-4b61-a58b-708b24b0e5fd",
+    "fieldsecurityprofileid": "8aba35b8-5ce2-f111-84ea-0022480ba974",
+    "solutionid": "fd140aae-4df4-11dd-bd17-0019b9312238"
+  },
+  "assignedToUsers": false,
+  "automationControlProfile": {
+    "@odata.etag": "W/\"7698520\"",
+    "createdon": "2026-11-17T08:27:37Z",
+    "name": "PR Automation Workflow Control",
+    "_createdby_value": "3cdcde84-03a2-f111-b8db-7ced8d6f1037",
+    "modifiedon": "2026-11-17T08:28:14Z",
+    "ismanaged": false,
+    "description": "Assign only to the dedicated purchase-automation service account; permits writing protected workflow fields.",
+    "_createdonbehalfby_value": null,
+    "componentstate": 0,
+    "_modifiedby_value": "3cdcde84-03a2-f111-b8db-7ced8d6f1037",
+    "versionnumber": 7698520,
+    "_modifiedonbehalfby_value": null,
+    "_organizationid_value": "cfc43d94-d9a2-f111-aaa0-000d3a35772c",
+    "overwritetime": "1900-01-01T00:00:00Z",
+    "fieldsecurityprofileidunique": "51fe6c50-1651-42ad-884c-51322d034c18",
+    "fieldsecurityprofileid": "fb8b94be-60e2-f111-84ea-0022480ba974",
+    "solutionid": "fd140aae-4df4-11dd-bd17-0019b9312238"
+  },
+  "recoveryOperatorProfile": {
+    "@odata.context": "https://org3da143fd.crm.dynamics.com/api/data/v9.2/$metadata#fieldsecurityprofiles/$entity",
+    "@odata.etag": "W/\"7698896\"",
+    "createdon": "2026-11-17T08:45:44Z",
+    "name": "PR Recovery Operator",
+    "_createdby_value": "3cdcde84-03a2-f111-b8db-7ced8d6f1037",
+    "modifiedon": "2026-11-17T08:45:44Z",
+    "ismanaged": false,
+    "description": "Update only the secured recovery-request flag; use alongside the read-only status profile and the PR operator role.",
+    "_createdonbehalfby_value": null,
+    "componentstate": 0,
+    "_modifiedby_value": "3cdcde84-03a2-f111-b8db-7ced8d6f1037",
+    "versionnumber": 7698896,
+    "_modifiedonbehalfby_value": null,
+    "_organizationid_value": "cfc43d94-d9a2-f111-aaa0-000d3a35772c",
+    "overwritetime": "1900-01-01T00:00:00Z",
+    "fieldsecurityprofileidunique": "2e235e02-ce93-4832-b6ea-345047ec11a6",
+    "fieldsecurityprofileid": "11bc5946-63e2-f111-84ea-0022480ba974",
+    "solutionid": "fd140aae-4df4-11dd-bd17-0019b9312238"
+  }
+}

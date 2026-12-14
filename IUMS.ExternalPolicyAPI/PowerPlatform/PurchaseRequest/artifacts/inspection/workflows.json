@@ -1,0 +1,54 @@
+{
+  "@odata.context": "https://org3da143fd.crm.dynamics.com/api/data/v9.2/$metadata#workflows(workflowid,name,uniquename,statecode)",
+  "value": [
+    {
+      "@odata.etag": "W/\"1039521\"",
+      "name": "Search Dynamics 365 knowledge article flow",
+      "workflowid": "87023c69-962c-ec11-b6e6-000d3a574957",
+      "statecode": 0,
+      "uniquename": null
+    },
+    {
+      "@odata.etag": "W/\"7619632\"",
+      "name": "IUMS - Retrieve External Policies",
+      "workflowid": "fc39d3ed-67df-f111-84e9-0022480ba974",
+      "statecode": 1,
+      "uniquename": null
+    },
+    {
+      "@odata.etag": "W/\"7351472\"",
+      "name": "IUMS - Overdue Activity Reminder",
+      "workflowid": "ad07f8cd-cad6-f111-a05d-0022480ba974",
+      "statecode": 1,
+      "uniquename": null
+    },
+    {
+      "@odata.etag": "W/\"7371352\"",
+      "name": "update email of contact",
+      "workflowid": "ddcae0bf-72d7-f111-a05d-0022480ba974",
+      "statecode": 1,
+      "uniquename": null
+    },
+    {
+      "@odata.etag": "W/\"7371716\"",
+      "name": "Button -> List rows,Apply to each,List rows 2,Apply to each 2,Updat...",
+      "workflowid": "e55ebca5-74d7-f111-a05d-0022480ba974",
+      "statecode": 1,
+      "uniquename": null
+    },
+    {
+      "@odata.etag": "W/\"1039512\"",
+      "name": "Integrated Search API trigger flow",
+      "workflowid": "4ffa33c2-c12e-ed11-9db1-0022482aea7b",
+      "statecode": 0,
+      "uniquename": null
+    },
+    {
+      "@odata.etag": "W/\"988365\"",
+      "name": "SLAInstanceMonitoringWarningAndExpiryFlow",
+      "workflowid": "ee2079d2-a93f-48b5-887a-c54ad830cbe5",
+      "statecode": 0,
+      "uniquename": null
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "@odata.context": "https://org3da143fd.crm.dynamics.com/api/data/v9.2/$metadata#EntityDefinitions(LogicalName,EntitySetName,PrimaryIdAttribute,Attributes(LogicalName,AttributeType))/$entity",
+  "MetadataId": "525c2a24-b8f2-411e-b733-7d903afe8927",
+  "LogicalName": "new_employeeonboardingg",
+  "PrimaryIdAttribute": "new_employeeonboardinggid",
+  "EntitySetName": "new_employeeonboardinggs",
+  "Attributes": [
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.LookupAttributeMetadata",
+      "MetadataId": "3fbf4e10-eb0e-45ad-8538-40cd165423f5",
+      "AttributeType": "Lookup",
+      "LogicalName": "createdby"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "8a398576-0410-460a-b34b-49eb1d6825ab",
+      "AttributeType": "String",
+      "LogicalName": "createdbyname"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "e262b928-71bd-4899-8834-246769b947a9",
+      "AttributeType": "String",
+      "LogicalName": "createdbyyominame"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.DateTimeAttributeMetadata",
+      "MetadataId": "1aaae995-7806-4cf4-b49c-cfe400192c03",
+      "AttributeType": "DateTime",
+      "LogicalName": "createdon"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.LookupAttributeMetadata",
+      "MetadataId": "bb173b9e-8ed4-428a-8813-09237bc9b120",
+      "AttributeType": "Lookup",
+      "LogicalName": "createdonbehalfby"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "1699e8f6-e058-4eab-ab49-6b2a6593e57f",
+      "AttributeType": "String",
+      "LogicalName": "createdonbehalfbyname"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "22abcdfe-83f2-40fa-a89a-67c220ecb562",
+      "AttributeType": "String",
+      "LogicalName": "createdonbehalfbyyominame"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.IntegerAttributeMetadata",
+      "MetadataId": "391541f0-a6e1-447f-8cfc-9ea87b12952d",
+      "AttributeType": "Integer",
+      "LogicalName": "importsequencenumber"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.LookupAttributeMetadata",
+      "MetadataId": "5a210ce3-74c2-45a9-8f97-32cecee7fa27",
+      "AttributeType": "Lookup",
+      "LogicalName": "modifiedby"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "1add7e9b-58c0-4d90-a48c-f6c7ef97ec51",
+      "AttributeType": "String",
+      "LogicalName": "modifiedbyname"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "07889528-f443-4777-9410-6323da402094",
+      "AttributeType": "String",
+      "LogicalName": "modifiedbyyominame"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.DateTimeAttributeMetadata",
+      "MetadataId": "e6235910-c333-4458-9058-d857a09ea34a",
+      "AttributeType": "DateTime",
+      "LogicalName": "modifiedon"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.LookupAttributeMetadata",
+      "MetadataId": "aed7ad74-5109-4a88-830a-24b14fb374e8",
+      "AttributeType": "Lookup",
+      "LogicalName": "modifiedonbehalfby"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "237924d0-10e1-41da-9658-7e59946552a4",
+      "AttributeType": "String",
+      "LogicalName": "modifiedonbehalfbyname"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "57f78e08-48b0-4c1e-940c-7b54d2bdfed0",
+      "AttributeType": "String",
+      "LogicalName": "modifiedonbehalfbyyominame"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.PicklistAttributeMetadata",
+      "MetadataId": "b1216d5e-a7e1-f111-84ea-0022480ba974",
+      "AttributeType": "Picklist",
+      "LogicalName": "new_department"
+    },
+    {
+      "MetadataId": "4a99212a-03a3-49e5-a02f-aa0745de2898",
+      "AttributeType": "Virtual",
+      "LogicalName": "new_departmentname"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "b4216d5e-a7e1-f111-84ea-0022480ba974",
+      "AttributeType": "String",
+      "LogicalName": "new_designation"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "9d74a351-a7e1-f111-84ea-0022480ba974",
+      "AttributeType": "String",
+      "LogicalName": "new_email"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "5a8a3747-a7e1-f111-84ea-0022480ba974",
+      "AttributeType": "String",
+      "LogicalName": "new_employeeid"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "93a79850-ffc1-4bc5-be51-d2ff7c6607ce",
+      "AttributeType": "String",
+      "LogicalName": "new_employeename"
+    },
+    {
+      "MetadataId": "e82fd588-e6c2-4dc2-a990-0b14a4b9cbaf",
+      "AttributeType": "Uniqueidentifier",
+      "LogicalName": "new_employeeonboardinggid"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "93c53f89-a7e1-f111-84ea-0022480ba974",
+      "AttributeType": "String",
+      "LogicalName": "new_hremail"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.DateTimeAttributeMetadata",
+      "MetadataId": "ef6ac069-a7e1-f111-84ea-0022480ba974",
+      "AttributeType": "DateTime",
+      "LogicalName": "new_joiningdate"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "bcd69b82-a7e1-f111-84ea-0022480ba974",
+      "AttributeType": "String",
+      "LogicalName": "new_manageremail"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "1c2fa17c-a7e1-f111-84ea-0022480ba974",
+      "AttributeType": "String",
+      "LogicalName": "new_managername"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.PicklistAttributeMetadata",
+      "MetadataId": "442e4291-a7e1-f111-84ea-0022480ba974",
+      "AttributeType": "Picklist",
+      "LogicalName": "new_onboardingstatus"
+    },
+    {
+      "MetadataId": "b3206319-34ce-4558-816e-31f4c796c323",
+      "AttributeType": "Virtual",
+      "LogicalName": "new_onboardingstatusname"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "9f74a351-a7e1-f111-84ea-0022480ba974",
+      "AttributeType": "String",
+      "LogicalName": "new_phonenumber"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.MemoAttributeMetadata",
+      "MetadataId": "98b1cd9d-a7e1-f111-84ea-0022480ba974",
+      "AttributeType": "Memo",
+      "LogicalName": "new_remarks"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "472e4291-a7e1-f111-84ea-0022480ba974",
+      "AttributeType": "String",
+      "LogicalName": "new_sharepointfolderurl"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.DateTimeAttributeMetadata",
+      "MetadataId": "3c1344fb-c9f5-4651-8a39-e3793e39c316",
+      "AttributeType": "DateTime",
+      "LogicalName": "overriddencreatedon"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.LookupAttributeMetadata",
+      "MetadataId": "07aaa2b1-8321-4af5-b4d0-381747da74e9",
+      "AttributeType": "Owner",
+      "LogicalName": "ownerid"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "999ac70c-cddc-4b53-80ce-c5ae12e2aca8",
+      "AttributeType": "String",
+      "LogicalName": "owneridname"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.EntityNameAttributeMetadata",
+      "MetadataId": "dd8578e6-f8c2-434d-9eda-8d305e784b37",
+      "AttributeType": "EntityName",
+      "LogicalName": "owneridtype"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "5e5292ea-d358-4555-aa15-3574094d27d7",
+      "AttributeType": "String",
+      "LogicalName": "owneridyominame"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.LookupAttributeMetadata",
+      "MetadataId": "8db855c6-7298-4821-833a-f7876b9a05f7",
+      "AttributeType": "Lookup",
+      "LogicalName": "owningbusinessunit"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StringAttributeMetadata",
+      "MetadataId": "30d3833a-ca97-4c44-8b25-f68d125dffe6",
+      "AttributeType": "String",
+      "LogicalName": "owningbusinessunitname"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.LookupAttributeMetadata",
+      "MetadataId": "d8b0cd5e-8314-41d0-858d-9e1e8bbdad01",
+      "AttributeType": "Lookup",
+      "LogicalName": "owningteam"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.LookupAttributeMetadata",
+      "MetadataId": "69855e7d-958d-428f-ae45-dbba12dd713c",
+      "AttributeType": "Lookup",
+      "LogicalName": "owninguser"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StateAttributeMetadata",
+      "MetadataId": "c0ad4bdb-9e4f-4304-a93c-808008fa13de",
+      "AttributeType": "State",
+      "LogicalName": "statecode"
+    },
+    {
+      "MetadataId": "32f89e61-7c0f-4ac5-bfa1-96a646bfb816",
+      "AttributeType": "Virtual",
+      "LogicalName": "statecodename"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.StatusAttributeMetadata",
+      "MetadataId": "546391fb-7e97-4da9-bed8-1e229be2a720",
+      "AttributeType": "Status",
+      "LogicalName": "statuscode"
+    },
+    {
+      "MetadataId": "fb1ccf21-010b-4d83-a001-099ddd789c7d",
+      "AttributeType": "Virtual",
+      "LogicalName": "statuscodename"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.IntegerAttributeMetadata",
+      "MetadataId": "f18dfb26-0523-49be-8666-3b6563a45d76",
+      "AttributeType": "Integer",
+      "LogicalName": "timezoneruleversionnumber"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.IntegerAttributeMetadata",
+      "MetadataId": "31f376e1-d8c9-46c9-aa0d-cd422c914232",
+      "AttributeType": "Integer",
+      "LogicalName": "utcconversiontimezonecode"
+    },
+    {
+      "@odata.type": "#Microsoft.Dynamics.CRM.BigIntAttributeMetadata",
+      "MetadataId": "828dbe7c-1f52-413e-8348-e8671e4f7edd",
+      "AttributeType": "BigInt",
+      "LogicalName": "versionnumber"
+    }
+  ]
+}

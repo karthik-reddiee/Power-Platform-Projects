@@ -1,0 +1,38 @@
+{
+  "WF_Purchase_Request_Admin_Recovery": {
+    "workflowId": "4ff6aac3-acca-5fa8-a593-93a72a59213e",
+    "deployed": true,
+    "statecode": 1,
+    "definitionVerified": true
+  },
+  "WF_Purchase_Request_Approval": {
+    "workflowId": "770ab254-7ef7-58f9-81b1-7f51a65eb59d",
+    "deployed": true,
+    "statecode": 1,
+    "definitionVerified": true
+  },
+  "WF_Purchase_Request_Change_Guard": {
+    "workflowId": "6643fc64-efca-5bc0-bbe7-1db5e8617be1",
+    "deployed": true,
+    "statecode": 1,
+    "definitionVerified": true
+  },
+  "WF_Purchase_Request_Creation_Guard": {
+    "workflowId": "068f10ee-87a0-5973-bb5e-21334ab8c352",
+    "deployed": true,
+    "statecode": 1,
+    "definitionVerified": true
+  },
+  "WF_Purchase_Request_Reminders": {
+    "workflowId": "20a9dc2e-f38f-5f3f-a10a-317350c55376",
+    "deployed": true,
+    "statecode": 1,
+    "definitionVerified": true
+  },
+  "WF_Purchase_Request_Sequential_Approvals": {
+    "workflowId": "3286a27a-1b6f-5698-8edf-851e787bae3b",
+    "deployed": true,
+    "statecode": 1,
+    "definitionVerified": true
+  }
+}

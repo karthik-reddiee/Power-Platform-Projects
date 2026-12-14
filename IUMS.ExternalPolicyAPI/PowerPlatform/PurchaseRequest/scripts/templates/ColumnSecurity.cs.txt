@@ -1,0 +1,21 @@
+using Microsoft.PowerPlatform.Dataverse.Client;
+using Microsoft.Xrm.Sdk.Messages;
+using Microsoft.Crm.Sdk.Messages;
+using System.Diagnostics;
+using System.Text.Json;
+const string org="https://org3da143fd.crm.dynamics.com";
+async Task<string> Token(string _){
+ var start=new ProcessStartInfo("az"){RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false};
+ foreach(var arg in new[]{"account","get-access-token","--resource",org+"/","--output","json"})start.ArgumentList.Add(arg);
+ using var process=Process.Start(start)!;var output=await process.StandardOutput.ReadToEndAsync();var error=await process.StandardError.ReadToEndAsync();await process.WaitForExitAsync();
+ if(process.ExitCode!=0)throw new Exception(error);
+ using var document=JsonDocument.Parse(output);return document.RootElement.GetProperty("accessToken").GetString()!;
+}
+using var client=new ServiceClient(new Uri(org),Token,true);
+if(!client.IsReady)throw new Exception(client.LastError);
+var request=new RetrieveAttributeRequest{EntityLogicalName="new_purchaserequests",LogicalName="new_approvalstatus",RetrieveAsIfPublished=true};
+var response=(RetrieveAttributeResponse)client.Execute(request);
+var attribute=response.AttributeMetadata;
+if(attribute.IsSecured!=true){attribute.IsSecured=true;client.Execute(new UpdateAttributeRequest{EntityName="new_purchaserequests",Attribute=attribute,MergeLabels=true});}
+client.Execute(new PublishXmlRequest{ParameterXml="<importexportxml><entities><entity>new_purchaserequests</entity></entities></importexportxml>"});
+Console.WriteLine("Approval Status column security enabled; existing global choice definition retained.");

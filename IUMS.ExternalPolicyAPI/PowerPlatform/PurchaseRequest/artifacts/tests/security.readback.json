@@ -1,0 +1,516 @@
+{
+  "rolePrivileges": {
+    "requesterRole": [
+      {
+        "Depth": "Basic",
+        "PrivilegeId": "32451fa6-a314-49a5-b98a-82fcb52887e3",
+        "BusinessUnitId": "6096e67e-03a2-f111-b8db-7ced8d6f1037",
+        "PrivilegeName": "prvCreatenew_PurchaseRequests",
+        "RecordFilterId": "00000000-0000-0000-0000-000000000000",
+        "RecordFilterUniqueName": "",
+        "Name": "prvCreatenew_PurchaseRequests"
+      },
+      {
+        "Depth": "Basic",
+        "PrivilegeId": "ad2a9e6e-7c93-4e2d-97e5-0c8876f3afe1",
+        "BusinessUnitId": "6096e67e-03a2-f111-b8db-7ced8d6f1037",
+        "PrivilegeName": "prvReadnew_PurchaseRequests",
+        "RecordFilterId": "00000000-0000-0000-0000-000000000000",
+        "RecordFilterUniqueName": "",
+        "Name": "prvReadnew_PurchaseRequests"
+      },
+      {
+        "Depth": "Basic",
+        "PrivilegeId": "60bf17c8-2a3f-499c-832f-dee0d80fd5ef",
+        "BusinessUnitId": "6096e67e-03a2-f111-b8db-7ced8d6f1037",
+        "PrivilegeName": "prvAppendnew_PurchaseRequests",
+        "RecordFilterId": "00000000-0000-0000-0000-000000000000",
+        "RecordFilterUniqueName": "",
+        "Name": "prvAppendnew_PurchaseRequests"
+      }
+    ],
+    "approverRole": [
+      {
+        "Depth": "Basic",
+        "PrivilegeId": "ad2a9e6e-7c93-4e2d-97e5-0c8876f3afe1",
+        "BusinessUnitId": "6096e67e-03a2-f111-b8db-7ced8d6f1037",
+        "PrivilegeName": "prvReadnew_PurchaseRequests",
+        "RecordFilterId": "00000000-0000-0000-0000-000000000000",
+        "RecordFilterUniqueName": "",
+        "Name": "prvReadnew_PurchaseRequests"
+      }
+    ],
+    "operatorRole": [
+      {
+        "Depth": "Global",
+        "PrivilegeId": "32451fa6-a314-49a5-b98a-82fcb52887e3",
+        "BusinessUnitId": "6096e67e-03a2-f111-b8db-7ced8d6f1037",
+        "PrivilegeName": "prvCreatenew_PurchaseRequests",
+        "RecordFilterId": "00000000-0000-0000-0000-000000000000",
+        "RecordFilterUniqueName": "",
+        "Name": "prvCreatenew_PurchaseRequests"
+      },
+      {
+        "Depth": "Global",
+        "PrivilegeId": "ad2a9e6e-7c93-4e2d-97e5-0c8876f3afe1",
+        "BusinessUnitId": "6096e67e-03a2-f111-b8db-7ced8d6f1037",
+        "PrivilegeName": "prvReadnew_PurchaseRequests",
+        "RecordFilterId": "00000000-0000-0000-0000-000000000000",
+        "RecordFilterUniqueName": "",
+        "Name": "prvReadnew_PurchaseRequests"
+      },
+      {
+        "Depth": "Global",
+        "PrivilegeId": "330866bb-96ff-4358-860c-3b4ed93d8a07",
+        "BusinessUnitId": "6096e67e-03a2-f111-b8db-7ced8d6f1037",
+        "PrivilegeName": "prvWritenew_PurchaseRequests",
+        "RecordFilterId": "00000000-0000-0000-0000-000000000000",
+        "RecordFilterUniqueName": "",
+        "Name": "prvWritenew_PurchaseRequests"
+      },
+      {
+        "Depth": "Global",
+        "PrivilegeId": "60bf17c8-2a3f-499c-832f-dee0d80fd5ef",
+        "BusinessUnitId": "6096e67e-03a2-f111-b8db-7ced8d6f1037",
+        "PrivilegeName": "prvAppendnew_PurchaseRequests",
+        "RecordFilterId": "00000000-0000-0000-0000-000000000000",
+        "RecordFilterUniqueName": "",
+        "Name": "prvAppendnew_PurchaseRequests"
+      },
+      {
+        "Depth": "Global",
+        "PrivilegeId": "1c67a48a-e0c0-4593-8af8-d0b8bb295189",
+        "BusinessUnitId": "6096e67e-03a2-f111-b8db-7ced8d6f1037",
+        "PrivilegeName": "prvAppendTonew_PurchaseRequests",
+        "RecordFilterId": "00000000-0000-0000-0000-000000000000",
+        "RecordFilterUniqueName": "",
+        "Name": "prvAppendTonew_PurchaseRequests"
+      },
+      {
+        "Depth": "Global",
+        "PrivilegeId": "d5d5deed-5864-4d98-b492-45ca6af02e51",
+        "BusinessUnitId": "6096e67e-03a2-f111-b8db-7ced8d6f1037",
+        "PrivilegeName": "prvAssignnew_PurchaseRequests",
+        "RecordFilterId": "00000000-0000-0000-0000-000000000000",
+        "RecordFilterUniqueName": "",
+        "Name": "prvAssignnew_PurchaseRequests"
+      },
+      {
+        "Depth": "Global",
+        "PrivilegeId": "0ca07b04-d0d8-4d44-ba88-81ce30d3e3f2",
+        "BusinessUnitId": "6096e67e-03a2-f111-b8db-7ced8d6f1037",
+        "PrivilegeName": "prvSharenew_PurchaseRequests",
+        "RecordFilterId": "00000000-0000-0000-0000-000000000000",
+        "RecordFilterUniqueName": "",
+        "Name": "prvSharenew_PurchaseRequests"
+      }
+    ]
+  },
+  "fieldPermissions": {
+    "readOnlyProfile": [
+      {
+        "@odata.etag": "W/\"7693607\"",
+        "attributelogicalname": "new_approvaldeadline",
+        "fieldpermissionid": "8dba35b8-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7693614\"",
+        "attributelogicalname": "new_approvaldetails",
+        "fieldpermissionid": "8eba35b8-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 0
+      },
+      {
+        "@odata.etag": "W/\"7693620\"",
+        "attributelogicalname": "new_currentapprovalid",
+        "fieldpermissionid": "ac6130be-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 0
+      },
+      {
+        "@odata.etag": "W/\"7693626\"",
+        "attributelogicalname": "new_currentlevel",
+        "fieldpermissionid": "ad6130be-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7693632\"",
+        "attributelogicalname": "new_directorapprovalstatus",
+        "fieldpermissionid": "ae6130be-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7693639\"",
+        "attributelogicalname": "new_directorcomments",
+        "fieldpermissionid": "af6130be-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7693645\"",
+        "attributelogicalname": "new_directoremail",
+        "fieldpermissionid": "b06130be-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 0
+      },
+      {
+        "@odata.etag": "W/\"7693651\"",
+        "attributelogicalname": "new_employeeemail",
+        "fieldpermissionid": "b16130be-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 0
+      },
+      {
+        "@odata.etag": "W/\"7693657\"",
+        "attributelogicalname": "new_finalapprovaldate",
+        "fieldpermissionid": "b26130be-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7693664\"",
+        "attributelogicalname": "new_financeapprovalstatus",
+        "fieldpermissionid": "b36130be-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7693670\"",
+        "attributelogicalname": "new_financecomments",
+        "fieldpermissionid": "513dc1c4-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7693676\"",
+        "attributelogicalname": "new_financeemail",
+        "fieldpermissionid": "523dc1c4-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 0
+      },
+      {
+        "@odata.etag": "W/\"7693682\"",
+        "attributelogicalname": "new_invalidated",
+        "fieldpermissionid": "533dc1c4-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 0
+      },
+      {
+        "@odata.etag": "W/\"7693689\"",
+        "attributelogicalname": "new_managerapprovalstatus",
+        "fieldpermissionid": "543dc1c4-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7693695\"",
+        "attributelogicalname": "new_managercomments",
+        "fieldpermissionid": "553dc1c4-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7693701\"",
+        "attributelogicalname": "new_manageremail",
+        "fieldpermissionid": "563dc1c4-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 0
+      },
+      {
+        "@odata.etag": "W/\"7693707\"",
+        "attributelogicalname": "new_policykey",
+        "fieldpermissionid": "573dc1c4-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 0
+      },
+      {
+        "@odata.etag": "W/\"7693714\"",
+        "attributelogicalname": "new_processingtoken",
+        "fieldpermissionid": "583dc1c4-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 0
+      },
+      {
+        "@odata.etag": "W/\"7693720\"",
+        "attributelogicalname": "new_recoveryrequested",
+        "fieldpermissionid": "fff124cb-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 0
+      },
+      {
+        "@odata.etag": "W/\"7693726\"",
+        "attributelogicalname": "new_rejectionreason",
+        "fieldpermissionid": "00f224cb-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7693732\"",
+        "attributelogicalname": "new_requiredlevels",
+        "fieldpermissionid": "01f224cb-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7693739\"",
+        "attributelogicalname": "new_runid",
+        "fieldpermissionid": "02f224cb-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 0
+      },
+      {
+        "@odata.etag": "W/\"7693749\"",
+        "attributelogicalname": "new_submissiondate",
+        "fieldpermissionid": "04f224cb-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7693774\"",
+        "attributelogicalname": "new_submissionsnapshot",
+        "fieldpermissionid": "0cf224cb-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 0
+      },
+      {
+        "@odata.etag": "W/\"7693783\"",
+        "attributelogicalname": "new_workerclaimid",
+        "fieldpermissionid": "46852bd1-5ce2-f111-84ea-0022480ba974",
+        "canupdate": 0,
+        "cancreate": 0,
+        "canread": 0
+      }
+    ],
+    "automationControlProfile": [
+      {
+        "@odata.etag": "W/\"7698366\"",
+        "attributelogicalname": "new_approvaldeadline",
+        "fieldpermissionid": "fe8b94be-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698372\"",
+        "attributelogicalname": "new_approvaldetails",
+        "fieldpermissionid": "ff8b94be-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698378\"",
+        "attributelogicalname": "new_currentapprovalid",
+        "fieldpermissionid": "008c94be-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698385\"",
+        "attributelogicalname": "new_currentlevel",
+        "fieldpermissionid": "018c94be-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698391\"",
+        "attributelogicalname": "new_directorapprovalstatus",
+        "fieldpermissionid": "028c94be-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698397\"",
+        "attributelogicalname": "new_directorcomments",
+        "fieldpermissionid": "09e39fc4-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698403\"",
+        "attributelogicalname": "new_directoremail",
+        "fieldpermissionid": "0ae39fc4-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698410\"",
+        "attributelogicalname": "new_employeeemail",
+        "fieldpermissionid": "0be39fc4-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698416\"",
+        "attributelogicalname": "new_finalapprovaldate",
+        "fieldpermissionid": "0ce39fc4-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698422\"",
+        "attributelogicalname": "new_financeapprovalstatus",
+        "fieldpermissionid": "0de39fc4-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698428\"",
+        "attributelogicalname": "new_financecomments",
+        "fieldpermissionid": "0ee39fc4-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698436\"",
+        "attributelogicalname": "new_financeemail",
+        "fieldpermissionid": "0fe39fc4-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698442\"",
+        "attributelogicalname": "new_invalidated",
+        "fieldpermissionid": "10e39fc4-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698448\"",
+        "attributelogicalname": "new_managerapprovalstatus",
+        "fieldpermissionid": "52c238cb-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698454\"",
+        "attributelogicalname": "new_managercomments",
+        "fieldpermissionid": "53c238cb-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698461\"",
+        "attributelogicalname": "new_manageremail",
+        "fieldpermissionid": "54c238cb-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698467\"",
+        "attributelogicalname": "new_policykey",
+        "fieldpermissionid": "55c238cb-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698473\"",
+        "attributelogicalname": "new_processingtoken",
+        "fieldpermissionid": "56c238cb-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698479\"",
+        "attributelogicalname": "new_recoveryrequested",
+        "fieldpermissionid": "57c238cb-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698486\"",
+        "attributelogicalname": "new_rejectionreason",
+        "fieldpermissionid": "58c238cb-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698492\"",
+        "attributelogicalname": "new_requiredlevels",
+        "fieldpermissionid": "59c238cb-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698499\"",
+        "attributelogicalname": "new_runid",
+        "fieldpermissionid": "44f684d1-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698505\"",
+        "attributelogicalname": "new_submissiondate",
+        "fieldpermissionid": "45f684d1-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698512\"",
+        "attributelogicalname": "new_submissionsnapshot",
+        "fieldpermissionid": "46f684d1-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      },
+      {
+        "@odata.etag": "W/\"7698518\"",
+        "attributelogicalname": "new_workerclaimid",
+        "fieldpermissionid": "47f684d1-60e2-f111-84ea-0022480ba974",
+        "canupdate": 4,
+        "cancreate": 4,
+        "canread": 4
+      }
+    ]
+  },
+  "status": "PASS \u2014 configuration readback only; effective-user isolation tests require real user assignments."
+}

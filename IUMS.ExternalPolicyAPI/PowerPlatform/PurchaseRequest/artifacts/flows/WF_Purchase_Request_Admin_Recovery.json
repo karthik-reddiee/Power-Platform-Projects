@@ -1,0 +1,341 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "name": "shared-commondataser-bcd0053f-f634-48e9-b77a-dc525217084a",
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_51413"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "name": "shared-office365-30dad202-4585-4688-b11b-1b7aabd7b50f",
+          "connectionReferenceLogicalName": "new_sharedoffice365_f047f"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added_modified_or_deleted": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/entityname": "new_purchaserequests",
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "new_recoveryrequested",
+              "subscriptionRequest/filterexpression": "new_recoveryrequested eq true"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1
+            }
+          }
+        }
+      },
+      "actions": {
+        "TRY": {
+          "type": "Scope",
+          "actions": {
+            "Get_Recovery_Request": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem"
+                },
+                "parameters": {
+                  "entityName": "new_purchaserequestses",
+                  "recordId": "@triggerOutputs()?['body/new_purchaserequestsid']"
+                },
+                "authentication": "@parameters('$authentication')",
+                "retryPolicy": {
+                  "type": "exponential",
+                  "count": 4,
+                  "interval": "PT5S",
+                  "minimumInterval": "PT5S",
+                  "maximumInterval": "PT1M"
+                }
+              },
+              "runAfter": {}
+            },
+            "Recovery_Event_Current": {
+              "type": "If",
+              "expression": "@equals(outputs('Get_Recovery_Request')?['body/new_recoveryrequested'],true)",
+              "actions": {},
+              "else": {
+                "actions": {
+                  "Ignore_Stale_Recovery_Event": {
+                    "type": "Terminate",
+                    "inputs": {
+                      "runStatus": "Succeeded"
+                    },
+                    "runAfter": {}
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_Recovery_Request": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Find_Decision_History": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "parameters": {
+                  "entityName": "new_prapprovalhistories",
+                  "$filter": "@concat('_new_purchaserequest_value eq ',triggerOutputs()?['body/new_purchaserequestsid'],' and new_approvallevel gt 100000000 and new_approvallevel lt 100000004')",
+                  "$top": 1
+                },
+                "authentication": "@parameters('$authentication')",
+                "retryPolicy": {
+                  "type": "exponential",
+                  "count": 4,
+                  "interval": "PT5S",
+                  "minimumInterval": "PT5S",
+                  "maximumInterval": "PT1M"
+                }
+              },
+              "runAfter": {
+                "Recovery_Event_Current": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Eligible_For_PreApproval_Recovery": {
+              "type": "If",
+              "expression": "@and(or(equals(outputs('Get_Recovery_Request')?['body/new_submissionstate'],100000006),equals(outputs('Get_Recovery_Request')?['body/new_submissionstate'],100000007),equals(outputs('Get_Recovery_Request')?['body/new_submissionstate'],100000008)),equals(length(outputs('Find_Decision_History')?['body/value']),0))",
+              "actions": {
+                "New_Recovery_Token": {
+                  "type": "Compose",
+                  "inputs": "@guid()",
+                  "runAfter": {}
+                },
+                "Resubmit_After_Administrator_Review": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord"
+                    },
+                    "parameters": {
+                      "entityName": "new_purchaserequestses",
+                      "recordId": "@triggerOutputs()?['body/new_purchaserequestsid']",
+                      "item/new_processingtoken": "@outputs('New_Recovery_Token')",
+                      "item/new_submissionstate": 100000001,
+                      "item/new_approvalstatus": 100000000,
+                      "item/new_invalidated": false,
+                      "item/new_recoveryrequested": false,
+                      "item/new_rejectionreason": ""
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "retryPolicy": {
+                      "type": "exponential",
+                      "count": 4,
+                      "interval": "PT5S",
+                      "minimumInterval": "PT5S",
+                      "maximumInterval": "PT1M"
+                    }
+                  },
+                  "runAfter": {
+                    "New_Recovery_Token": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Log_PreApproval_Recovery": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "CreateRecord"
+                    },
+                    "parameters": {
+                      "entityName": "new_prworkflowexecutionlogs",
+                      "item/new_name": "Administrator pre-approval recovery",
+                      "item/new_phase": "Recovery",
+                      "item/new_correlationid": "@triggerOutputs()?['body/_modifiedby_value']",
+                      "item/new_PurchaseRequest@odata.bind": "@concat('new_purchaserequestses(',triggerOutputs()?['body/new_purchaserequestsid'],')')",
+                      "item/new_executionstatus": 100000006,
+                      "item/new_runid": "@workflow()?['run']?['name']",
+                      "item/new_processingtoken": "@outputs('New_Recovery_Token')",
+                      "item/new_startedon": "@utcNow()",
+                      "item/new_completedon": "@utcNow()",
+                      "item/new_errordetails": "Administrator explicitly resubmitted a failed request before any financial approval was issued. Earlier execution logs are retained."
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "retryPolicy": {
+                      "type": "none"
+                    }
+                  },
+                  "runAfter": {
+                    "Resubmit_After_Administrator_Review": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "Clear_Refused_Recovery_Request": {
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateOnlyRecord"
+                      },
+                      "parameters": {
+                        "entityName": "new_purchaserequestses",
+                        "recordId": "@triggerOutputs()?['body/new_purchaserequestsid']",
+                        "item/new_recoveryrequested": false
+                      },
+                      "authentication": "@parameters('$authentication')",
+                      "retryPolicy": {
+                        "type": "exponential",
+                        "count": 4,
+                        "interval": "PT5S",
+                        "minimumInterval": "PT5S",
+                        "maximumInterval": "PT1M"
+                      }
+                    },
+                    "runAfter": {}
+                  },
+                  "Recovery_Refused": {
+                    "type": "Terminate",
+                    "inputs": {
+                      "runStatus": "Failed"
+                    },
+                    "runAfter": {
+                      "Clear_Refused_Recovery_Request": [
+                        "Succeeded"
+                      ]
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Find_Decision_History": [
+                  "Succeeded"
+                ]
+              }
+            }
+          }
+        },
+        "CATCH": {
+          "type": "Scope",
+          "actions": {
+            "Recovery_Error_Log": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "parameters": {
+                  "entityName": "new_prworkflowexecutionlogs",
+                  "item/new_name": "Recovery workflow failure",
+                  "item/new_phase": "Recovery",
+                  "item/new_executionstatus": 100000004,
+                  "item/new_runid": "@workflow()?['run']?['name']",
+                  "item/new_startedon": "@utcNow()",
+                  "item/new_completedon": "@utcNow()",
+                  "item/new_errordetails": "Administrator recovery failed. Review this flow run; no history was deleted."
+                },
+                "authentication": "@parameters('$authentication')",
+                "retryPolicy": {
+                  "type": "none"
+                }
+              },
+              "runAfter": {}
+            }
+          },
+          "runAfter": {
+            "TRY": [
+              "Failed",
+              "TimedOut"
+            ]
+          }
+        },
+        "FINALLY": {
+          "type": "Scope",
+          "actions": {
+            "Recovery_Completion": {
+              "type": "Compose",
+              "inputs": "Recovery complete; prior execution and decision history retained.",
+              "runAfter": {}
+            }
+          },
+          "runAfter": {
+            "CATCH": [
+              "Succeeded",
+              "Skipped",
+              "Failed",
+              "TimedOut"
+            ]
+          }
+        },
+        "Propagate_Recovery_Failure": {
+          "type": "If",
+          "expression": "@or(equals(actions('TRY')?['status'],'Failed'),equals(actions('TRY')?['status'],'TimedOut'))",
+          "actions": {
+            "Recovery_Run_Failed": {
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed"
+              },
+              "runAfter": {}
+            }
+          },
+          "else": {
+            "actions": {}
+          },
+          "runAfter": {
+            "FINALLY": [
+              "Succeeded"
+            ]
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,41 @@
+{
+  "@odata.context": "https://org3da143fd.crm.dynamics.com/api/data/v9.2/$metadata#connectionreferences(connectionreferenceid,connectionreferencelogicalname,connectionreferencedisplayname,connectorid,connectionid,statecode)",
+  "value": [
+    {
+      "@odata.etag": "W/\"7348823\"",
+      "connectionid": "shared-commondataser-bcd0053f-f634-48e9-b77a-dc525217084a",
+      "connectorid": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+      "connectionreferencedisplayname": "Microsoft Dataverse InsuranceUnderwritingManagement-51413",
+      "statecode": 0,
+      "connectionreferenceid": "09c19398-c7d6-f111-a05d-0022480ba974",
+      "connectionreferencelogicalname": "new_sharedcommondataserviceforapps_51413"
+    },
+    {
+      "@odata.etag": "W/\"7348835\"",
+      "connectionid": "shared-office365-30dad202-4585-4688-b11b-1b7aabd7b50f",
+      "connectorid": "/providers/Microsoft.PowerApps/apis/shared_office365",
+      "connectionreferencedisplayname": "Office 365 Outlook InsuranceUnderwritingManagement-f047f",
+      "statecode": 0,
+      "connectionreferenceid": "4d1dd463-c9d6-f111-a05d-0022480ba974",
+      "connectionreferencelogicalname": "new_sharedoffice365_f047f"
+    },
+    {
+      "@odata.etag": "W/\"7665303\"",
+      "connectionid": null,
+      "connectorid": "/providers/Microsoft.PowerApps/apis/shared_conversionservice",
+      "connectionreferencedisplayname": "Content Conversion",
+      "statecode": 0,
+      "connectionreferenceid": "b4d6cece-522a-4cf3-a580-0f6083458eb2",
+      "connectionreferencelogicalname": "msdyn_ContentConversion"
+    },
+    {
+      "@odata.etag": "W/\"7665305\"",
+      "connectionid": null,
+      "connectorid": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+      "connectionreferencedisplayname": "Dataverse",
+      "statecode": 0,
+      "connectionreferenceid": "e0a5610b-c0d1-427d-9275-d0ba7f3b324c",
+      "connectionreferencelogicalname": "msdyn_Dataverse"
+    }
+  ]
+}

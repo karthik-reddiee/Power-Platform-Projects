@@ -1,0 +1,89 @@
+{
+  "change-guard": {
+    "requestId": "49c3b4f3-d293-49b5-9b39-1f573090dcb5",
+    "status": "PASS",
+    "fixtureNote": "Admin-created processing snapshot with Pending decision solely to exercise the integrity guard. No approval or approved decision was fabricated.",
+    "initialObservedState": 100000004,
+    "testEdit": "Amount changed from original snapshot 15000 to 17000",
+    "row": {
+      "@odata.context": "https://org3da143fd.crm.dynamics.com/api/data/v9.2/$metadata#new_purchaserequestses(new_submissionstate,new_invalidated,new_recoveryrequested,new_requestedamount,new_processingtoken,new_rejectionreason)/$entity",
+      "@odata.etag": "W/\"7702707\"",
+      "new_rejectionreason": "Business information changed after submission. Prior approvals cannot authorize the revised request.",
+      "new_recoveryrequested": false,
+      "new_purchaserequestsid": "49c3b4f3-d293-49b5-9b39-1f573090dcb5",
+      "_transactioncurrencyid_value": "eb7f1984-83d4-f111-a05c-0022480ba974",
+      "new_submissionstate": 100000009,
+      "new_processingtoken": "19b990f8-090d-4c56-9646-312754274e0e",
+      "new_invalidated": true,
+      "new_requestedamount": 17000.0
+    },
+    "history": [
+      {
+        "@odata.etag": "W/\"7702714\"",
+        "new_prapprovalhistoryid": "d6e40558-67e2-f111-84ea-0022480ba974",
+        "new_decision": 100000004,
+        "new_comments": "A submitted business field changed. Existing decisions are preserved in history but no longer authorize this revised request.",
+        "new_approvallevel": 100000000
+      }
+    ],
+    "executionLogs": []
+  },
+  "recovery": {
+    "requestId": "faea1762-6601-45c0-a276-a623a45db601",
+    "status": "PASS",
+    "beforeState": 100000006,
+    "repairedAmount": 15000,
+    "recoveryFlagRequested": true,
+    "row": {
+      "@odata.context": "https://org3da143fd.crm.dynamics.com/api/data/v9.2/$metadata#new_purchaserequestses(new_submissionstate,new_invalidated,new_recoveryrequested,new_requestedamount,new_processingtoken,new_rejectionreason)/$entity",
+      "@odata.etag": "W/\"7702789\"",
+      "new_rejectionreason": "Required approver configuration is missing, inactive, duplicated, not linked to an enabled internal user, or violates separation of duties.",
+      "new_recoveryrequested": false,
+      "new_purchaserequestsid": "faea1762-6601-45c0-a276-a623a45db601",
+      "_transactioncurrencyid_value": "eb7f1984-83d4-f111-a05c-0022480ba974",
+      "new_submissionstate": 100000007,
+      "new_processingtoken": "019af116-6fc2-4d03-886a-8129a7de62ae",
+      "new_invalidated": false,
+      "new_requestedamount": 15000.0
+    },
+    "history": [
+      {
+        "@odata.etag": "W/\"7698543\"",
+        "new_prapprovalhistoryid": "bc7b27df-60e2-f111-84ea-0022480ba974",
+        "new_decision": 100000006,
+        "new_comments": "Request title, employee, a positive INR amount, a current/future required date, category and business justification are required.",
+        "new_approvallevel": 100000000
+      },
+      {
+        "@odata.etag": "W/\"7702792\"",
+        "new_prapprovalhistoryid": "dde40558-67e2-f111-84ea-0022480ba974",
+        "new_decision": 100000007,
+        "new_comments": "Required approver configuration is missing, inactive, duplicated, not linked to an enabled internal user, or violates separation of duties.",
+        "new_approvallevel": 100000000
+      }
+    ],
+    "executionLogs": [
+      {
+        "@odata.etag": "W/\"7702696\"",
+        "new_prworkflowexecutionlogid": "d3e40558-67e2-f111-84ea-0022480ba974",
+        "new_executionstatus": 100000006,
+        "new_runid": "08584066999923185200814799239CU10",
+        "new_phase": "Recovery"
+      },
+      {
+        "@odata.etag": "W/\"7702794\"",
+        "new_prworkflowexecutionlogid": "019af116-6fc2-4d03-886a-8129a7de62ae",
+        "new_executionstatus": 100000004,
+        "new_runid": "08584066999892444353400771563CU15",
+        "new_phase": "Intake"
+      },
+      {
+        "@odata.etag": "W/\"7698545\"",
+        "new_prworkflowexecutionlogid": "faea1762-6601-45c0-a276-a623a45db601",
+        "new_executionstatus": 100000004,
+        "new_runid": "08584067027754637534567419509CU04",
+        "new_phase": "Intake"
+      }
+    ]
+  }
+}

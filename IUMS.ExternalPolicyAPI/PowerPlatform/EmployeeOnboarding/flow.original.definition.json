@@ -1,0 +1,313 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "actions": {
+    "Initialize_variable": {
+      "inputs": {
+        "variables": [
+          {
+            "name": "varEmployeeFolderName",
+            "type": "string",
+            "value": "@triggerOutputs()?['body/new_employeeid']"
+          }
+        ]
+      },
+      "runAfter": {},
+      "type": "InitializeVariable"
+    },
+    "Initialize_variable_1": {
+      "inputs": {
+        "variables": [
+          {
+            "name": "varEmployeeEmail",
+            "type": "string",
+            "value": "@triggerOutputs()?['body/new_email']"
+          }
+        ]
+      },
+      "runAfter": {
+        "Initialize_variable": [
+          "Succeeded"
+        ]
+      },
+      "type": "InitializeVariable"
+    },
+    "Initialize_variable_2": {
+      "inputs": {
+        "variables": [
+          {
+            "name": "varOnboardingTasks",
+            "type": "array",
+            "value": [
+              {
+                "AssignedTo": "it@company.com",
+                "Description": "Prepare laptop and workstation",
+                "TaskName": "Prepare Employee Workstation"
+              },
+              {
+                "AssignedTo": "it@company.com",
+                "Description": "Create employee email account",
+                "TaskName": "Create Company Email"
+              },
+              {
+                "AssignedTo": "hr@company.com",
+                "Description": "Complete employee documentation",
+                "TaskName": "Complete HR Documentation"
+              },
+              {
+                "AssignedTo": "hr@company.com",
+                "Description": "Schedule employee orientation",
+                "TaskName": "Schedule Orientation"
+              },
+              {
+                "AssignedTo": "manager@company.com",
+                "Description": "Assign an onboarding mentor",
+                "TaskName": "Assign Onboarding Mentor"
+              }
+            ]
+          }
+        ]
+      },
+      "runAfter": {
+        "Initialize_variable_1": [
+          "Succeeded"
+        ]
+      },
+      "type": "InitializeVariable"
+    },
+    "TRY_Onboarding": {
+      "actions": {
+        "Condition": {
+          "actions": {
+            "Apply_to_each": {
+              "actions": {
+                "Add_a_new_row": {
+                  "inputs": {
+                    "authentication": "@parameters('$authentication')",
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "CreateRecord"
+                    },
+                    "parameters": {
+                      "entityName": "new_onboardingtasks",
+                      "item/new_Employee@odata.bind": "@triggerOutputs()?['body/new_employeeonboardinggid']",
+                      "item/new_description": "@outputs('Create_new_folder')?['body/OData__ExtendedDescription']",
+                      "item/new_duedate": "@triggerOutputs()?['body/new_joiningdate']"
+                    }
+                  },
+                  "type": "OpenApiConnection"
+                }
+              },
+              "foreach": "@variables('varOnboardingTasks')",
+              "runAfter": {
+                "Create_new_folder": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Foreach"
+            },
+            "Create_new_folder": {
+              "inputs": {
+                "authentication": "@parameters('$authentication')",
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "CreateNewFolder"
+                },
+                "parameters": {
+                  "dataset": "https://wallstreetcscom.sharepoint.com",
+                  "parameters/path": "@concat('Employee-Onboarding/', variables('varEmployeeFolderName'))",
+                  "table": "d1342cf9-9739-4226-ab54-54ca6e5a831f"
+                }
+              },
+              "type": "OpenApiConnection"
+            },
+            "Send_an_email_(V2)": {
+              "inputs": {
+                "authentication": "@parameters('$authentication')",
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2"
+                },
+                "parameters": {
+                  "emailMessage/Body": "<p class=\"editor-paragraph\">Hi @{triggerOutputs()?['body/new_employeename']},<br>Welcome to our organization!<br><br>We are excited to have you join our team.<br><br>Here are your joining details:<br><br>Employee ID: @{triggerOutputs()?['body/new_employeeid']}<br><br>Department: @{triggerOutputs()?['body/new_department']}<br><br>Designation: @{triggerOutputs()?['body/new_designation']}<br><br>Joining Date: @{triggerOutputs()?['body/new_joiningdate']}<br><br>Reporting Manager: @{triggerOutputs()?['body/new_managername']}<br><br>Our HR and IT teams will coordinate your onboarding activities.<br><br>Your onboarding tasks have been created, and the relevant teams will work towards completing them before your joining date.<br><br>We look forward to working with you!<br><br>Best Regards,<br><br>Human Resources Team</p>",
+                  "emailMessage/Importance": "Normal",
+                  "emailMessage/Subject": "Welcome to @{outputs('Add_a_new_row')?['body/new_name']}– Your Onboarding Details",
+                  "emailMessage/To": "@variables('varEmployeeEmail')"
+                }
+              },
+              "runAfter": {
+                "Apply_to_each": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection"
+            },
+            "Send_an_email_(V2)_1": {
+              "inputs": {
+                "authentication": "@parameters('$authentication')",
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2"
+                },
+                "parameters": {
+                  "emailMessage/Body": "<p class=\"editor-paragraph\">Hello HR Team,<br><br>A new employee onboarding process has been initiated.<br><br>EMPLOYEE DETAILS<br><br>-------------------------<br><br>Employee Name: @{triggerOutputs()?['body/new_employeename']}<br><br>Employee ID: @{triggerOutputs()?['body/new_employeeid']}<br><br>Department: @{triggerOutputs()?['body/new_department']}<br><br>Designation: @{triggerOutputs()?['body/new_designation']}<br><br>Joining Date: @{triggerOutputs()?['body/new_joiningdate']}<br><br>Reporting Manager: @{triggerOutputs()?['body/new_managername']}<br><br>ONBOARDING ACTIVITIES<br><br>-------------------------<br><br>Five onboarding tasks have been automatically created and assigned to the respective teams.<br><br>Please coordinate with IT and the reporting manager to ensure all activities are completed before the employee's joining date.<br><br>Regards,<br><br>Employee Onboarding Automation System</p>",
+                  "emailMessage/Cc": "@triggerOutputs()?['body/new_manageremail']",
+                  "emailMessage/Importance": "Normal",
+                  "emailMessage/Subject": "New Employee Onboarding Initiated – @{triggerOutputs()?['body/new_employeename']}",
+                  "emailMessage/To": "@triggerOutputs()?['body/new_hremail']"
+                }
+              },
+              "runAfter": {
+                "Send_an_email_(V2)": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection"
+            },
+            "Update_a_row_1": {
+              "inputs": {
+                "authentication": "@parameters('$authentication')",
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord"
+                },
+                "parameters": {
+                  "entityName": "new_employeeonboardinggs",
+                  "item/new_onboardingstatus": 100000001,
+                  "recordId": "@triggerOutputs()?['body/new_employeeonboardinggid']"
+                }
+              },
+              "runAfter": {
+                "Send_an_email_(V2)_1": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection"
+            }
+          },
+          "else": {
+            "actions": {
+              "Terminate": {
+                "inputs": {
+                  "runError": {
+                    "code": "400",
+                    "message": "Employee validation failed. Mandatory information is missing."
+                  },
+                  "runStatus": "Failed"
+                },
+                "runAfter": {
+                  "Update_a_row": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "Terminate"
+              },
+              "Update_a_row": {
+                "inputs": {
+                  "authentication": "@parameters('$authentication')",
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "UpdateOnlyRecord"
+                  },
+                  "parameters": {
+                    "entityName": "new_employeeonboardinggs",
+                    "item/new_onboardingstatus": 100000003,
+                    "item/new_remarks": "Employee validation failed. Mandatory information is missing.",
+                    "recordId": "@triggerOutputs()?['body/_ownerid_value']"
+                  }
+                },
+                "type": "OpenApiConnection"
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/new_employeename']",
+                    ""
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/new_employeeid']",
+                    ""
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/new_email']",
+                    ""
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/new_joiningdate']",
+                    ""
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/new_manageremail']",
+                    ""
+                  ]
+                }
+              }
+            ]
+          },
+          "type": "If"
+        }
+      },
+      "runAfter": {
+        "Initialize_variable_2": [
+          "Succeeded"
+        ]
+      },
+      "type": "Scope"
+    }
+  },
+  "contentVersion": "1.0.0.0",
+  "outputs": {},
+  "parameters": {
+    "$authentication": {
+      "defaultValue": {},
+      "type": "SecureObject"
+    },
+    "$connections": {
+      "defaultValue": {},
+      "type": "Object"
+    }
+  },
+  "triggers": {
+    "When_a_row_is_added,_modified_or_deleted": {
+      "inputs": {
+        "authentication": "@parameters('$authentication')",
+        "host": {
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+          "connectionName": "shared_commondataserviceforapps",
+          "operationId": "SubscribeWebhookTrigger"
+        },
+        "parameters": {
+          "subscriptionRequest/entityname": "new_employeeonboardingg",
+          "subscriptionRequest/message": 1,
+          "subscriptionRequest/scope": 4
+        }
+      },
+      "type": "OpenApiConnectionWebhook"
+    }
+  }
+}

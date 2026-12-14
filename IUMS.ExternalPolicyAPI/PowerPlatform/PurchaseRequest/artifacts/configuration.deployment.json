@@ -1,0 +1,32 @@
+{
+  "policyId": "0897abe3-76e4-52ba-aec8-611a4d577402",
+  "ManagerConfigId": "738c6e53-af4f-5fe8-9ba8-7f2535bceaa4",
+  "FinanceConfigId": "b83e6b1f-24bd-50cb-ab7e-bbea6bda4b25",
+  "DirectorConfigId": "9c34be88-c307-5f25-aa22-398915db2b0e",
+  "new_PR_EnvironmentUrl": "2a41650c-5ce2-f111-84ea-0022480ba974",
+  "new_PR_OperationsEmail": "2f41650c-5ce2-f111-84ea-0022480ba974",
+  "new_PR_TimeZone": "95bb9b57-63e2-f111-84ea-0022480ba974",
+  "approvalsReference": {
+    "@odata.etag": "W/\"7693473\"",
+    "connectionid": "shared-approvals-14e46aeaa18a55489f3215c7685b7676",
+    "connectorid": "/providers/Microsoft.PowerApps/apis/shared_approvals",
+    "connectionreferenceid": "3441650c-5ce2-f111-84ea-0022480ba974",
+    "connectionreferencelogicalname": "new_pr_approvals"
+  },
+  "connections": {
+    "new_sharedcommondataserviceforapps_51413": {
+      "@odata.etag": "W/\"7348823\"",
+      "connectionid": "shared-commondataser-bcd0053f-f634-48e9-b77a-dc525217084a",
+      "connectorid": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+      "connectionreferenceid": "09c19398-c7d6-f111-a05d-0022480ba974",
+      "connectionreferencelogicalname": "new_sharedcommondataserviceforapps_51413"
+    },
+    "new_sharedoffice365_f047f": {
+      "@odata.etag": "W/\"7348835\"",
+      "connectionid": "shared-office365-30dad202-4585-4688-b11b-1b7aabd7b50f",
+      "connectorid": "/providers/Microsoft.PowerApps/apis/shared_office365",
+      "connectionreferenceid": "4d1dd463-c9d6-f111-a05d-0022480ba974",
+      "connectionreferencelogicalname": "new_sharedoffice365_f047f"
+    }
+  }
+}

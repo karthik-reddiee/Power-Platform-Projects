@@ -1,0 +1,35 @@
+{
+  "@odata.context": "https://org3da143fd.crm.dynamics.com/api/data/v9.2/$metadata#appmodules(appmoduleid,name,uniquename)",
+  "value": [
+    {
+      "@odata.etag": "W/\"7565580\"",
+      "uniquename": "new_ProductSupplierManagementApp",
+      "appmoduleid": "8096af0b-bad2-f111-a05b-0022480ba974",
+      "name": "Product Supplier Management App"
+    },
+    {
+      "@odata.etag": "W/\"7610777\"",
+      "uniquename": "new_InsuranceUnderwritingWorkbench",
+      "appmoduleid": "57b32a81-8ad6-f111-a05d-0022480ba974",
+      "name": "Insurance Underwriting Workbench"
+    },
+    {
+      "@odata.etag": "W/\"7565598\"",
+      "uniquename": "PowerPlatformEnvironmentSettings",
+      "appmoduleid": "f0e2c600-53a2-f111-b8db-7ced8d6f1037",
+      "name": "Power Platform Environment Settings"
+    },
+    {
+      "@odata.etag": "W/\"7565607\"",
+      "uniquename": "msdyn_SolutionHealthHub",
+      "appmoduleid": "ecbba997-5ba2-f111-b8db-7ced8d6f1037",
+      "name": "Solution Health Hub"
+    },
+    {
+      "@odata.etag": "W/\"7565616\"",
+      "uniquename": "mspp_PowerPageManagement",
+      "appmoduleid": "5920367b-60a2-f111-b8db-7ced8d6f1037",
+      "name": "Power Pages Management"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "requester": "EMP001",
+  "failureAlertEmail": "dummiemeh@gmail.com",
+  "automationOwner": "Existing Karthik account retained; no ownership changes",
+  "recoveryOperators": "Existing administrator only",
+  "approvalTesting": "Not run: actual approver responses still required",
+  "Manager": {
+    "email": "vduddukuri@wscs.ai",
+    "active": true,
+    "eligibleTenantUserFound": true,
+    "userId": "cee8c0d7-6de2-f111-84ea-0022480ba974",
+    "readback": {
+      "@odata.context": "https://org3da143fd.crm.dynamics.com/api/data/v9.2/$metadata#new_prapproverconfigurations(new_email,new_active,_new_user_value,new_approvallevel)/$entity",
+      "@odata.etag": "W/\"7705881\"",
+      "new_active": true,
+      "_new_user_value": "cee8c0d7-6de2-f111-84ea-0022480ba974",
+      "_organizationid_value": "cfc43d94-d9a2-f111-aaa0-000d3a35772c",
+      "new_prapproverconfigurationid": "738c6e53-af4f-5fe8-9ba8-7f2535bceaa4",
+      "new_email": "vduddukuri@wscs.ai",
+      "new_approvallevel": 1
+    },
+    "approverRoleVerified": true,
+    "readOnlyProfileVerified": true
+  },
+  "Finance": {
+    "email": "vgundaboina@wscs.ai",
+    "active": true,
+    "eligibleTenantUserFound": true,
+    "userId": "58e607e6-6de2-f111-84ea-0022480ba974",
+    "readback": {
+      "@odata.context": "https://org3da143fd.crm.dynamics.com/api/data/v9.2/$metadata#new_prapproverconfigurations(new_email,new_active,_new_user_value,new_approvallevel)/$entity",
+      "@odata.etag": "W/\"7705891\"",
+      "new_active": true,
+      "_new_user_value": "58e607e6-6de2-f111-84ea-0022480ba974",
+      "_organizationid_value": "cfc43d94-d9a2-f111-aaa0-000d3a35772c",
+      "new_prapproverconfigurationid": "b83e6b1f-24bd-50cb-ab7e-bbea6bda4b25",
+      "new_email": "vgundaboina@wscs.ai",
+      "new_approvallevel": 2
+    },
+    "approverRoleVerified": true,
+    "readOnlyProfileVerified": true
+  },
+  "Director": {
+    "email": "snunugonda@wscs.ai",
+    "active": true,
+    "eligibleTenantUserFound": true,
+    "userId": "0ec0de44-6ee2-f111-84ea-0022480ba974",
+    "readback": {
+      "@odata.context": "https://org3da143fd.crm.dynamics.com/api/data/v9.2/$metadata#new_prapproverconfigurations(new_email,new_active,_new_user_value,new_approvallevel)/$entity",
+      "@odata.etag": "W/\"7705900\"",
+      "new_active": true,
+      "_new_user_value": "0ec0de44-6ee2-f111-84ea-0022480ba974",
+      "_organizationid_value": "cfc43d94-d9a2-f111-aaa0-000d3a35772c",
+      "new_prapproverconfigurationid": "9c34be88-c307-5f25-aa22-398915db2b0e",
+      "new_email": "snunugonda@wscs.ai",
+      "new_approvallevel": 3
+    },
+    "approverRoleVerified": true,
+    "readOnlyProfileVerified": true
+  }
+}

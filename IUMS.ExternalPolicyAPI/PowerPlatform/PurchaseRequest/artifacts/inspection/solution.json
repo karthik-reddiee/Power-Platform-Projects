@@ -1,0 +1,15 @@
+{
+  "@odata.context": "https://org3da143fd.crm.dynamics.com/api/data/v9.2/$metadata#solutions(uniquename,friendlyname,version,publisherid,publisherid(customizationprefix,customizationoptionvalueprefix))/$entity",
+  "@odata.etag": "W/\"7222883\"",
+  "solutionid": "c008f9b1-51d4-f111-a05c-0022480ba974",
+  "uniquename": "InsuranceUnderwritingManagement",
+  "version": "1.0.0.0",
+  "friendlyname": "Insurance Underwriting Management",
+  "_organizationid_value": "cfc43d94-d9a2-f111-aaa0-000d3a35772c",
+  "publisherid": {
+    "@odata.etag": "W/\"2134184\"",
+    "publisherid": "d21aab71-79e7-11dd-8874-00188b01e34f",
+    "customizationoptionvalueprefix": 10000,
+    "customizationprefix": "new"
+  }
+}

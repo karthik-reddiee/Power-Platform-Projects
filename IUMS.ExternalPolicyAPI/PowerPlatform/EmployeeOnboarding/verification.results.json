@@ -1,0 +1,132 @@
+{
+  "flowName": "WF_Employee_Onboarding_Automation",
+  "environmentId": "c3a11860-6317-e2da-89c6-a35845dfcb0d",
+  "flowId": "22c4a256-f6d6-4afb-92d1-181cfb21b901",
+  "savedState": "Started",
+  "rootCause": {
+    "field": "item/new_Employee@odata.bind",
+    "incorrect": "@triggerOutputs()?['body/new_employeeonboardinggid']",
+    "correct": "@concat('new_employeeonboardinggs(', triggerOutputs()?['body/new_employeeonboardinggid'], ')')",
+    "finding": "The GUID from the reported error is the existing EMP001 employee primary key. It was supplied as a bare OData path rather than an entity reference."
+  },
+  "validationMandatoryFields": [
+    "new_employeename",
+    "new_employeeid",
+    "new_email",
+    "new_joiningdate",
+    "new_manageremail",
+    "new_hremail"
+  ],
+  "trigger": {
+    "message": 1,
+    "changeType": "Added only",
+    "scope": 4,
+    "selfTriggerOnStatusUpdate": false,
+    "recommendation": "Keep Added only for the stated creation-only requirement. Do not filter out missing mandatory values at the trigger: those records must reach the validation-failure branch. If modification-based retries are later required, select relevant input columns, exclude fields written by this flow, require a retry-eligible status, and add idempotency before allowing reprocessing."
+  },
+  "tests": {
+    "valid": {
+      "employeeId": "WFVALID1116114441",
+      "employeePrimaryKey": "d4bdfbe5-c5a8-489d-87e7-155e38f6b14d",
+      "runId": "08584067773576843176164964015CU08",
+      "runStatus": "Succeeded",
+      "runError": null,
+      "taskCount": 5,
+      "employeeStatus": 100000001,
+      "actions": {
+        "Add_a_new_row": "Succeeded",
+        "Apply_to_each": "Succeeded",
+        "Condition": "Succeeded",
+        "Create_new_folder": "Succeeded",
+        "Initialize_variable": "Succeeded",
+        "Initialize_variable_1": "Succeeded",
+        "Initialize_variable_2": "Succeeded",
+        "Send_an_email_(V2)": "Succeeded",
+        "Send_an_email_(V2)_1": "Succeeded",
+        "Terminate": "Skipped",
+        "TRY_Onboarding": "Succeeded",
+        "Update_a_row": "Skipped",
+        "Update_a_row_1": "Succeeded"
+      },
+      "runUrl": "https://make.powerautomate.com/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d/flows/22c4a256-f6d6-4afb-92d1-181cfb21b901/runs/08584067773576843176164964015CU08",
+      "folderUrl": "https://wallstreetcscom.sharepoint.com/Shared%20Documents/Employee-Onboarding/WFVALID1116114441",
+      "tasks": [
+        {
+          "new_name": "Prepare Employee Workstation",
+          "new_taskname": "Prepare Employee Workstation",
+          "new_description": "Prepare laptop and workstation",
+          "new_duedate": "2026-12-01T00:00:00Z",
+          "new_assignedto": "kusham@wscs.ai",
+          "new_taskstatus": 100000000,
+          "_new_employee_value": "d4bdfbe5-c5a8-489d-87e7-155e38f6b14d"
+        },
+        {
+          "new_name": "Create Company Email",
+          "new_taskname": "Create Company Email",
+          "new_description": "Create employee email account",
+          "new_duedate": "2026-12-01T00:00:00Z",
+          "new_assignedto": "kusham@wscs.ai",
+          "new_taskstatus": 100000000,
+          "_new_employee_value": "d4bdfbe5-c5a8-489d-87e7-155e38f6b14d"
+        },
+        {
+          "new_name": "Complete HR Documentation",
+          "new_taskname": "Complete HR Documentation",
+          "new_description": "Complete employee documentation",
+          "new_duedate": "2026-12-01T00:00:00Z",
+          "new_assignedto": "kusham@wscs.ai",
+          "new_taskstatus": 100000000,
+          "_new_employee_value": "d4bdfbe5-c5a8-489d-87e7-155e38f6b14d"
+        },
+        {
+          "new_name": "Schedule Orientation",
+          "new_taskname": "Schedule Orientation",
+          "new_description": "Schedule employee orientation",
+          "new_duedate": "2026-12-01T00:00:00Z",
+          "new_assignedto": "kusham@wscs.ai",
+          "new_taskstatus": 100000000,
+          "_new_employee_value": "d4bdfbe5-c5a8-489d-87e7-155e38f6b14d"
+        },
+        {
+          "new_name": "Assign Onboarding Mentor",
+          "new_taskname": "Assign Onboarding Mentor",
+          "new_description": "Assign an onboarding mentor",
+          "new_duedate": "2026-12-01T00:00:00Z",
+          "new_assignedto": "kusham@wscs.ai",
+          "new_taskstatus": 100000000,
+          "_new_employee_value": "d4bdfbe5-c5a8-489d-87e7-155e38f6b14d"
+        }
+      ]
+    },
+    "invalid": {
+      "employeeId": "WFINVALID1116114441",
+      "employeePrimaryKey": "b3ec5277-e918-4d56-bbd1-f2b5b38d2e9d",
+      "runId": "08584067772697685727252840058CU25",
+      "runStatus": "Failed",
+      "runError": {
+        "code": "400",
+        "message": "Employee validation failed. Mandatory information is missing."
+      },
+      "taskCount": 0,
+      "employeeStatus": 100000003,
+      "actions": {
+        "Add_a_new_row": "Skipped",
+        "Apply_to_each": "Skipped",
+        "Condition": "Cancelled",
+        "Create_new_folder": "Skipped",
+        "Initialize_variable": "Succeeded",
+        "Initialize_variable_1": "Succeeded",
+        "Initialize_variable_2": "Succeeded",
+        "Send_an_email_(V2)": "Skipped",
+        "Send_an_email_(V2)_1": "Skipped",
+        "Terminate": "Succeeded",
+        "TRY_Onboarding": "Cancelled",
+        "Update_a_row": "Succeeded",
+        "Update_a_row_1": "Skipped"
+      },
+      "runUrl": "https://make.powerautomate.com/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d/flows/22c4a256-f6d6-4afb-92d1-181cfb21b901/runs/08584067772697685727252840058CU25"
+    }
+  },
+  "testArtifactsRetained": true,
+  "originalEMP001Modified": false
+}

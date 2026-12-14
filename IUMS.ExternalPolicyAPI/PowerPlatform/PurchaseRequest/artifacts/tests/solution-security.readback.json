@@ -1,0 +1,59 @@
+{
+  "requesterRole": {
+    "id": "b91459ab-5ce2-f111-84ea-0022480ba974",
+    "solutionMember": true
+  },
+  "approverRole": {
+    "id": "a37812b2-5ce2-f111-84ea-0022480ba974",
+    "solutionMember": true
+  },
+  "operatorRole": {
+    "id": "b17812b2-5ce2-f111-84ea-0022480ba974",
+    "solutionMember": true
+  },
+  "readOnlyProfile": {
+    "id": "8aba35b8-5ce2-f111-84ea-0022480ba974",
+    "solutionMember": true,
+    "approvalStatusPermissions": {
+      "@odata.etag": "W/\"7698883\"",
+      "attributelogicalname": "new_approvalstatus",
+      "fieldpermissionid": "98040e40-63e2-f111-84ea-0022480ba974",
+      "canupdate": 0,
+      "cancreate": 0,
+      "canread": 4
+    }
+  },
+  "automationControlProfile": {
+    "id": "fb8b94be-60e2-f111-84ea-0022480ba974",
+    "solutionMember": true,
+    "approvalStatusPermissions": {
+      "@odata.etag": "W/\"7698890\"",
+      "attributelogicalname": "new_approvalstatus",
+      "fieldpermissionid": "99040e40-63e2-f111-84ea-0022480ba974",
+      "canupdate": 4,
+      "cancreate": 4,
+      "canread": 4
+    }
+  },
+  "recoveryOperatorProfile": {
+    "id": "11bc5946-63e2-f111-84ea-0022480ba974",
+    "solutionMember": true
+  },
+  "new_PR_EnvironmentUrl": {
+    "id": "2a41650c-5ce2-f111-84ea-0022480ba974",
+    "solutionMember": true
+  },
+  "new_PR_OperationsEmail": {
+    "id": "2f41650c-5ce2-f111-84ea-0022480ba974",
+    "solutionMember": true
+  },
+  "new_PR_TimeZone": {
+    "id": "95bb9b57-63e2-f111-84ea-0022480ba974",
+    "solutionMember": true
+  },
+  "approvalsReference": {
+    "id": "3441650c-5ce2-f111-84ea-0022480ba974",
+    "solutionMember": true,
+    "componentType": 10165
+  }
+}

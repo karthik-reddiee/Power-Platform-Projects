@@ -1,0 +1,50 @@
+{
+  "employee": {
+    "displayName": "Employee Onboardings",
+    "logicalName": "new_employeeonboardingg",
+    "entitySetName": "new_employeeonboardinggs",
+    "primaryKey": "new_employeeonboardinggid",
+    "primaryName": "new_employeename",
+    "customEmployeeID": {
+      "logicalName": "new_employeeid",
+      "type": "String"
+    }
+  },
+  "task": {
+    "displayName": "Onboarding Tasks",
+    "logicalName": "new_onboardingtask",
+    "entitySetName": "new_onboardingtasks",
+    "primaryKey": "new_onboardingtaskid",
+    "primaryName": "new_name",
+    "columns": {
+      "Task Name": "new_taskname",
+      "Description": "new_description",
+      "Due Date": "new_duedate",
+      "Assigned To": {
+        "logicalName": "new_assignedto",
+        "type": "String"
+      },
+      "Task Status": "new_taskstatus"
+    }
+  },
+  "relationship": {
+    "MetadataId": "f8dbcc01-b0ea-4f84-b1da-a9e042dafdee",
+    "ReferencedAttribute": "systemuserid",
+    "ReferencedEntity": "systemuser",
+    "ReferencingAttribute": "modifiedby",
+    "ReferencingEntityNavigationPropertyName": "modifiedby",
+    "SchemaName": "lk_new_onboardingtask_modifiedby"
+  },
+  "taskStatus": {
+    "Pending": 100000000,
+    "InProgress": 100000001,
+    "Completed": 100000002
+  },
+  "employeeStatus": {
+    "Pending": 100000000,
+    "InProgress": 100000001,
+    "Completed": 100000002,
+    "Failed": 100000003
+  },
+  "source": "Live Dataverse metadata retrieved through PAC Model Builder and Dataverse Web API"
+}

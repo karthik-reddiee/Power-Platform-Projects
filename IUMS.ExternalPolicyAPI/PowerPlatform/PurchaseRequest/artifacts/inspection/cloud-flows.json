@@ -1,0 +1,1132 @@
+{
+  "value": [
+    {
+      "name": "22c4a256-f6d6-4afb-92d1-181cfb21b901",
+      "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d/flows/22c4a256-f6d6-4afb-92d1-181cfb21b901",
+      "type": "Microsoft.ProcessSimple/environments/flows",
+      "properties": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+        "displayName": "WF_Employee_Onboarding_Automation",
+        "userType": "Owner",
+        "state": "Started",
+        "connectionReferences": {
+          "shared_commondataserviceforapps": {
+            "connectionName": "shared-commondataser-435dde06-eec2-4e2f-91cf-8a971f3fbb3b",
+            "source": "Embedded",
+            "impersonation": {},
+            "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+            "displayName": "Microsoft Dataverse",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon.png",
+            "brandColor": "",
+            "tier": "Premium",
+            "apiName": "commondataserviceforapps",
+            "isProcessSimpleApiReferenceConversionAlreadyDone": false
+          },
+          "shared_office365": {
+            "connectionName": "shared-office365-ffbf70f1-32d7-4c2a-a41f-a4dc05b0c61d",
+            "source": "Embedded",
+            "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "displayName": "Office 365 Outlook",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1831/1.0.1831.5113/office365/icon.png",
+            "brandColor": "#0078D4",
+            "tier": "Standard",
+            "apiName": "office365",
+            "isProcessSimpleApiReferenceConversionAlreadyDone": false
+          },
+          "shared_sharepointonline": {
+            "connectionName": "shared-sharepointonl-dc7353b2-121f-4bf4-a769-66f368845969",
+            "source": "Embedded",
+            "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "displayName": "SharePoint",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+            "brandColor": "",
+            "tier": "Standard",
+            "apiName": "sharepointonline",
+            "isProcessSimpleApiReferenceConversionAlreadyDone": false
+          }
+        },
+        "createdTime": "2026-11-16T11:13:06.9747834Z",
+        "lastModifiedTime": "2026-11-16T11:44:06.5670035Z",
+        "environment": {
+          "name": "c3a11860-6317-e2da-89c6-a35845dfcb0d",
+          "type": "Microsoft.ProcessSimple/environments",
+          "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d"
+        },
+        "definitionSummary": {
+          "triggers": [
+            {
+              "type": "OpenApiConnectionWebhook",
+              "swaggerOperationId": "SubscribeWebhookTrigger"
+            }
+          ],
+          "actions": [
+            {
+              "type": "InitializeVariable"
+            },
+            {
+              "type": "InitializeVariable"
+            },
+            {
+              "type": "InitializeVariable"
+            },
+            {
+              "type": "Scope"
+            },
+            {
+              "type": "If"
+            },
+            {
+              "type": "Foreach"
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "CreateNewFolder"
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "SendEmailV2"
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "SendEmailV2"
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "UpdateOnlyRecord"
+            },
+            {
+              "type": "Terminate"
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "UpdateOnlyRecord"
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "CreateRecord"
+            }
+          ]
+        },
+        "creator": {
+          "tenantId": "b005c21b-66da-4f1e-a609-e7558d6451dc",
+          "objectId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2",
+          "userId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2",
+          "userType": "ActiveDirectory"
+        },
+        "provisioningMethod": "FromDefinition",
+        "flowFailureAlertSubscribed": true,
+        "isManaged": false
+      }
+    },
+    {
+      "name": "5bf1609c-7a6f-acb2-4e65-2a1e9216fcc9",
+      "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d/flows/5bf1609c-7a6f-acb2-4e65-2a1e9216fcc9",
+      "type": "Microsoft.ProcessSimple/environments/flows",
+      "properties": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+        "displayName": "IUMS - Retrieve External Policies",
+        "state": "Started",
+        "sharingType": "CommonDataService",
+        "connectionReferences": {},
+        "createdTime": "2026-11-13T13:41:33Z",
+        "lastModifiedTime": "2026-11-13T13:42:13Z",
+        "flowSuspensionReason": "None",
+        "environment": {
+          "name": "c3a11860-6317-e2da-89c6-a35845dfcb0d",
+          "type": "Microsoft.ProcessSimple/environments",
+          "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d"
+        },
+        "definitionSummary": {
+          "triggers": [
+            {
+              "type": "Request",
+              "kind": "PowerAppV2",
+              "metadata": {
+                "operationMetadataId": "fb31be9c-3817-4772-90cd-667d8708014e"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "type": "Http",
+              "metadata": {
+                "operationMetadataId": "408e2c19-7cbe-4eca-b259-ff076011d005"
+              }
+            },
+            {
+              "type": "Response",
+              "kind": "PowerApp",
+              "metadata": {
+                "operationMetadataId": "00c3b018-8d9d-4c8e-94b7-4115e3b2ad81"
+              }
+            }
+          ]
+        },
+        "owningUser": {
+          "id": "3cdcde84-03a2-f111-b8db-7ced8d6f1037",
+          "azureActiveDirectoryObjectId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2"
+        },
+        "flowFailureAlertSubscribed": false,
+        "workflowEntityId": "fc39d3ed-67df-f111-84e9-0022480ba974",
+        "workflowUniqueId": "8f311094-7bb7-4c1a-98d0-73be60c7adeb",
+        "isManaged": false,
+        "componentState": "Published",
+        "isCustomizable": {
+          "value": true,
+          "canBeChanged": true,
+          "managedPropertyLogicalName": "iscustomizableanddeletable"
+        },
+        "resourceId": "5bf1609c-7a6f-acb2-4e65-2a1e9216fcc9",
+        "machineDescriptionData": {},
+        "flowOpenAiData": {
+          "isConsequential": false,
+          "isConsequentialFlagOverwritten": false
+        }
+      }
+    },
+    {
+      "name": "79612ebb-1f4a-426c-85e0-2a34b9e304f0",
+      "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d/flows/79612ebb-1f4a-426c-85e0-2a34b9e304f0",
+      "type": "Microsoft.ProcessSimple/environments/flows",
+      "properties": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+        "displayName": "IUMS - Generate AI Risk Assessment",
+        "userType": "Owner",
+        "state": "Started",
+        "connectionReferences": {
+          "shared_commondataserviceforapps": {
+            "connectionName": "shared-commondataser-435dde06-eec2-4e2f-91cf-8a971f3fbb3b",
+            "source": "Embedded",
+            "impersonation": {},
+            "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+            "displayName": "Microsoft Dataverse",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon.png",
+            "brandColor": "",
+            "tier": "Premium",
+            "apiName": "commondataserviceforapps",
+            "isProcessSimpleApiReferenceConversionAlreadyDone": false
+          }
+        },
+        "createdTime": "2026-11-04T08:27:21.5981541Z",
+        "lastModifiedTime": "2026-11-12T14:44:06.3289922Z",
+        "environment": {
+          "name": "c3a11860-6317-e2da-89c6-a35845dfcb0d",
+          "type": "Microsoft.ProcessSimple/environments",
+          "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d"
+        },
+        "definitionSummary": {
+          "triggers": [
+            {
+              "type": "Request",
+              "kind": "ApiConnection",
+              "metadata": {
+                "operationMetadataId": "23683513-b18a-42ad-8f18-aa1c5ac00d7d"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "type": "If",
+              "metadata": {
+                "operationMetadataId": "eaff62b6-b873-43c2-94fd-1854bc020cac"
+              }
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "GetItem",
+              "metadata": {
+                "operationMetadataId": "f46e3990-2a2a-46e3-9eec-20bd64dc2efb"
+              }
+            },
+            {
+              "type": "Compose",
+              "metadata": {
+                "operationMetadataId": "82c15f42-bbdc-437b-8679-d47d60033d15"
+              }
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "PredictV2",
+              "metadata": {
+                "flowSystemMetadata": {
+                  "portalOperationId": "aibuilderpredict_customprompt",
+                  "portalOperationGroup": "aibuilder",
+                  "portalOperationApiDisplayNameOverride": "AI Builder",
+                  "portalOperationIconOverride": "https://content.powerapps.com/resource/makerx/static/pauto/images/designeroperations/aibuilderIcon2026.8e878397.png",
+                  "portalOperationBrandColorOverride": "#0A76C4",
+                  "portalOperationApiTierOverride": "Standard"
+                },
+                "operationMetadataId": "d7092881-33e4-4b21-90b5-99ac530aa5e7"
+              }
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "CreateRecord",
+              "metadata": {
+                "operationMetadataId": "834cfc45-7271-421f-97cd-a6be37a0fbd1"
+              }
+            },
+            {
+              "type": "Terminate",
+              "metadata": {
+                "operationMetadataId": "b13cda72-e157-4b5b-82c2-452bd18b340f"
+              }
+            }
+          ]
+        },
+        "creator": {
+          "tenantId": "b005c21b-66da-4f1e-a609-e7558d6451dc",
+          "objectId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2",
+          "userId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2",
+          "userType": "ActiveDirectory"
+        },
+        "provisioningMethod": "FromDefinition",
+        "flowFailureAlertSubscribed": true,
+        "isManaged": false
+      }
+    },
+    {
+      "name": "100c6201-38d5-47a6-b9da-dfd55f2f9ee7",
+      "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d/flows/100c6201-38d5-47a6-b9da-dfd55f2f9ee7",
+      "type": "Microsoft.ProcessSimple/environments/flows",
+      "properties": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+        "displayName": "IUMS - Auto Populate Risk Coordinates",
+        "userType": "Owner",
+        "state": "Started",
+        "connectionReferences": {
+          "shared_commondataserviceforapps": {
+            "connectionName": "shared-commondataser-435dde06-eec2-4e2f-91cf-8a971f3fbb3b",
+            "source": "Embedded",
+            "impersonation": {},
+            "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+            "displayName": "Microsoft Dataverse",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon.png",
+            "brandColor": "",
+            "tier": "Premium",
+            "apiName": "commondataserviceforapps",
+            "isProcessSimpleApiReferenceConversionAlreadyDone": false
+          },
+          "shared_iums-20location-20information-20api-5f4471b2a03-4fdf7050b9f52524": {
+            "connectionName": "8e2bfad6-a482-4739-a61e-81ebd8bddcc1",
+            "source": "Embedded",
+            "id": "/providers/Microsoft.PowerApps/apis/shared_iums-20location-20information-20api-5f4471b2a03-4fdf7050b9f52524",
+            "displayName": "IUMS Location Information API",
+            "iconUri": "https://defaulticons.powerapps.com/defaulticons/api-dedicated.png",
+            "brandColor": "#0078D4",
+            "tier": "NotSpecified",
+            "apiName": "iums-20location-20information-20api-5f4471b2a03-4fdf7050b9f52524",
+            "isProcessSimpleApiReferenceConversionAlreadyDone": false
+          }
+        },
+        "createdTime": "2026-11-03T15:23:31.9298535Z",
+        "lastModifiedTime": "2026-11-03T15:36:02.1545076Z",
+        "environment": {
+          "name": "c3a11860-6317-e2da-89c6-a35845dfcb0d",
+          "type": "Microsoft.ProcessSimple/environments",
+          "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d"
+        },
+        "definitionSummary": {
+          "triggers": [
+            {
+              "type": "OpenApiConnectionWebhook",
+              "swaggerOperationId": "SubscribeWebhookTrigger"
+            }
+          ],
+          "actions": [
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "SearchLocation"
+            },
+            {
+              "type": "If"
+            },
+            {
+              "type": "Foreach"
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "UpdateOnlyRecord"
+            }
+          ]
+        },
+        "creator": {
+          "tenantId": "b005c21b-66da-4f1e-a609-e7558d6451dc",
+          "objectId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2",
+          "userId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2",
+          "userType": "ActiveDirectory"
+        },
+        "provisioningMethod": "FromDefinition",
+        "flowFailureAlertSubscribed": true,
+        "isManaged": false
+      }
+    },
+    {
+      "name": "1baaabfd-c4ec-4118-9476-d95576f132e9",
+      "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d/flows/1baaabfd-c4ec-4118-9476-d95576f132e9",
+      "type": "Microsoft.ProcessSimple/environments/flows",
+      "properties": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+        "displayName": "IUMS - Underwriting Status Email",
+        "userType": "Owner",
+        "state": "Started",
+        "connectionReferences": {
+          "shared_office365": {
+            "connectionName": "shared-office365-ffbf70f1-32d7-4c2a-a41f-a4dc05b0c61d",
+            "source": "Invoker",
+            "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "displayName": "Office 365 Outlook",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1831/1.0.1831.5113/office365/icon.png",
+            "brandColor": "#0078D4",
+            "tier": "Standard",
+            "apiName": "office365",
+            "isProcessSimpleApiReferenceConversionAlreadyDone": false
+          }
+        },
+        "createdTime": "2026-11-03T14:56:05.5971289Z",
+        "lastModifiedTime": "2026-11-03T14:56:07.1824537Z",
+        "environment": {
+          "name": "c3a11860-6317-e2da-89c6-a35845dfcb0d",
+          "type": "Microsoft.ProcessSimple/environments",
+          "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d"
+        },
+        "definitionSummary": {
+          "triggers": [
+            {
+              "type": "Request",
+              "kind": "Button"
+            }
+          ],
+          "actions": [
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "SendEmailV2"
+            }
+          ]
+        },
+        "creator": {
+          "tenantId": "b005c21b-66da-4f1e-a609-e7558d6451dc",
+          "objectId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2",
+          "userId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2",
+          "userType": "ActiveDirectory"
+        },
+        "provisioningMethod": "FromDefinition",
+        "flowFailureAlertSubscribed": true,
+        "isManaged": false
+      }
+    },
+    {
+      "name": "70dc611f-b22d-448f-ba3c-d06627e38e03",
+      "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d/flows/70dc611f-b22d-448f-ba3c-d06627e38e03",
+      "type": "Microsoft.ProcessSimple/environments/flows",
+      "properties": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+        "displayName": "Save Office 365 email attachments to specified OneDrive for Business folder",
+        "userType": "Owner",
+        "state": "Started",
+        "connectionReferences": {
+          "shared_office365": {
+            "connectionName": "shared-office365-ffbf70f1-32d7-4c2a-a41f-a4dc05b0c61d",
+            "source": "Embedded",
+            "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "displayName": "Office 365 Outlook",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1831/1.0.1831.5113/office365/icon.png",
+            "brandColor": "#0078D4",
+            "tier": "Standard",
+            "apiName": "office365",
+            "isProcessSimpleApiReferenceConversionAlreadyDone": false
+          },
+          "shared_onedriveforbusiness": {
+            "connectionName": "2992192bffd347c6906cb41cf19a49d2",
+            "source": "Embedded",
+            "id": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+            "displayName": "OneDrive for Business",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4902/onedriveforbusiness/icon.png",
+            "brandColor": "#0078D4",
+            "tier": "Standard",
+            "apiName": "onedriveforbusiness",
+            "isProcessSimpleApiReferenceConversionAlreadyDone": false
+          }
+        },
+        "createdTime": "2026-11-03T14:39:39.193612Z",
+        "lastModifiedTime": "2026-11-03T14:45:02.8675447Z",
+        "templateName": "177df3c050e611e78ced3beedb3cacd3",
+        "environment": {
+          "name": "c3a11860-6317-e2da-89c6-a35845dfcb0d",
+          "type": "Microsoft.ProcessSimple/environments",
+          "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d"
+        },
+        "definitionSummary": {
+          "triggers": [
+            {
+              "type": "OpenApiConnectionNotification",
+              "swaggerOperationId": "OnNewEmailV3",
+              "metadata": {
+                "operationMetadataId": "c036da38-c396-402c-8309-7568c10ec977"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "type": "Foreach"
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "CreateFile"
+            }
+          ]
+        },
+        "creator": {
+          "tenantId": "b005c21b-66da-4f1e-a609-e7558d6451dc",
+          "objectId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2",
+          "userId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2",
+          "userType": "ActiveDirectory"
+        },
+        "provisioningMethod": "FromDefinition",
+        "flowFailureAlertSubscribed": true,
+        "isManaged": false
+      }
+    },
+    {
+      "name": "edc79429-d4d9-5cd2-5644-3b81c65deace",
+      "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d/flows/edc79429-d4d9-5cd2-5644-3b81c65deace",
+      "type": "Microsoft.ProcessSimple/environments/flows",
+      "properties": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+        "displayName": "Button -> List rows,Apply to each,List rows 2,Apply to each 2,Updat...",
+        "state": "Started",
+        "sharingType": "CommonDataService",
+        "connectionReferences": {},
+        "createdTime": "2026-11-03T10:52:23Z",
+        "lastModifiedTime": "2026-11-03T10:59:52Z",
+        "flowSuspensionReason": "None",
+        "environment": {
+          "name": "c3a11860-6317-e2da-89c6-a35845dfcb0d",
+          "type": "Microsoft.ProcessSimple/environments",
+          "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d"
+        },
+        "definitionSummary": {
+          "triggers": [
+            {
+              "type": "Request",
+              "kind": "Button",
+              "metadata": {
+                "operationMetadataId": "93a8404f-6fd8-4339-a2fa-09c3728795d9"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "GetItem",
+              "metadata": {
+                "operationMetadataId": "49dbaa05-6512-455a-84a6-faeec743daa0"
+              },
+              "api": {
+                "name": "shared_commondataserviceforapps",
+                "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                "type": "/providers/Microsoft.PowerApps/apis",
+                "properties": {
+                  "displayName": "Microsoft Dataverse",
+                  "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon.png",
+                  "metadata": {
+                    "source": "marketplace",
+                    "brandColor": "",
+                    "useNewApimVersion": "true",
+                    "version": {
+                      "previous": "releases/v1.0.1834\\1.0.1834.5101",
+                      "current": "releases/v1.0.1835\\1.0.1835.5113"
+                    },
+                    "OperationIcons": {
+                      "mcp_ContactCenterMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ContactCenterMCPServer.png",
+                      "mcp_ERPMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ERPMCPServer.png",
+                      "mcp_SalesMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_SalesMCPServer.png",
+                      "mcp_ServiceMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ServiceMCPServer.png"
+                    }
+                  },
+                  "tier": "Premium",
+                  "isCustomApi": false,
+                  "description": "Provides access to Microsoft Dataverse actions and triggers for Power Platform environments."
+                }
+              }
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "ListRecords",
+              "metadata": {
+                "operationMetadataId": "8f9972b5-b95c-4cbe-bae1-edddf05dc379"
+              },
+              "api": {
+                "name": "shared_commondataserviceforapps",
+                "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                "type": "/providers/Microsoft.PowerApps/apis",
+                "properties": {
+                  "displayName": "Microsoft Dataverse",
+                  "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon.png",
+                  "metadata": {
+                    "source": "marketplace",
+                    "brandColor": "",
+                    "useNewApimVersion": "true",
+                    "version": {
+                      "previous": "releases/v1.0.1834\\1.0.1834.5101",
+                      "current": "releases/v1.0.1835\\1.0.1835.5113"
+                    },
+                    "OperationIcons": {
+                      "mcp_ContactCenterMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ContactCenterMCPServer.png",
+                      "mcp_ERPMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ERPMCPServer.png",
+                      "mcp_SalesMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_SalesMCPServer.png",
+                      "mcp_ServiceMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ServiceMCPServer.png"
+                    }
+                  },
+                  "tier": "Premium",
+                  "isCustomApi": false,
+                  "description": "Provides access to Microsoft Dataverse actions and triggers for Power Platform environments."
+                }
+              }
+            },
+            {
+              "type": "Foreach",
+              "metadata": {
+                "operationMetadataId": "e98b3ad0-96e1-4974-a8aa-f2cf22744410"
+              }
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "UpdateOnlyRecord",
+              "metadata": {
+                "operationMetadataId": "6456be0c-c8fb-4fee-8414-0d139c7c3285"
+              },
+              "api": {
+                "name": "shared_commondataserviceforapps",
+                "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                "type": "/providers/Microsoft.PowerApps/apis",
+                "properties": {
+                  "displayName": "Microsoft Dataverse",
+                  "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon.png",
+                  "metadata": {
+                    "source": "marketplace",
+                    "brandColor": "",
+                    "useNewApimVersion": "true",
+                    "version": {
+                      "previous": "releases/v1.0.1834\\1.0.1834.5101",
+                      "current": "releases/v1.0.1835\\1.0.1835.5113"
+                    },
+                    "OperationIcons": {
+                      "mcp_ContactCenterMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ContactCenterMCPServer.png",
+                      "mcp_ERPMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ERPMCPServer.png",
+                      "mcp_SalesMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_SalesMCPServer.png",
+                      "mcp_ServiceMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ServiceMCPServer.png"
+                    }
+                  },
+                  "tier": "Premium",
+                  "isCustomApi": false,
+                  "description": "Provides access to Microsoft Dataverse actions and triggers for Power Platform environments."
+                }
+              }
+            }
+          ]
+        },
+        "owningUser": {
+          "id": "3cdcde84-03a2-f111-b8db-7ced8d6f1037",
+          "azureActiveDirectoryObjectId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2"
+        },
+        "flowFailureAlertSubscribed": false,
+        "workflowEntityId": "e55ebca5-74d7-f111-a05d-0022480ba974",
+        "workflowUniqueId": "e3c30503-fdde-46a6-a30a-b04a59411099",
+        "isManaged": false,
+        "componentState": "Published",
+        "isCustomizable": {
+          "value": true,
+          "canBeChanged": true,
+          "managedPropertyLogicalName": "iscustomizableanddeletable"
+        },
+        "resourceId": "edc79429-d4d9-5cd2-5644-3b81c65deace",
+        "machineDescriptionData": {},
+        "flowOpenAiData": {
+          "isConsequential": false,
+          "isConsequentialFlagOverwritten": false
+        }
+      }
+    },
+    {
+      "name": "16b4a327-d432-72b5-5978-ed5a3fc9136a",
+      "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d/flows/16b4a327-d432-72b5-5978-ed5a3fc9136a",
+      "type": "Microsoft.ProcessSimple/environments/flows",
+      "properties": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+        "displayName": "update email of contact",
+        "state": "Started",
+        "sharingType": "CommonDataService",
+        "connectionReferences": {},
+        "createdTime": "2026-11-03T10:38:52Z",
+        "lastModifiedTime": "2026-11-03T10:40:40Z",
+        "flowSuspensionReason": "None",
+        "environment": {
+          "name": "c3a11860-6317-e2da-89c6-a35845dfcb0d",
+          "type": "Microsoft.ProcessSimple/environments",
+          "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d"
+        },
+        "definitionSummary": {
+          "triggers": [
+            {
+              "type": "OpenApiConnectionWebhook",
+              "swaggerOperationId": "SubscribeWebhookTrigger",
+              "metadata": {
+                "operationMetadataId": "ce9008a0-c561-47a5-ab22-813157a6cfba"
+              },
+              "api": {
+                "name": "shared_commondataserviceforapps",
+                "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                "type": "/providers/Microsoft.PowerApps/apis",
+                "properties": {
+                  "displayName": "Microsoft Dataverse",
+                  "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon.png",
+                  "metadata": {
+                    "source": "marketplace",
+                    "brandColor": "",
+                    "useNewApimVersion": "true",
+                    "version": {
+                      "previous": "releases/v1.0.1834\\1.0.1834.5101",
+                      "current": "releases/v1.0.1835\\1.0.1835.5113"
+                    },
+                    "OperationIcons": {
+                      "mcp_ContactCenterMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ContactCenterMCPServer.png",
+                      "mcp_ERPMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ERPMCPServer.png",
+                      "mcp_SalesMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_SalesMCPServer.png",
+                      "mcp_ServiceMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ServiceMCPServer.png"
+                    }
+                  },
+                  "tier": "Premium",
+                  "isCustomApi": false,
+                  "description": "Provides access to Microsoft Dataverse actions and triggers for Power Platform environments."
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "GetItem",
+              "metadata": {
+                "operationMetadataId": "df9b800d-780e-4894-8fe1-bafa5aba5a5c"
+              },
+              "api": {
+                "name": "shared_commondataserviceforapps",
+                "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                "type": "/providers/Microsoft.PowerApps/apis",
+                "properties": {
+                  "displayName": "Microsoft Dataverse",
+                  "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon.png",
+                  "metadata": {
+                    "source": "marketplace",
+                    "brandColor": "",
+                    "useNewApimVersion": "true",
+                    "version": {
+                      "previous": "releases/v1.0.1834\\1.0.1834.5101",
+                      "current": "releases/v1.0.1835\\1.0.1835.5113"
+                    },
+                    "OperationIcons": {
+                      "mcp_ContactCenterMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ContactCenterMCPServer.png",
+                      "mcp_ERPMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ERPMCPServer.png",
+                      "mcp_SalesMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_SalesMCPServer.png",
+                      "mcp_ServiceMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ServiceMCPServer.png"
+                    }
+                  },
+                  "tier": "Premium",
+                  "isCustomApi": false,
+                  "description": "Provides access to Microsoft Dataverse actions and triggers for Power Platform environments."
+                }
+              }
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "UpdateOnlyRecord",
+              "metadata": {
+                "operationMetadataId": "dd28df4b-0ba2-45d3-855f-2645980160f6"
+              },
+              "api": {
+                "name": "shared_commondataserviceforapps",
+                "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                "type": "/providers/Microsoft.PowerApps/apis",
+                "properties": {
+                  "displayName": "Microsoft Dataverse",
+                  "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon.png",
+                  "metadata": {
+                    "source": "marketplace",
+                    "brandColor": "",
+                    "useNewApimVersion": "true",
+                    "version": {
+                      "previous": "releases/v1.0.1834\\1.0.1834.5101",
+                      "current": "releases/v1.0.1835\\1.0.1835.5113"
+                    },
+                    "OperationIcons": {
+                      "mcp_ContactCenterMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ContactCenterMCPServer.png",
+                      "mcp_ERPMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ERPMCPServer.png",
+                      "mcp_SalesMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_SalesMCPServer.png",
+                      "mcp_ServiceMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ServiceMCPServer.png"
+                    }
+                  },
+                  "tier": "Premium",
+                  "isCustomApi": false,
+                  "description": "Provides access to Microsoft Dataverse actions and triggers for Power Platform environments."
+                }
+              }
+            }
+          ]
+        },
+        "owningUser": {
+          "id": "3cdcde84-03a2-f111-b8db-7ced8d6f1037",
+          "azureActiveDirectoryObjectId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2"
+        },
+        "flowFailureAlertSubscribed": false,
+        "workflowEntityId": "ddcae0bf-72d7-f111-a05d-0022480ba974",
+        "workflowUniqueId": "85a45fca-f96d-4994-8a78-9ccdd5168f0c",
+        "isManaged": false,
+        "componentState": "Published",
+        "isCustomizable": {
+          "value": true,
+          "canBeChanged": true,
+          "managedPropertyLogicalName": "iscustomizableanddeletable"
+        },
+        "resourceId": "16b4a327-d432-72b5-5978-ed5a3fc9136a",
+        "machineDescriptionData": {},
+        "flowOpenAiData": {
+          "isConsequential": false,
+          "isConsequentialFlagOverwritten": false
+        }
+      }
+    },
+    {
+      "name": "e9693d77-8bae-f586-b4d2-2ed96ff7f575",
+      "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d/flows/e9693d77-8bae-f586-b4d2-2ed96ff7f575",
+      "type": "Microsoft.ProcessSimple/environments/flows",
+      "properties": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+        "displayName": "IUMS - Overdue Activity Reminder",
+        "state": "Started",
+        "sharingType": "CommonDataService",
+        "connectionReferences": {},
+        "createdTime": "2026-11-02T14:36:44Z",
+        "lastModifiedTime": "2026-11-02T15:19:55Z",
+        "flowSuspensionReason": "None",
+        "templateName": "",
+        "environment": {
+          "name": "c3a11860-6317-e2da-89c6-a35845dfcb0d",
+          "type": "Microsoft.ProcessSimple/environments",
+          "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d"
+        },
+        "definitionSummary": {
+          "triggers": [
+            {
+              "type": "OpenApiConnectionWebhook",
+              "swaggerOperationId": "SubscribeWebhookTrigger",
+              "metadata": {
+                "operationMetadataId": "22c539c1-1657-4fd9-affd-ce5a2f1a8a4a"
+              },
+              "api": {
+                "name": "shared_commondataserviceforapps",
+                "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                "type": "/providers/Microsoft.PowerApps/apis",
+                "properties": {
+                  "displayName": "Microsoft Dataverse",
+                  "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon.png",
+                  "metadata": {
+                    "source": "marketplace",
+                    "brandColor": "",
+                    "useNewApimVersion": "true",
+                    "version": {
+                      "previous": "releases/v1.0.1834\\1.0.1834.5101",
+                      "current": "releases/v1.0.1835\\1.0.1835.5113"
+                    },
+                    "OperationIcons": {
+                      "mcp_ContactCenterMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ContactCenterMCPServer.png",
+                      "mcp_ERPMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ERPMCPServer.png",
+                      "mcp_SalesMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_SalesMCPServer.png",
+                      "mcp_ServiceMCPServer": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon_mcp_ServiceMCPServer.png"
+                    }
+                  },
+                  "tier": "Premium",
+                  "isCustomApi": false,
+                  "description": "Provides access to Microsoft Dataverse actions and triggers for Power Platform environments."
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "type": "If",
+              "metadata": {
+                "operationMetadataId": "0ca7b10b-c88b-4939-9b5e-4e2b10fc74bf"
+              }
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "SendEmailV2",
+              "metadata": {
+                "operationMetadataId": "bc58459a-cb3c-4b68-8410-e35077140601"
+              },
+              "api": {
+                "name": "shared_office365",
+                "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                "type": "/providers/Microsoft.PowerApps/apis",
+                "properties": {
+                  "displayName": "Office 365 Outlook",
+                  "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1831/1.0.1831.5113/office365/icon.png",
+                  "metadata": {
+                    "source": "marketplace",
+                    "brandColor": "#0078D4",
+                    "useNewApimVersion": "true",
+                    "version": {
+                      "previous": "releases/v1.0.1831\\1.0.1831.5113",
+                      "current": "releases/v1.0.1831\\1.0.1831.5113"
+                    }
+                  },
+                  "tier": "Standard",
+                  "isCustomApi": false,
+                  "description": "Microsoft Office 365 is a cloud-based service that is designed to help meet your organization's needs for robust security, reliability, and user productivity."
+                }
+              }
+            }
+          ]
+        },
+        "owningUser": {
+          "id": "3cdcde84-03a2-f111-b8db-7ced8d6f1037",
+          "azureActiveDirectoryObjectId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2"
+        },
+        "flowFailureAlertSubscribed": false,
+        "workflowEntityId": "ad07f8cd-cad6-f111-a05d-0022480ba974",
+        "workflowUniqueId": "74c54061-655e-43ee-9fc6-a0aded80763e",
+        "isManaged": false,
+        "componentState": "Published",
+        "isCustomizable": {
+          "value": true,
+          "canBeChanged": true,
+          "managedPropertyLogicalName": "iscustomizableanddeletable"
+        },
+        "resourceId": "e9693d77-8bae-f586-b4d2-2ed96ff7f575",
+        "machineDescriptionData": {},
+        "flowOpenAiData": {
+          "isConsequential": false,
+          "isConsequentialFlagOverwritten": false
+        }
+      }
+    },
+    {
+      "name": "24a53b8c-ce6d-4a95-8ed2-5131d16f49db",
+      "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d/flows/24a53b8c-ce6d-4a95-8ed2-5131d16f49db",
+      "type": "Microsoft.ProcessSimple/environments/flows",
+      "properties": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+        "displayName": "IUMS - Missing Information Notification",
+        "userType": "Owner",
+        "state": "Started",
+        "connectionReferences": {
+          "shared_commondataserviceforapps": {
+            "connectionName": "shared-commondataser-435dde06-eec2-4e2f-91cf-8a971f3fbb3b",
+            "source": "Embedded",
+            "impersonation": {},
+            "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+            "displayName": "Microsoft Dataverse",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon.png",
+            "brandColor": "",
+            "tier": "Premium",
+            "apiName": "commondataserviceforapps",
+            "isProcessSimpleApiReferenceConversionAlreadyDone": false
+          },
+          "shared_office365": {
+            "connectionName": "shared-office365-ffbf70f1-32d7-4c2a-a41f-a4dc05b0c61d",
+            "source": "Embedded",
+            "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "displayName": "Office 365 Outlook",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1831/1.0.1831.5113/office365/icon.png",
+            "brandColor": "#0078D4",
+            "tier": "Standard",
+            "apiName": "office365",
+            "isProcessSimpleApiReferenceConversionAlreadyDone": false
+          }
+        },
+        "createdTime": "2026-11-02T12:23:58.215444Z",
+        "lastModifiedTime": "2026-11-02T12:58:54.9742145Z",
+        "environment": {
+          "name": "c3a11860-6317-e2da-89c6-a35845dfcb0d",
+          "type": "Microsoft.ProcessSimple/environments",
+          "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d"
+        },
+        "definitionSummary": {
+          "triggers": [
+            {
+              "type": "OpenApiConnectionWebhook",
+              "swaggerOperationId": "SubscribeWebhookTrigger"
+            }
+          ],
+          "actions": [
+            {
+              "type": "If"
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "GetItem"
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "SendEmailV2"
+            }
+          ]
+        },
+        "creator": {
+          "tenantId": "b005c21b-66da-4f1e-a609-e7558d6451dc",
+          "objectId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2",
+          "userId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2",
+          "userType": "ActiveDirectory"
+        },
+        "provisioningMethod": "FromDefinition",
+        "flowFailureAlertSubscribed": true,
+        "isManaged": false
+      }
+    },
+    {
+      "name": "bad2d581-249f-4cf7-a34b-ca82e417dcc9",
+      "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d/flows/bad2d581-249f-4cf7-a34b-ca82e417dcc9",
+      "type": "Microsoft.ProcessSimple/environments/flows",
+      "properties": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+        "displayName": "IUMS - Document Review Notification",
+        "userType": "Owner",
+        "state": "Started",
+        "connectionReferences": {
+          "shared_commondataserviceforapps": {
+            "connectionName": "shared-commondataser-435dde06-eec2-4e2f-91cf-8a971f3fbb3b",
+            "source": "Embedded",
+            "impersonation": {},
+            "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+            "displayName": "Microsoft Dataverse",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon.png",
+            "brandColor": "",
+            "tier": "Premium",
+            "apiName": "commondataserviceforapps",
+            "isProcessSimpleApiReferenceConversionAlreadyDone": false
+          },
+          "shared_office365": {
+            "connectionName": "shared-office365-ffbf70f1-32d7-4c2a-a41f-a4dc05b0c61d",
+            "source": "Embedded",
+            "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "displayName": "Office 365 Outlook",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1831/1.0.1831.5113/office365/icon.png",
+            "brandColor": "#0078D4",
+            "tier": "Standard",
+            "apiName": "office365",
+            "isProcessSimpleApiReferenceConversionAlreadyDone": false
+          }
+        },
+        "createdTime": "2026-11-02T11:47:16.6048276Z",
+        "lastModifiedTime": "2026-11-02T12:02:02.4099054Z",
+        "environment": {
+          "name": "c3a11860-6317-e2da-89c6-a35845dfcb0d",
+          "type": "Microsoft.ProcessSimple/environments",
+          "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d"
+        },
+        "definitionSummary": {
+          "triggers": [
+            {
+              "type": "OpenApiConnectionWebhook",
+              "swaggerOperationId": "SubscribeWebhookTrigger"
+            }
+          ],
+          "actions": [
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "GetItem"
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "GetItem"
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "SendEmailV2"
+            }
+          ]
+        },
+        "creator": {
+          "tenantId": "b005c21b-66da-4f1e-a609-e7558d6451dc",
+          "objectId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2",
+          "userId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2",
+          "userType": "ActiveDirectory"
+        },
+        "provisioningMethod": "FromDefinition",
+        "flowFailureAlertSubscribed": true,
+        "isManaged": false
+      }
+    },
+    {
+      "name": "d8dd5a6c-1dd2-486d-9a04-92024c658135",
+      "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d/flows/d8dd5a6c-1dd2-486d-9a04-92024c658135",
+      "type": "Microsoft.ProcessSimple/environments/flows",
+      "properties": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+        "displayName": "IUMS - New Submission Notification",
+        "userType": "Owner",
+        "state": "Started",
+        "connectionReferences": {
+          "shared_commondataserviceforapps": {
+            "connectionName": "shared-commondataser-435dde06-eec2-4e2f-91cf-8a971f3fbb3b",
+            "source": "Embedded",
+            "impersonation": {},
+            "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+            "displayName": "Microsoft Dataverse",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1835/1.0.1835.5113/commondataserviceforapps/icon.png",
+            "brandColor": "",
+            "tier": "Premium",
+            "apiName": "commondataserviceforapps",
+            "isProcessSimpleApiReferenceConversionAlreadyDone": false
+          },
+          "shared_office365": {
+            "connectionName": "shared-office365-ffbf70f1-32d7-4c2a-a41f-a4dc05b0c61d",
+            "source": "Embedded",
+            "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "displayName": "Office 365 Outlook",
+            "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1831/1.0.1831.5113/office365/icon.png",
+            "brandColor": "#0078D4",
+            "tier": "Standard",
+            "apiName": "office365",
+            "isProcessSimpleApiReferenceConversionAlreadyDone": false
+          }
+        },
+        "createdTime": "2026-11-02T11:14:40.0334032Z",
+        "lastModifiedTime": "2026-11-02T11:34:51.9689497Z",
+        "environment": {
+          "name": "c3a11860-6317-e2da-89c6-a35845dfcb0d",
+          "type": "Microsoft.ProcessSimple/environments",
+          "id": "/providers/Microsoft.ProcessSimple/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d"
+        },
+        "definitionSummary": {
+          "triggers": [
+            {
+              "type": "OpenApiConnectionWebhook",
+              "swaggerOperationId": "SubscribeWebhookTrigger"
+            }
+          ],
+          "actions": [
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "GetItem"
+            },
+            {
+              "type": "OpenApiConnection",
+              "swaggerOperationId": "SendEmailV2"
+            }
+          ]
+        },
+        "creator": {
+          "tenantId": "b005c21b-66da-4f1e-a609-e7558d6451dc",
+          "objectId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2",
+          "userId": "4c2c7bdb-a3d5-4e8b-9b49-8a3ecc7ac2b2",
+          "userType": "ActiveDirectory"
+        },
+        "provisioningMethod": "FromDefinition",
+        "flowFailureAlertSubscribed": true,
+        "isManaged": false
+      }
+    }
+  ]
+}

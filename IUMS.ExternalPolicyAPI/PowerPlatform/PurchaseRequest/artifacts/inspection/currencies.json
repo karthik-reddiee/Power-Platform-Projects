@@ -1,0 +1,21 @@
+{
+  "@odata.context": "https://org3da143fd.crm.dynamics.com/api/data/v9.2/$metadata#transactioncurrencies(transactioncurrencyid,isocurrencycode,currencyname,exchangerate,statecode)",
+  "value": [
+    {
+      "@odata.etag": "W/\"7308505\"",
+      "isocurrencycode": "INR",
+      "exchangerate": 1.0,
+      "statecode": 0,
+      "currencyname": "Indian Rupee (Demo)",
+      "transactioncurrencyid": "eb7f1984-83d4-f111-a05c-0022480ba974"
+    },
+    {
+      "@odata.etag": "W/\"2056076\"",
+      "isocurrencycode": "USD",
+      "exchangerate": 1.0,
+      "statecode": 0,
+      "currencyname": "US Dollar",
+      "transactioncurrencyid": "e746d61f-67a2-f111-b8db-7ced8d6f1037"
+    }
+  ]
+}

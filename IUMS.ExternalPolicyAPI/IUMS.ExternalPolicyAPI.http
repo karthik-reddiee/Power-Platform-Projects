@@ -1,0 +1,6 @@
+@IUMS.ExternalPolicyAPI_HostAddress = http://localhost:5078
+
+GET {{IUMS.ExternalPolicyAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

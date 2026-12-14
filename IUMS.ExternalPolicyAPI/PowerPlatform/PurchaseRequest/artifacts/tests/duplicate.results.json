@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "requestId": "0c091243-71df-4de4-b823-b945227e6261",
+  "replayedRunId": "08584067027779730013282900070CU29",
+  "historyRows": 1,
+  "executionLogRows": 1,
+  "newEmails": 0,
+  "note": "Replay exited through Ignore Stale Event; no claim, financial stage or notification repeated."
+}

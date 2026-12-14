@@ -1,0 +1,161 @@
+[
+  {
+    "scenario": "Amount routing INR 15000",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": 1.0,
+    "expected": 1
+  },
+  {
+    "scenario": "Amount routing INR 25000",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": 1.0,
+    "expected": 1
+  },
+  {
+    "scenario": "Amount routing INR 25000.01",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": 2.0,
+    "expected": 2
+  },
+  {
+    "scenario": "Amount routing INR 50000",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": 2.0,
+    "expected": 2
+  },
+  {
+    "scenario": "Amount routing INR 100000",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": 2.0,
+    "expected": 2
+  },
+  {
+    "scenario": "Amount routing INR 100000.01",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": 3.0,
+    "expected": 3
+  },
+  {
+    "scenario": "Amount routing INR 150000",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": 3.0,
+    "expected": 3
+  },
+  {
+    "scenario": "Self approval denied",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": false,
+    "expected": false
+  },
+  {
+    "scenario": "Inactive manager configuration denied",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": false,
+    "expected": false
+  },
+  {
+    "scenario": "Missing manager denied",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": false,
+    "expected": false
+  },
+  {
+    "scenario": "Missing Finance denied when required",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": false,
+    "expected": false
+  },
+  {
+    "scenario": "Missing Director denied when required",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": false,
+    "expected": false
+  },
+  {
+    "scenario": "Manager rejection branch Reject",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": true,
+    "expected": true
+  },
+  {
+    "scenario": "Manager rejection branch Approve",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": false,
+    "expected": false
+  },
+  {
+    "scenario": "Finance rejection branch Reject",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": true,
+    "expected": true
+  },
+  {
+    "scenario": "Finance rejection branch Approve",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": false,
+    "expected": false
+  },
+  {
+    "scenario": "Director rejection branch Reject",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": true,
+    "expected": true
+  },
+  {
+    "scenario": "Director rejection branch Approve",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": false,
+    "expected": false
+  },
+  {
+    "scenario": "No Finance after rejection",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": false,
+    "expected": false
+  },
+  {
+    "scenario": "No Director after rejection",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": false,
+    "expected": false
+  },
+  {
+    "scenario": "Change guard includes amount, category, justification and both lookups",
+    "mode": "Static contract",
+    "status": "PASS"
+  },
+  {
+    "scenario": "WF_Purchase_Request_Admin_Recovery uses live-metadata Modified value",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": 3,
+    "expected": 3
+  },
+  {
+    "scenario": "WF_Purchase_Request_Change_Guard uses live-metadata Modified value",
+    "mode": "Offline evaluation of generated expressions; not an approval test",
+    "status": "PASS",
+    "actual": 3,
+    "expected": 3
+  }
+]

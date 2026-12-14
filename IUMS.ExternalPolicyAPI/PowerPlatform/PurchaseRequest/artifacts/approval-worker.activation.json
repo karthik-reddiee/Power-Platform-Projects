@@ -1,0 +1,12 @@
+{
+  "worker": {
+    "@odata.context": "https://org3da143fd.crm.dynamics.com/api/data/v9.2/$metadata#workflows(workflowid,name,statecode)/$entity",
+    "@odata.etag": "W/\"7705909\"",
+    "name": "WF_Purchase_Request_Sequential_Approvals",
+    "workflowid": "3286a27a-1b6f-5698-8edf-851e787bae3b",
+    "statecode": 1
+  },
+  "queuedRequestsBeforeActivation": 0,
+  "approvalRequestsSentByThisScript": 0,
+  "humanApprovalTesting": "Not run"
+}

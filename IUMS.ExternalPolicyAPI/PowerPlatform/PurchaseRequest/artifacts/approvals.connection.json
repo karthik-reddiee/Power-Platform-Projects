@@ -1,0 +1,10 @@
+{
+  "name": "shared-approvals-14e46aeaa18a55489f3215c7685b7676",
+  "id": "/providers/Microsoft.PowerApps/apis/shared_approvals/connections/shared-approvals-14e46aeaa18a55489f3215c7685b7676",
+  "statuses": [
+    {
+      "status": "Connected"
+    }
+  ],
+  "configured": true
+}

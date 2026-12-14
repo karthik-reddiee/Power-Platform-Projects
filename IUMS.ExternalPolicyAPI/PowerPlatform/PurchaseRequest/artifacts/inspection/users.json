@@ -1,0 +1,1364 @@
+{
+  "@odata.context": "https://org3da143fd.crm.dynamics.com/api/data/v9.2/$metadata#systemusers(systemuserid,fullname,internalemailaddress,title,isdisabled)",
+  "value": [
+    {
+      "@odata.etag": "W/\"4074596\"",
+      "ownerid": "bd123a5e-efcd-f111-a05c-000d3a335887",
+      "internalemailaddress": "PPMIService-PROD@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PPMIService-PROD",
+      "systemuserid": "bd123a5e-efcd-f111-a05c-000d3a335887",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3528991\"",
+      "ownerid": "9336a749-75b5-f111-aaad-000d3a335887",
+      "internalemailaddress": "DORS_Prod@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DORS_Prod",
+      "systemuserid": "9336a749-75b5-f111-aaad-000d3a335887",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3529028\"",
+      "ownerid": "413a0150-75b5-f111-aaad-000d3a335887",
+      "internalemailaddress": "ContactCenterRTAReportingWarmpathServiceProdApp@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# ContactCenterRTA ReportingWarmpathService Prod App",
+      "systemuserid": "413a0150-75b5-f111-aaad-000d3a335887",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3947847\"",
+      "ownerid": "2bda12eb-4bbf-f111-aaad-000d3a335887",
+      "internalemailaddress": "DV-MetadataService@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DV-MetadataService",
+      "systemuserid": "2bda12eb-4bbf-f111-aaad-000d3a335887",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"7613693\"",
+      "ownerid": "459d957d-53df-f111-84e9-0022480ba974",
+      "internalemailaddress": "IUMS-ExternalPolicy_e211af32-afa8-4600-a74d-17b90295d2d2@cfc43d94-d9a2-f111-aaa0-000d3a35772c.com",
+      "isdisabled": false,
+      "fullname": "# IUMS-ExternalPolicyAPI",
+      "systemuserid": "459d957d-53df-f111-84e9-0022480ba974",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"7661942\"",
+      "ownerid": "3cdcde84-03a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "kusham@wscs.ai",
+      "isdisabled": false,
+      "fullname": "Karthik Reddy Usham",
+      "systemuserid": "3cdcde84-03a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530259\"",
+      "ownerid": "c5cff639-16a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PpdfCDSClient@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PpdfCDSClient",
+      "systemuserid": "c5cff639-16a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056535\"",
+      "ownerid": "21b39b0e-1ba2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "SourceControlIntegrationProdApp@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Source Control Integration Prod App",
+      "systemuserid": "21b39b0e-1ba2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056536\"",
+      "ownerid": "82556726-1ea2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerAutomate-MachineManagementRelay@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PowerAutomate-MachineManagementRelay",
+      "systemuserid": "82556726-1ea2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056537\"",
+      "ownerid": "52566726-1ea2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerAutomate-MachineProvisioning@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PowerAutomate-MachineProvisioning",
+      "systemuserid": "52566726-1ea2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056538\"",
+      "ownerid": "5d566726-1ea2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerAutomate-DesktopFlowRuntime@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PowerAutomate-DesktopFlowRuntime",
+      "systemuserid": "5d566726-1ea2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056539\"",
+      "ownerid": "67566726-1ea2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerAutomate-DesktopFlowAI@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PowerAutomate-DesktopFlowAI",
+      "systemuserid": "67566726-1ea2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056540\"",
+      "ownerid": "71566726-1ea2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerAutomate-DesktopFlowAggregation@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PowerAutomate-DesktopFlowAggregation",
+      "systemuserid": "71566726-1ea2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056541\"",
+      "ownerid": "7b566726-1ea2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerAutomate-AiFlowsAppUser-Web@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PowerAutomate-AiFlowsAppUser-Web",
+      "systemuserid": "7b566726-1ea2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056542\"",
+      "ownerid": "89566726-1ea2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerAutomate-AiFlowsAppUser-Worker@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PowerAutomate-AiFlowsAppUser-Worker",
+      "systemuserid": "89566726-1ea2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"7371145\"",
+      "ownerid": "37988560-1fa2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "flowdev@microsoft.com",
+      "isdisabled": false,
+      "fullname": "Microsoft Flow",
+      "systemuserid": "37988560-1fa2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056544\"",
+      "ownerid": "8ffbffd5-22a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "AIBuilderProd@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# AIBuilderProd",
+      "systemuserid": "8ffbffd5-22a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056545\"",
+      "ownerid": "a5fbffd5-22a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "AIBuilder_StructuredML_Prod_CDS@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# AIBuilder_StructuredML_Prod_CDS",
+      "systemuserid": "a5fbffd5-22a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056546\"",
+      "ownerid": "b0fbffd5-22a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "AIBuilder_StructuredML_Gcc_CDS_Legacy@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# AIBuilder_StructuredML_Gcc_CDS_Legacy",
+      "systemuserid": "b0fbffd5-22a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056547\"",
+      "ownerid": "bafbffd5-22a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CAPI_Prod@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CAPI_Prod",
+      "systemuserid": "bafbffd5-22a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056548\"",
+      "ownerid": "a550f0c3-24a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "MicrosoftCopilotStudio@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Microsoft Copilot Studio",
+      "systemuserid": "a550f0c3-24a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056549\"",
+      "ownerid": "052ab0b9-25a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerPolicyServiceCMPROD@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Power Policy Service CM PROD",
+      "systemuserid": "052ab0b9-25a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056550\"",
+      "ownerid": "2f2ab0b9-25a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerPolicyProd@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Power Policy Prod",
+      "systemuserid": "2f2ab0b9-25a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056551\"",
+      "ownerid": "c7522960-26a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerPlatformDataAnalytics@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PowerPlatformDataAnalytics",
+      "systemuserid": "c7522960-26a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"7662892\"",
+      "ownerid": "594bd74f-30a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "KISPAdminProd@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# KISPAdminProd",
+      "systemuserid": "594bd74f-30a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"7662888\"",
+      "ownerid": "994bd74f-30a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "KISPIngProd@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# KISPIngProd",
+      "systemuserid": "994bd74f-30a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"7662884\"",
+      "ownerid": "a44bd74f-30a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "KISPSyncProd@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# KISPSyncProd",
+      "systemuserid": "a44bd74f-30a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530234\"",
+      "ownerid": "ef39fbd6-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Agent365Tools@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Agent 365 Tools",
+      "systemuserid": "ef39fbd6-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530238\"",
+      "ownerid": "cc6bffdc-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "D365OfficeDataSvc@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# D365OfficeDataSvc",
+      "systemuserid": "cc6bffdc-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530243\"",
+      "ownerid": "d76bffdc-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PurviewApp@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PurviewApp",
+      "systemuserid": "d76bffdc-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530247\"",
+      "ownerid": "e26bffdc-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "TPSProxyService@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# TPSProxyService",
+      "systemuserid": "e26bffdc-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530251\"",
+      "ownerid": "ec6bffdc-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Dynamics365Athena2@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Dynamics365Athena2",
+      "systemuserid": "ec6bffdc-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530255\"",
+      "ownerid": "fa6bffdc-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerQueryOnline@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PowerQueryOnline",
+      "systemuserid": "fa6bffdc-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530263\"",
+      "ownerid": "0c6cffdc-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "EnterpriseSales@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# EnterpriseSales",
+      "systemuserid": "0c6cffdc-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530267\"",
+      "ownerid": "166cffdc-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataLakeStorage@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataLakeStorage",
+      "systemuserid": "166cffdc-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530271\"",
+      "ownerid": "216cffdc-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "AriaMdlExporter@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# AriaMdlExporter",
+      "systemuserid": "216cffdc-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530275\"",
+      "ownerid": "2d6cffdc-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "ProductInsights@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# ProductInsights",
+      "systemuserid": "2d6cffdc-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530279\"",
+      "ownerid": "376cffdc-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Dynamics365SCV@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Dynamics365SCV",
+      "systemuserid": "376cffdc-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530283\"",
+      "ownerid": "416cffdc-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "JobsServiceProd@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# JobsServiceProd",
+      "systemuserid": "416cffdc-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530287\"",
+      "ownerid": "4c6cffdc-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnector@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnector",
+      "systemuserid": "4c6cffdc-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530291\"",
+      "ownerid": "4d14fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorPreview@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorPreview",
+      "systemuserid": "4d14fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530295\"",
+      "ownerid": "5714fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorUS@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorUS",
+      "systemuserid": "5714fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530299\"",
+      "ownerid": "6114fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorEurope@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorEurope",
+      "systemuserid": "6114fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530303\"",
+      "ownerid": "6e14fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorAsia@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorAsia",
+      "systemuserid": "6e14fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530307\"",
+      "ownerid": "7814fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorAustralia@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorAustralia",
+      "systemuserid": "7814fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530311\"",
+      "ownerid": "8214fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorIndia@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorIndia",
+      "systemuserid": "8214fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530315\"",
+      "ownerid": "8c14fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorJapan@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorJapan",
+      "systemuserid": "8c14fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530319\"",
+      "ownerid": "9614fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorCanada@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorCanada",
+      "systemuserid": "9614fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530323\"",
+      "ownerid": "a214fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorUK@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorUK",
+      "systemuserid": "a214fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530327\"",
+      "ownerid": "ac14fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorBrazil@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorBrazil",
+      "systemuserid": "ac14fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530331\"",
+      "ownerid": "b714fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorFrance@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorFrance",
+      "systemuserid": "b714fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530335\"",
+      "ownerid": "c114fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorUAE@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorUAE",
+      "systemuserid": "c114fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530339\"",
+      "ownerid": "cf14fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorGermany@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorGermany",
+      "systemuserid": "cf14fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530343\"",
+      "ownerid": "d914fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorSwitzerland@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorSwitzerland",
+      "systemuserid": "d914fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530347\"",
+      "ownerid": "e414fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorKorea@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorKorea",
+      "systemuserid": "e414fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530351\"",
+      "ownerid": "ee14fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorNorway@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorNorway",
+      "systemuserid": "ee14fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530355\"",
+      "ownerid": "f814fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorSouthAfrica@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorSouthAfrica",
+      "systemuserid": "f814fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530359\"",
+      "ownerid": "0215fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorSingapore@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorSingapore",
+      "systemuserid": "0215fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530363\"",
+      "ownerid": "0e15fae2-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorSweden@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorSweden",
+      "systemuserid": "0e15fae2-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530367\"",
+      "ownerid": "6ace26e9-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorItaly@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorItaly",
+      "systemuserid": "6ace26e9-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530371\"",
+      "ownerid": "74ce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-CDSNativeConnectorPoland@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-CDSNativeConnectorPoland",
+      "systemuserid": "74ce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530375\"",
+      "ownerid": "7fce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSFileStorage@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSFileStorage",
+      "systemuserid": "7fce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530379\"",
+      "ownerid": "89ce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CCADataAnalyticsML@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CCADataAnalyticsML",
+      "systemuserid": "89ce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530383\"",
+      "ownerid": "97ce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "SharePointOnline@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# SharePointOnline",
+      "systemuserid": "97ce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530387\"",
+      "ownerid": "a5ce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataverseReportService@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataverseReportService",
+      "systemuserid": "a5ce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530391\"",
+      "ownerid": "b7ce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "ContextualAIS2SProdApplication@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Contextual AI S2S Prod Application",
+      "systemuserid": "b7ce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530395\"",
+      "ownerid": "c7ce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "AppAgentsS2SProdApplication@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# AppAgents S2S Prod Application",
+      "systemuserid": "c7ce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530399\"",
+      "ownerid": "d1ce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSReportService-NAM@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSReportService-NAM",
+      "systemuserid": "d1ce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530403\"",
+      "ownerid": "dfce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSReportService-APJ@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSReportService-APJ",
+      "systemuserid": "dfce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530407\"",
+      "ownerid": "ecce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSReportService-CAN@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSReportService-CAN",
+      "systemuserid": "ecce26e9-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530411\"",
+      "ownerid": "fece26e9-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSReportService-CHE@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSReportService-CHE",
+      "systemuserid": "fece26e9-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530415\"",
+      "ownerid": "0ccf26e9-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSReportService-EMEA@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSReportService-EMEA",
+      "systemuserid": "0ccf26e9-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530419\"",
+      "ownerid": "17cf26e9-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSReportService-FRA@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSReportService-FRA",
+      "systemuserid": "17cf26e9-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530423\"",
+      "ownerid": "23cf26e9-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSReportService-GBR@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSReportService-GBR",
+      "systemuserid": "23cf26e9-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530427\"",
+      "ownerid": "33cf26e9-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSReportService-GER@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSReportService-GER",
+      "systemuserid": "33cf26e9-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530431\"",
+      "ownerid": "3dcf26e9-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSReportService-IND@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSReportService-IND",
+      "systemuserid": "3dcf26e9-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530435\"",
+      "ownerid": "47cf26e9-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSReportService-JPN@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSReportService-JPN",
+      "systemuserid": "47cf26e9-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530439\"",
+      "ownerid": "50d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSReportService-KOR@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSReportService-KOR",
+      "systemuserid": "50d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530443\"",
+      "ownerid": "5ad923ef-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSReportService-NOR@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSReportService-NOR",
+      "systemuserid": "5ad923ef-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530447\"",
+      "ownerid": "67d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSReportService-OCE@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSReportService-OCE",
+      "systemuserid": "67d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530451\"",
+      "ownerid": "74d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSReportService-SAM@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSReportService-SAM",
+      "systemuserid": "74d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530455\"",
+      "ownerid": "7ed923ef-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSReportService-UAE@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSReportService-UAE",
+      "systemuserid": "7ed923ef-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530459\"",
+      "ownerid": "88d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSReportService-ZAF@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSReportService-ZAF",
+      "systemuserid": "88d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530463\"",
+      "ownerid": "95d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSReportService-SWE@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSReportService-SWE",
+      "systemuserid": "95d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530467\"",
+      "ownerid": "a5d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSReportService-SGP@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSReportService-SGP",
+      "systemuserid": "a5d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530471\"",
+      "ownerid": "b0d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSUserManagement@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSUserManagement",
+      "systemuserid": "b0d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530475\"",
+      "ownerid": "bbd923ef-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSUserManagementApi@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSUserManagementApi",
+      "systemuserid": "bbd923ef-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530479\"",
+      "ownerid": "c6d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSGlobalDiscovery@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSGlobalDiscovery",
+      "systemuserid": "c6d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530483\"",
+      "ownerid": "d1d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerPlatformAuthorization@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PowerPlatformAuthorization",
+      "systemuserid": "d1d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530487\"",
+      "ownerid": "dcd923ef-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DAMS@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DAMS",
+      "systemuserid": "dcd923ef-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530491\"",
+      "ownerid": "e6d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DAMSIsland@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DAMSIsland",
+      "systemuserid": "e6d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530495\"",
+      "ownerid": "f3d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "BAP@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# BAP",
+      "systemuserid": "f3d923ef-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530500\"",
+      "ownerid": "fed923ef-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerPlatformEnvironmentManagement@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PowerPlatformEnvironmentManagement",
+      "systemuserid": "fed923ef-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530504\"",
+      "ownerid": "09da23ef-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Omnichannel@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Omnichannel",
+      "systemuserid": "09da23ef-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530508\"",
+      "ownerid": "661f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Flow-RP@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Flow-RP",
+      "systemuserid": "661f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530512\"",
+      "ownerid": "701f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CloudFlowRunHistory@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CloudFlowRunHistory",
+      "systemuserid": "701f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530516\"",
+      "ownerid": "7a1f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "RelevanceSearch@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# RelevanceSearch",
+      "systemuserid": "7a1f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530520\"",
+      "ownerid": "841f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "MicrosoftDynamicsNRDService@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# MicrosoftDynamicsNRDService",
+      "systemuserid": "841f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530524\"",
+      "ownerid": "8f1f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataServices@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataServices",
+      "systemuserid": "8f1f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530528\"",
+      "ownerid": "9a1f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Deflection@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Deflection",
+      "systemuserid": "9a1f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530532\"",
+      "ownerid": "a41f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncFramework-NAM@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncFramework-NAM",
+      "systemuserid": "a41f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530536\"",
+      "ownerid": "af1f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncFramework-EMEA-FRA-GBR-GER@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncFramework-EMEA-FRA-GBR-GER",
+      "systemuserid": "af1f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530540\"",
+      "ownerid": "b91f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncFramework-APJ@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncFramework-APJ",
+      "systemuserid": "b91f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530544\"",
+      "ownerid": "c31f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncFramework-SAM@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncFramework-SAM",
+      "systemuserid": "c31f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530548\"",
+      "ownerid": "cd1f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncFramework-JPN@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncFramework-JPN",
+      "systemuserid": "cd1f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530552\"",
+      "ownerid": "d81f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncFramework-OCE@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncFramework-OCE",
+      "systemuserid": "d81f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530556\"",
+      "ownerid": "e21f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncFramework-CAN@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncFramework-CAN",
+      "systemuserid": "e21f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530560\"",
+      "ownerid": "ec1f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncFramework-IND-UAE-ZAF@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncFramework-IND-UAE-ZAF",
+      "systemuserid": "ec1f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530564\"",
+      "ownerid": "f71f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncFramework-CHE@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncFramework-CHE",
+      "systemuserid": "f71f1cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530568\"",
+      "ownerid": "01201cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncFramework-NOR@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncFramework-NOR",
+      "systemuserid": "01201cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530572\"",
+      "ownerid": "0b201cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncFramework-KOR@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncFramework-KOR",
+      "systemuserid": "0b201cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530576\"",
+      "ownerid": "15201cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncService-NAM@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncService-NAM",
+      "systemuserid": "15201cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530580\"",
+      "ownerid": "1f201cf5-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncService-EMEA-FRA-GBR-GER@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncService-EMEA-FRA-GBR-GER",
+      "systemuserid": "1f201cf5-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530584\"",
+      "ownerid": "0f7827fb-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncService-APJ@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncService-APJ",
+      "systemuserid": "0f7827fb-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530588\"",
+      "ownerid": "197827fb-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncService-SAM@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncService-SAM",
+      "systemuserid": "197827fb-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530592\"",
+      "ownerid": "237827fb-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncService-JPN@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncService-JPN",
+      "systemuserid": "237827fb-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530596\"",
+      "ownerid": "2d7827fb-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncService-OCE@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncService-OCE",
+      "systemuserid": "2d7827fb-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530600\"",
+      "ownerid": "377827fb-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncService-CAN@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncService-CAN",
+      "systemuserid": "377827fb-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530604\"",
+      "ownerid": "417827fb-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncService-IND-UAE-ZAF@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncService-IND-UAE-ZAF",
+      "systemuserid": "417827fb-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530608\"",
+      "ownerid": "4b7827fb-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncService-CHE@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncService-CHE",
+      "systemuserid": "4b7827fb-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530612\"",
+      "ownerid": "557827fb-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncService-NOR@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncService-NOR",
+      "systemuserid": "557827fb-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530616\"",
+      "ownerid": "637827fb-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataSyncService-KOR@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DataSyncService-KOR",
+      "systemuserid": "637827fb-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530620\"",
+      "ownerid": "6f7827fb-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "GlobalActiveMetricsMonitoringAlerting@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# GlobalActiveMetricsMonitoringAlerting",
+      "systemuserid": "6f7827fb-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530624\"",
+      "ownerid": "797827fb-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "InsightsAppsPlatform@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# InsightsAppsPlatform",
+      "systemuserid": "797827fb-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530628\"",
+      "ownerid": "877827fb-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "AppDeploymentOrchestration@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# AppDeploymentOrchestration",
+      "systemuserid": "877827fb-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530632\"",
+      "ownerid": "917827fb-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerAppsCustomerManagementPlaneBackend@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PowerAppsCustomerManagementPlaneBackend",
+      "systemuserid": "917827fb-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530636\"",
+      "ownerid": "9b7827fb-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerAppsDataPlaneBackend@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PowerAppsDataPlaneBackend",
+      "systemuserid": "9b7827fb-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530640\"",
+      "ownerid": "a57827fb-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "ConnectorManagementServiceBackend@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# ConnectorManagementServiceBackend",
+      "systemuserid": "a57827fb-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530644\"",
+      "ownerid": "b17827fb-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CDSAcisInfraAppGlobal@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CDSAcisInfraAppGlobal",
+      "systemuserid": "b17827fb-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530648\"",
+      "ownerid": "bc7827fb-41a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "MicrosoftCustomerEngagementPortalInfra@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# MicrosoftCustomerEngagementPortalInfra",
+      "systemuserid": "bc7827fb-41a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530652\"",
+      "ownerid": "3c202201-42a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "Quartzite@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Quartzite",
+      "systemuserid": "3c202201-42a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530656\"",
+      "ownerid": "46202201-42a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DynamicsInstaller@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# DynamicsInstaller",
+      "systemuserid": "46202201-42a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530660\"",
+      "ownerid": "51202201-42a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "ProjectForTheWebBackgroundServices@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# ProjectForTheWebBackgroundServices",
+      "systemuserid": "51202201-42a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530664\"",
+      "ownerid": "5b202201-42a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "SSSAdminProd@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# SSSAdminProd",
+      "systemuserid": "5b202201-42a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530668\"",
+      "ownerid": "65202201-42a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "DataverseInformationProtection@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Dataverse Information Protection",
+      "systemuserid": "65202201-42a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530672\"",
+      "ownerid": "70202201-42a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "ApolloProdFirstParty@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# ApolloProdFirstParty",
+      "systemuserid": "70202201-42a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530676\"",
+      "ownerid": "7a202201-42a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "KnowledgeQuality@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# KnowledgeQuality",
+      "systemuserid": "7a202201-42a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530680\"",
+      "ownerid": "84202201-42a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerPlatformCopilotGovernance@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PowerPlatformCopilotGovernance",
+      "systemuserid": "84202201-42a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530684\"",
+      "ownerid": "8e202201-42a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "EventStreamsService@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# EventStreamsService",
+      "systemuserid": "8e202201-42a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530688\"",
+      "ownerid": "9a202201-42a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PromptColumnRuntime@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PromptColumnRuntime",
+      "systemuserid": "9a202201-42a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530692\"",
+      "ownerid": "a4202201-42a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "ContactCenterRTAReportingServiceProdApp@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# ContactCenterRTA ReportingService Prod App",
+      "systemuserid": "a4202201-42a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530696\"",
+      "ownerid": "ae202201-42a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "LearningAgent@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# Learning Agent",
+      "systemuserid": "ae202201-42a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3530700\"",
+      "ownerid": "b9202201-42a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "MCSAIServer@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# MCSAIServer",
+      "systemuserid": "b9202201-42a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056671\"",
+      "ownerid": "8d74a0c7-47a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerCards-S2S-IL-Prod@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PowerCards-S2S-IL-Prod",
+      "systemuserid": "8d74a0c7-47a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056672\"",
+      "ownerid": "a0cf7892-5aa2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerAutomate-ProcessMining@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PowerAutomate-ProcessMining",
+      "systemuserid": "a0cf7892-5aa2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"3869630\"",
+      "ownerid": "89ef6b29-5ba2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "pacheckerapp@microsoft.com",
+      "isdisabled": false,
+      "fullname": "Power Apps Checker Application",
+      "systemuserid": "89ef6b29-5ba2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056674\"",
+      "ownerid": "d6c88896-5da2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "BizQA@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# BizQA",
+      "systemuserid": "d6c88896-5da2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056675\"",
+      "ownerid": "83aa59d9-60a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "PowerPagesDataRuntimePROD@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# PowerPages Data Runtime PROD",
+      "systemuserid": "83aa59d9-60a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056676\"",
+      "ownerid": "94861890-61a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "CatalogServiceNam@onmicrosoft.com",
+      "isdisabled": false,
+      "fullname": "# CatalogServiceNam",
+      "systemuserid": "94861890-61a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056677\"",
+      "ownerid": "b5adad62-67a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "crmoln@microsoft.com",
+      "isdisabled": false,
+      "fullname": "Support User",
+      "systemuserid": "b5adad62-67a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    },
+    {
+      "@odata.etag": "W/\"2056678\"",
+      "ownerid": "beadad62-67a2-f111-b8db-7ced8d6f1037",
+      "internalemailaddress": "crmoln2@microsoft.com",
+      "isdisabled": false,
+      "fullname": "Delegated Admin",
+      "systemuserid": "beadad62-67a2-f111-b8db-7ced8d6f1037",
+      "title": null
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "nativeSolutionExport": "BLOCKED",
+  "solution": "InsuranceUnderwritingManagement",
+  "reason": "Existing Broker Onboarding Process does not include corresponding Business Process entity new_brokeronboardingprocess.",
+  "unrelatedComponentModified": false,
+  "sourceBundle": "PurchaseRequestAutomation.source.zip is review/source material, not an importable Dataverse solution."
+}

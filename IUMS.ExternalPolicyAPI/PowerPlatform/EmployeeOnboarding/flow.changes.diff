@@ -1,0 +1,181 @@
+--- flow.original.definition.json
++++ flow.corrected.definition.json
+@@ -7,7 +7,7 @@
+           {
+             "name": "varEmployeeFolderName",
+             "type": "string",
+-            "value": "@triggerOutputs()?['body/new_employeeid']"
++            "value": "@trim(coalesce(triggerOutputs()?['body/new_employeeid'], ''))"
+           }
+         ]
+       },
+@@ -20,7 +20,7 @@
+           {
+             "name": "varEmployeeEmail",
+             "type": "string",
+-            "value": "@triggerOutputs()?['body/new_email']"
++            "value": "@trim(coalesce(triggerOutputs()?['body/new_email'], ''))"
+           }
+         ]
+       },
+@@ -39,27 +39,27 @@
+             "type": "array",
+             "value": [
+               {
+-                "AssignedTo": "it@company.com",
++                "AssignedTo": "kusham@wscs.ai",
+                 "Description": "Prepare laptop and workstation",
+                 "TaskName": "Prepare Employee Workstation"
+               },
+               {
+-                "AssignedTo": "it@company.com",
++                "AssignedTo": "kusham@wscs.ai",
+                 "Description": "Create employee email account",
+                 "TaskName": "Create Company Email"
+               },
+               {
+-                "AssignedTo": "hr@company.com",
++                "AssignedTo": "@triggerOutputs()?['body/new_hremail']",
+                 "Description": "Complete employee documentation",
+                 "TaskName": "Complete HR Documentation"
+               },
+               {
+-                "AssignedTo": "hr@company.com",
++                "AssignedTo": "@triggerOutputs()?['body/new_hremail']",
+                 "Description": "Schedule employee orientation",
+                 "TaskName": "Schedule Orientation"
+               },
+               {
+-                "AssignedTo": "manager@company.com",
++                "AssignedTo": "@triggerOutputs()?['body/new_manageremail']",
+                 "Description": "Assign an onboarding mentor",
+                 "TaskName": "Assign Onboarding Mentor"
+               }
+@@ -90,9 +90,13 @@
+                     },
+                     "parameters": {
+                       "entityName": "new_onboardingtasks",
+-                      "item/new_Employee@odata.bind": "@triggerOutputs()?['body/new_employeeonboardinggid']",
+-                      "item/new_description": "@outputs('Create_new_folder')?['body/OData__ExtendedDescription']",
+-                      "item/new_duedate": "@triggerOutputs()?['body/new_joiningdate']"
++                      "item/new_Employee@odata.bind": "@concat('new_employeeonboardinggs(', triggerOutputs()?['body/new_employeeonboardinggid'], ')')",
++                      "item/new_description": "@items('Apply_to_each')?['Description']",
++                      "item/new_duedate": "@triggerOutputs()?['body/new_joiningdate']",
++                      "item/new_name": "@items('Apply_to_each')?['TaskName']",
++                      "item/new_taskname": "@items('Apply_to_each')?['TaskName']",
++                      "item/new_assignedto": "@items('Apply_to_each')?['AssignedTo']",
++                      "item/new_taskstatus": 100000000
+                     }
+                   },
+                   "type": "OpenApiConnection"
+@@ -131,9 +135,9 @@
+                   "operationId": "SendEmailV2"
+                 },
+                 "parameters": {
+-                  "emailMessage/Body": "<p class=\"editor-paragraph\">Hi @{triggerOutputs()?['body/new_employeename']},<br>Welcome to our organization!<br><br>We are excited to have you join our team.<br><br>Here are your joining details:<br><br>Employee ID: @{triggerOutputs()?['body/new_employeeid']}<br><br>Department: @{triggerOutputs()?['body/new_department']}<br><br>Designation: @{triggerOutputs()?['body/new_designation']}<br><br>Joining Date: @{triggerOutputs()?['body/new_joiningdate']}<br><br>Reporting Manager: @{triggerOutputs()?['body/new_managername']}<br><br>Our HR and IT teams will coordinate your onboarding activities.<br><br>Your onboarding tasks have been created, and the relevant teams will work towards completing them before your joining date.<br><br>We look forward to working with you!<br><br>Best Regards,<br><br>Human Resources Team</p>",
++                  "emailMessage/Body": "<p class=\"editor-paragraph\">Hi @{triggerOutputs()?['body/new_employeename']},<br>Welcome to our organization!<br><br>We are excited to have you join our team.<br><br>Here are your joining details:<br><br>Employee ID: @{triggerOutputs()?['body/new_employeeid']}<br><br>Department: @{coalesce(triggerOutputs()?['body/new_department@OData.Community.Display.V1.FormattedValue'], string(triggerOutputs()?['body/new_department']))}<br><br>Designation: @{triggerOutputs()?['body/new_designation']}<br><br>Joining Date: @{triggerOutputs()?['body/new_joiningdate']}<br><br>Reporting Manager: @{triggerOutputs()?['body/new_managername']}<br><br>Our HR and IT teams will coordinate your onboarding activities.<br><br>Your onboarding tasks have been created, and the relevant teams will work towards completing them before your joining date.<br><br>We look forward to working with you!<br><br>Best Regards,<br><br>Human Resources Team</p>",
+                   "emailMessage/Importance": "Normal",
+-                  "emailMessage/Subject": "Welcome to @{outputs('Add_a_new_row')?['body/new_name']}– Your Onboarding Details",
++                  "emailMessage/Subject": "Welcome @{triggerOutputs()?['body/new_employeename']} – Your Onboarding Details",
+                   "emailMessage/To": "@variables('varEmployeeEmail')"
+                 }
+               },
+@@ -153,7 +157,7 @@
+                   "operationId": "SendEmailV2"
+                 },
+                 "parameters": {
+-                  "emailMessage/Body": "<p class=\"editor-paragraph\">Hello HR Team,<br><br>A new employee onboarding process has been initiated.<br><br>EMPLOYEE DETAILS<br><br>-------------------------<br><br>Employee Name: @{triggerOutputs()?['body/new_employeename']}<br><br>Employee ID: @{triggerOutputs()?['body/new_employeeid']}<br><br>Department: @{triggerOutputs()?['body/new_department']}<br><br>Designation: @{triggerOutputs()?['body/new_designation']}<br><br>Joining Date: @{triggerOutputs()?['body/new_joiningdate']}<br><br>Reporting Manager: @{triggerOutputs()?['body/new_managername']}<br><br>ONBOARDING ACTIVITIES<br><br>-------------------------<br><br>Five onboarding tasks have been automatically created and assigned to the respective teams.<br><br>Please coordinate with IT and the reporting manager to ensure all activities are completed before the employee's joining date.<br><br>Regards,<br><br>Employee Onboarding Automation System</p>",
++                  "emailMessage/Body": "<p class=\"editor-paragraph\">Hello HR Team,<br><br>A new employee onboarding process has been initiated.<br><br>EMPLOYEE DETAILS<br><br>-------------------------<br><br>Employee Name: @{triggerOutputs()?['body/new_employeename']}<br><br>Employee ID: @{triggerOutputs()?['body/new_employeeid']}<br><br>Department: @{coalesce(triggerOutputs()?['body/new_department@OData.Community.Display.V1.FormattedValue'], string(triggerOutputs()?['body/new_department']))}<br><br>Designation: @{triggerOutputs()?['body/new_designation']}<br><br>Joining Date: @{triggerOutputs()?['body/new_joiningdate']}<br><br>Reporting Manager: @{triggerOutputs()?['body/new_managername']}<br><br>ONBOARDING ACTIVITIES<br><br>-------------------------<br><br>Five onboarding tasks have been automatically created and assigned to the respective teams.<br><br>Please coordinate with IT and the reporting manager to ensure all activities are completed before the employee's joining date.<br><br>Regards,<br><br>Employee Onboarding Automation System</p>",
+                   "emailMessage/Cc": "@triggerOutputs()?['body/new_manageremail']",
+                   "emailMessage/Importance": "Normal",
+                   "emailMessage/Subject": "New Employee Onboarding Initiated – @{triggerOutputs()?['body/new_employeename']}",
+@@ -218,7 +222,7 @@
+                     "entityName": "new_employeeonboardinggs",
+                     "item/new_onboardingstatus": 100000003,
+                     "item/new_remarks": "Employee validation failed. Mandatory information is missing.",
+-                    "recordId": "@triggerOutputs()?['body/_ownerid_value']"
++                    "recordId": "@triggerOutputs()?['body/new_employeeonboardinggid']"
+                   }
+                 },
+                 "type": "OpenApiConnection"
+@@ -230,39 +234,47 @@
+               {
+                 "not": {
+                   "equals": [
+-                    "@triggerOutputs()?['body/new_employeename']",
+-                    ""
+-                  ]
+-                }
+-              },
+-              {
+-                "not": {
+-                  "equals": [
+-                    "@triggerOutputs()?['body/new_employeeid']",
+-                    ""
+-                  ]
+-                }
+-              },
+-              {
+-                "not": {
+-                  "equals": [
+-                    "@triggerOutputs()?['body/new_email']",
+-                    ""
+-                  ]
+-                }
+-              },
+-              {
+-                "not": {
+-                  "equals": [
+-                    "@triggerOutputs()?['body/new_joiningdate']",
+-                    ""
+-                  ]
+-                }
+-              },
+-              {
+-                "not": {
+-                  "equals": [
+-                    "@triggerOutputs()?['body/new_manageremail']",
++                    "@trim(coalesce(triggerOutputs()?['body/new_employeename'], ''))",
++                    ""
++                  ]
++                }
++              },
++              {
++                "not": {
++                  "equals": [
++                    "@trim(coalesce(triggerOutputs()?['body/new_employeeid'], ''))",
++                    ""
++                  ]
++                }
++              },
++              {
++                "not": {
++                  "equals": [
++                    "@trim(coalesce(triggerOutputs()?['body/new_email'], ''))",
++                    ""
++                  ]
++                }
++              },
++              {
++                "not": {
++                  "equals": [
++                    "@trim(coalesce(triggerOutputs()?['body/new_joiningdate'], ''))",
++                    ""
++                  ]
++                }
++              },
++              {
++                "not": {
++                  "equals": [
++                    "@trim(coalesce(triggerOutputs()?['body/new_manageremail'], ''))",
++                    ""
++                  ]
++                }
++              },
++              {
++                "not": {
++                  "equals": [
++                    "@trim(coalesce(triggerOutputs()?['body/new_hremail'], ''))",
+                     ""
+                   ]
+                 }

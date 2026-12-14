@@ -1,0 +1,38 @@
+{
+  "@odata.context": "https://org3da143fd.crm.dynamics.com/api/data/v9.2/$metadata#new_employeeonboardinggs(new_employeeonboardinggid,new_employeeid,new_employeename,new_email,new_managername,new_manageremail,new_hremail,new_department)",
+  "value": [
+    {
+      "@odata.etag": "W/\"7661851\"",
+      "new_employeeid": "EMP001",
+      "new_employeename": "Rahul Sharma",
+      "new_managername": "Test Manager",
+      "new_employeeonboardinggid": "4c81a51a-afe1-f111-84ea-0022480ba974",
+      "new_email": "kusham@wscs.ai",
+      "new_manageremail": "dummiemeh@gmail.com",
+      "new_hremail": null,
+      "new_department": 100000000
+    },
+    {
+      "@odata.etag": "W/\"7661875\"",
+      "new_employeeid": "WFVALID1116114441",
+      "new_employeename": "AUTOTEST Onboarding Valid 1116114441",
+      "new_managername": "Automation Test Manager",
+      "new_employeeonboardinggid": "d4bdfbe5-c5a8-489d-87e7-155e38f6b14d",
+      "new_email": "kusham@wscs.ai",
+      "new_manageremail": "kusham@wscs.ai",
+      "new_hremail": "kusham@wscs.ai",
+      "new_department": 100000000
+    },
+    {
+      "@odata.etag": "W/\"7661883\"",
+      "new_employeeid": "WFINVALID1116114441",
+      "new_employeename": "AUTOTEST Onboarding Missing Email 1116114441",
+      "new_managername": "Automation Test Manager",
+      "new_employeeonboardinggid": "b3ec5277-e918-4d56-bbd1-f2b5b38d2e9d",
+      "new_email": null,
+      "new_manageremail": "kusham@wscs.ai",
+      "new_hremail": "kusham@wscs.ai",
+      "new_department": 100000000
+    }
+  ]
+}

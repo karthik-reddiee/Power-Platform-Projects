@@ -1,0 +1,3072 @@
+{
+  "scope": "Live intake/validation only; no approval request or decision is simulated or issued.",
+  "workerVerifiedDraft": true,
+  "testRunTag": "1117080753",
+  "cases": [
+    {
+      "scenario": "INR 15000 intake",
+      "requestId": "0c091243-71df-4de4-b823-b945227e6261",
+      "amount": 15000,
+      "expectedLevels": 1,
+      "expectedState": 100000007,
+      "status": "PASS",
+      "actualState": 100000007,
+      "requestNumber": "1000",
+      "actualLevels": 1,
+      "reason": "Required approver configuration is missing, inactive, duplicated, not linked to an enabled internal user, or violates separation of duties.",
+      "history": [
+        {
+          "@odata.etag": "W/\"7696722\"",
+          "new_prapprovalhistoryid": "4ddead05-5ee2-f111-84ea-0022480ba974",
+          "new_decision": 100000007,
+          "new_comments": "Required approver configuration is missing, inactive, duplicated, not linked to an enabled internal user, or violates separation of duties.",
+          "new_approvallevel": 100000000
+        }
+      ],
+      "executionLogs": [
+        {
+          "@odata.etag": "W/\"7696796\"",
+          "new_prworkflowexecutionlogid": "0c091243-71df-4de4-b823-b945227e6261",
+          "new_executionstatus": 100000004,
+          "new_runid": "08584067040034906268788703119CU08",
+          "new_phase": "Intake",
+          "new_errordetails": "Workflow failed. Review run 08584067040034906268788703119CU08"
+        }
+      ],
+      "approvalStageHistoryCount": 0,
+      "runId": "08584067040034906268788703119CU08",
+      "runUrl": "https://make.powerautomate.com/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d/flows/75500f47-6ec7-f60a-ab24-9c8b10e77884/runs/08584067040034906268788703119CU08",
+      "actions": [
+        {
+          "name": "Alert_Operations",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Alert_Operations' is skipped: the 'runAfter' condition for action 'Failure_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Approver_Configuration_Valid",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Build_Approval_Details",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Build_Approval_Details' is skipped: the 'runAfter' condition for action 'Build_Submission_Snapshot' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Build_Submission_Snapshot",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Build_Submission_Snapshot' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Cache_Employee_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Cache_Employee_Name",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "CATCH",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'CATCH' is skipped: the 'runAfter' condition for action 'TRY' is not satisfied. Expected status values 'Failed, TimedOut' and actual value 'Succeeded'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Claim_Execution",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Claim_Is_For_This_Request",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Claim_Is_For_This_Request' is skipped: the 'runAfter' condition for action 'Read_Existing_Claim' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Claim_Token",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Complete_Intake_Log",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Confirm_Intake_Claim_Validated",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Confirm_Intake_Claim_Validated' is skipped: the 'runAfter' condition for action 'Notify_Submission' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Continue_After_Identity_Validation",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Create_Intake_Claim",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Currency_Is_INR",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Current_Submission_Only",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Director_Config_Valid",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Director_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Duplicate_Already_Claimed",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Duplicate_Already_Claimed' is skipped: dependant action 'Claim_Is_For_This_Request' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Duplicate_Or_Claim_Failure",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Duplicate_Or_Claim_Failure' is skipped: the 'runAfter' condition for action 'Claim_Execution' is not satisfied. Expected status values 'Failed, TimedOut' and actual value 'Succeeded'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Email_Operations",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Email_Operations' is skipped: dependant action 'Alert_Operations' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Email_Submitted",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Email_Submitted' is skipped: dependant action 'Notify_Submission' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Employee_Exists",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Environment_URL",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Failure_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Failure_History' is skipped: the 'runAfter' condition for action 'Record_Request_Failure' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "FINALLY",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Finance_Config_Valid",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Finance_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Find_Employee",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Currency",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Director_Config",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Environment_URL",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Finance_Config",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Manager_Config",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Operations_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Policy",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Request",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Submitter",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Identity_Validated",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Ignore_Stale_Event",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Ignore_Stale_Event' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Initialize_varEmployeeEmail",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Initialize_varEmployeeName",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Initialize_varOutcome",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Initialize_varReason",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Initialize_varRequiredLevels",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Intake_Failed",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Intake_Failed' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Intake_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Intake_Outcome' is skipped: the 'runAfter' condition for action 'Submission_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Approver_Config_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Approver_Config_History",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Approver_Config_Notify",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Approver_Config_Outcome",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Approver_Config_Reason",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Approver_Config_Status",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Currency_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Currency_Email' is skipped: dependant action 'Invalid_Currency_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Currency_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Currency_History' is skipped: the 'runAfter' condition for action 'Invalid_Currency_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Currency_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Currency_Notify' is skipped: the 'runAfter' condition for action 'Invalid_Currency_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Currency_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Currency_Outcome' is skipped: the 'runAfter' condition for action 'Invalid_Currency_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Currency_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Invalid_Currency_Reason' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Invalid_Currency_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Currency_Status' is skipped: the 'runAfter' condition for action 'Invalid_Currency_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Policy_Email' is skipped: dependant action 'Invalid_Policy_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Policy_History' is skipped: the 'runAfter' condition for action 'Invalid_Policy_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Policy_Notify' is skipped: the 'runAfter' condition for action 'Invalid_Policy_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Policy_Outcome' is skipped: the 'runAfter' condition for action 'Invalid_Policy_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Invalid_Policy_Reason' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Policy_Status' is skipped: the 'runAfter' condition for action 'Invalid_Policy_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Request_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Request_Email' is skipped: dependant action 'Invalid_Request_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Request_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Request_History' is skipped: the 'runAfter' condition for action 'Invalid_Request_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Request_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Request_Notify' is skipped: the 'runAfter' condition for action 'Invalid_Request_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Request_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Request_Outcome' is skipped: the 'runAfter' condition for action 'Invalid_Request_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Request_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Invalid_Request_Reason' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Invalid_Request_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Request_Status' is skipped: the 'runAfter' condition for action 'Invalid_Request_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Requester_Email' is skipped: dependant action 'Invalid_Requester_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Requester_History' is skipped: the 'runAfter' condition for action 'Invalid_Requester_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Requester_Notify' is skipped: the 'runAfter' condition for action 'Invalid_Requester_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Requester_Outcome' is skipped: the 'runAfter' condition for action 'Invalid_Requester_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Invalid_Requester_Reason' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Requester_Status' is skipped: the 'runAfter' condition for action 'Invalid_Requester_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Manager_Config_Valid",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Manager_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Mark_Ready_For_Approval",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Mark_Ready_For_Approval' is skipped: the 'runAfter' condition for action 'New_Worker_Claim' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Mark_Validating",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Missing_Employee_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Missing_Employee_Email' is skipped: dependant action 'Missing_Employee_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Missing_Employee_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Missing_Employee_History' is skipped: the 'runAfter' condition for action 'Missing_Employee_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Missing_Employee_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Missing_Employee_Notify' is skipped: the 'runAfter' condition for action 'Missing_Employee_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Missing_Employee_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Missing_Employee_Outcome' is skipped: the 'runAfter' condition for action 'Missing_Employee_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Missing_Employee_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Missing_Employee_Reason' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Missing_Employee_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Missing_Employee_Status' is skipped: the 'runAfter' condition for action 'Missing_Employee_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "New_Worker_Claim",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'New_Worker_Claim' is skipped: the 'runAfter' condition for action 'Build_Approval_Details' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Notify_Submission",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Notify_Submission' is skipped: the 'runAfter' condition for action 'Intake_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Only_Complete_Own_Claim",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Operations_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Persist_Required_Levels",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Publish_Ready_Event",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Publish_Ready_Event' is skipped: the 'runAfter' condition for action 'Confirm_Intake_Claim_Validated' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Read_Existing_Claim",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Read_Existing_Claim' is skipped: dependant action 'Duplicate_Or_Claim_Failure' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Record_Request_Failure",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Record_Request_Failure' is skipped: the 'runAfter' condition for action 'Set_Failure' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Report_Intake_Failure",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Resolve_Approvers",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Resolve_Director_User",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Resolve_Finance_User",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Resolve_Manager_User",
+          "status": "Succeeded",
+          "error": null
+        }
+      ]
+    },
+    {
+      "scenario": "INR 50000 intake",
+      "requestId": "c65604d6-7f15-42e7-a198-617b58c41899",
+      "amount": 50000,
+      "expectedLevels": 2,
+      "expectedState": 100000007,
+      "status": "PASS",
+      "actualState": 100000007,
+      "requestNumber": "1001",
+      "actualLevels": 2,
+      "reason": "Required approver configuration is missing, inactive, duplicated, not linked to an enabled internal user, or violates separation of duties.",
+      "history": [
+        {
+          "@odata.etag": "W/\"7696757\"",
+          "new_prapprovalhistoryid": "54dead05-5ee2-f111-84ea-0022480ba974",
+          "new_decision": 100000007,
+          "new_comments": "Required approver configuration is missing, inactive, duplicated, not linked to an enabled internal user, or violates separation of duties.",
+          "new_approvallevel": 100000000
+        }
+      ],
+      "executionLogs": [
+        {
+          "@odata.etag": "W/\"7696807\"",
+          "new_prworkflowexecutionlogid": "c65604d6-7f15-42e7-a198-617b58c41899",
+          "new_executionstatus": 100000004,
+          "new_runid": "08584067040034849370345338344CU26",
+          "new_phase": "Intake",
+          "new_errordetails": "Workflow failed. Review run 08584067040034849370345338344CU26"
+        }
+      ],
+      "approvalStageHistoryCount": 0,
+      "runId": "08584067040034849370345338344CU26",
+      "runUrl": "https://make.powerautomate.com/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d/flows/75500f47-6ec7-f60a-ab24-9c8b10e77884/runs/08584067040034849370345338344CU26",
+      "actions": [
+        {
+          "name": "Alert_Operations",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Alert_Operations' is skipped: the 'runAfter' condition for action 'Failure_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Approver_Configuration_Valid",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Build_Approval_Details",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Build_Approval_Details' is skipped: the 'runAfter' condition for action 'Build_Submission_Snapshot' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Build_Submission_Snapshot",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Build_Submission_Snapshot' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Cache_Employee_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Cache_Employee_Name",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "CATCH",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'CATCH' is skipped: the 'runAfter' condition for action 'TRY' is not satisfied. Expected status values 'Failed, TimedOut' and actual value 'Succeeded'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Claim_Execution",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Claim_Is_For_This_Request",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Claim_Is_For_This_Request' is skipped: the 'runAfter' condition for action 'Read_Existing_Claim' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Claim_Token",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Complete_Intake_Log",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Confirm_Intake_Claim_Validated",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Confirm_Intake_Claim_Validated' is skipped: the 'runAfter' condition for action 'Notify_Submission' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Continue_After_Identity_Validation",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Create_Intake_Claim",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Currency_Is_INR",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Current_Submission_Only",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Director_Config_Valid",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Director_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Duplicate_Already_Claimed",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Duplicate_Already_Claimed' is skipped: dependant action 'Claim_Is_For_This_Request' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Duplicate_Or_Claim_Failure",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Duplicate_Or_Claim_Failure' is skipped: the 'runAfter' condition for action 'Claim_Execution' is not satisfied. Expected status values 'Failed, TimedOut' and actual value 'Succeeded'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Email_Operations",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Email_Operations' is skipped: dependant action 'Alert_Operations' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Email_Submitted",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Email_Submitted' is skipped: dependant action 'Notify_Submission' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Employee_Exists",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Environment_URL",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Failure_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Failure_History' is skipped: the 'runAfter' condition for action 'Record_Request_Failure' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "FINALLY",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Finance_Config_Valid",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Finance_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Find_Employee",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Currency",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Director_Config",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Environment_URL",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Finance_Config",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Manager_Config",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Operations_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Policy",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Request",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Submitter",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Identity_Validated",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Ignore_Stale_Event",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Ignore_Stale_Event' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Initialize_varEmployeeEmail",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Initialize_varEmployeeName",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Initialize_varOutcome",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Initialize_varReason",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Initialize_varRequiredLevels",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Intake_Failed",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Intake_Failed' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Intake_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Intake_Outcome' is skipped: the 'runAfter' condition for action 'Submission_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Approver_Config_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Approver_Config_History",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Approver_Config_Notify",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Approver_Config_Outcome",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Approver_Config_Reason",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Approver_Config_Status",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Currency_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Currency_Email' is skipped: dependant action 'Invalid_Currency_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Currency_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Currency_History' is skipped: the 'runAfter' condition for action 'Invalid_Currency_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Currency_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Currency_Notify' is skipped: the 'runAfter' condition for action 'Invalid_Currency_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Currency_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Currency_Outcome' is skipped: the 'runAfter' condition for action 'Invalid_Currency_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Currency_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Invalid_Currency_Reason' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Invalid_Currency_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Currency_Status' is skipped: the 'runAfter' condition for action 'Invalid_Currency_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Policy_Email' is skipped: dependant action 'Invalid_Policy_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Policy_History' is skipped: the 'runAfter' condition for action 'Invalid_Policy_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Policy_Notify' is skipped: the 'runAfter' condition for action 'Invalid_Policy_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Policy_Outcome' is skipped: the 'runAfter' condition for action 'Invalid_Policy_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Invalid_Policy_Reason' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Policy_Status' is skipped: the 'runAfter' condition for action 'Invalid_Policy_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Request_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Request_Email' is skipped: dependant action 'Invalid_Request_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Request_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Request_History' is skipped: the 'runAfter' condition for action 'Invalid_Request_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Request_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Request_Notify' is skipped: the 'runAfter' condition for action 'Invalid_Request_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Request_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Request_Outcome' is skipped: the 'runAfter' condition for action 'Invalid_Request_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Request_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Invalid_Request_Reason' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Invalid_Request_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Request_Status' is skipped: the 'runAfter' condition for action 'Invalid_Request_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Requester_Email' is skipped: dependant action 'Invalid_Requester_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Requester_History' is skipped: the 'runAfter' condition for action 'Invalid_Requester_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Requester_Notify' is skipped: the 'runAfter' condition for action 'Invalid_Requester_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Requester_Outcome' is skipped: the 'runAfter' condition for action 'Invalid_Requester_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Invalid_Requester_Reason' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Requester_Status' is skipped: the 'runAfter' condition for action 'Invalid_Requester_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Manager_Config_Valid",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Manager_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Mark_Ready_For_Approval",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Mark_Ready_For_Approval' is skipped: the 'runAfter' condition for action 'New_Worker_Claim' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Mark_Validating",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Missing_Employee_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Missing_Employee_Email' is skipped: dependant action 'Missing_Employee_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Missing_Employee_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Missing_Employee_History' is skipped: the 'runAfter' condition for action 'Missing_Employee_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Missing_Employee_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Missing_Employee_Notify' is skipped: the 'runAfter' condition for action 'Missing_Employee_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Missing_Employee_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Missing_Employee_Outcome' is skipped: the 'runAfter' condition for action 'Missing_Employee_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Missing_Employee_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Missing_Employee_Reason' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Missing_Employee_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Missing_Employee_Status' is skipped: the 'runAfter' condition for action 'Missing_Employee_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "New_Worker_Claim",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'New_Worker_Claim' is skipped: the 'runAfter' condition for action 'Build_Approval_Details' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Notify_Submission",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Notify_Submission' is skipped: the 'runAfter' condition for action 'Intake_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Only_Complete_Own_Claim",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Operations_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Persist_Required_Levels",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Publish_Ready_Event",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Publish_Ready_Event' is skipped: the 'runAfter' condition for action 'Confirm_Intake_Claim_Validated' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Read_Existing_Claim",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Read_Existing_Claim' is skipped: dependant action 'Duplicate_Or_Claim_Failure' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Record_Request_Failure",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Record_Request_Failure' is skipped: the 'runAfter' condition for action 'Set_Failure' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Report_Intake_Failure",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Resolve_Approvers",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Resolve_Director_User",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Resolve_Finance_User",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Resolve_Manager_User",
+          "status": "Succeeded",
+          "error": null
+        }
+      ]
+    },
+    {
+      "scenario": "INR 150000 intake",
+      "requestId": "c55482ef-da54-4eb7-b2e1-9ca13d8031f5",
+      "amount": 150000,
+      "expectedLevels": 3,
+      "expectedState": 100000007,
+      "status": "PASS",
+      "actualState": 100000007,
+      "requestNumber": "1002",
+      "actualLevels": 3,
+      "reason": "Required approver configuration is missing, inactive, duplicated, not linked to an enabled internal user, or violates separation of duties.",
+      "history": [
+        {
+          "@odata.etag": "W/\"7696750\"",
+          "new_prapprovalhistoryid": "51dead05-5ee2-f111-84ea-0022480ba974",
+          "new_decision": 100000007,
+          "new_comments": "Required approver configuration is missing, inactive, duplicated, not linked to an enabled internal user, or violates separation of duties.",
+          "new_approvallevel": 100000000
+        }
+      ],
+      "executionLogs": [
+        {
+          "@odata.etag": "W/\"7696812\"",
+          "new_prworkflowexecutionlogid": "c55482ef-da54-4eb7-b2e1-9ca13d8031f5",
+          "new_executionstatus": 100000004,
+          "new_runid": "08584067040034711552245612742CU21",
+          "new_phase": "Intake",
+          "new_errordetails": "Workflow failed. Review run 08584067040034711552245612742CU21"
+        }
+      ],
+      "approvalStageHistoryCount": 0,
+      "runId": "08584067040034711552245612742CU21",
+      "runUrl": "https://make.powerautomate.com/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d/flows/75500f47-6ec7-f60a-ab24-9c8b10e77884/runs/08584067040034711552245612742CU21",
+      "actions": [
+        {
+          "name": "Alert_Operations",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Alert_Operations' is skipped: the 'runAfter' condition for action 'Failure_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Approver_Configuration_Valid",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Build_Approval_Details",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Build_Approval_Details' is skipped: the 'runAfter' condition for action 'Build_Submission_Snapshot' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Build_Submission_Snapshot",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Build_Submission_Snapshot' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Cache_Employee_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Cache_Employee_Name",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "CATCH",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'CATCH' is skipped: the 'runAfter' condition for action 'TRY' is not satisfied. Expected status values 'Failed, TimedOut' and actual value 'Succeeded'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Claim_Execution",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Claim_Is_For_This_Request",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Claim_Is_For_This_Request' is skipped: the 'runAfter' condition for action 'Read_Existing_Claim' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Claim_Token",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Complete_Intake_Log",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Confirm_Intake_Claim_Validated",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Confirm_Intake_Claim_Validated' is skipped: the 'runAfter' condition for action 'Notify_Submission' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Continue_After_Identity_Validation",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Create_Intake_Claim",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Currency_Is_INR",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Current_Submission_Only",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Director_Config_Valid",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Director_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Duplicate_Already_Claimed",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Duplicate_Already_Claimed' is skipped: dependant action 'Claim_Is_For_This_Request' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Duplicate_Or_Claim_Failure",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Duplicate_Or_Claim_Failure' is skipped: the 'runAfter' condition for action 'Claim_Execution' is not satisfied. Expected status values 'Failed, TimedOut' and actual value 'Succeeded'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Email_Operations",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Email_Operations' is skipped: dependant action 'Alert_Operations' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Email_Submitted",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Email_Submitted' is skipped: dependant action 'Notify_Submission' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Employee_Exists",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Environment_URL",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Failure_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Failure_History' is skipped: the 'runAfter' condition for action 'Record_Request_Failure' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "FINALLY",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Finance_Config_Valid",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Finance_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Find_Employee",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Currency",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Director_Config",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Environment_URL",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Finance_Config",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Manager_Config",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Operations_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Policy",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Request",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Submitter",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Identity_Validated",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Ignore_Stale_Event",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Ignore_Stale_Event' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Initialize_varEmployeeEmail",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Initialize_varEmployeeName",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Initialize_varOutcome",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Initialize_varReason",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Initialize_varRequiredLevels",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Intake_Failed",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Intake_Failed' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Intake_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Intake_Outcome' is skipped: the 'runAfter' condition for action 'Submission_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Approver_Config_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Approver_Config_History",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Approver_Config_Notify",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Approver_Config_Outcome",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Approver_Config_Reason",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Approver_Config_Status",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Currency_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Currency_Email' is skipped: dependant action 'Invalid_Currency_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Currency_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Currency_History' is skipped: the 'runAfter' condition for action 'Invalid_Currency_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Currency_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Currency_Notify' is skipped: the 'runAfter' condition for action 'Invalid_Currency_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Currency_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Currency_Outcome' is skipped: the 'runAfter' condition for action 'Invalid_Currency_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Currency_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Invalid_Currency_Reason' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Invalid_Currency_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Currency_Status' is skipped: the 'runAfter' condition for action 'Invalid_Currency_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Policy_Email' is skipped: dependant action 'Invalid_Policy_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Policy_History' is skipped: the 'runAfter' condition for action 'Invalid_Policy_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Policy_Notify' is skipped: the 'runAfter' condition for action 'Invalid_Policy_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Policy_Outcome' is skipped: the 'runAfter' condition for action 'Invalid_Policy_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Invalid_Policy_Reason' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Policy_Status' is skipped: the 'runAfter' condition for action 'Invalid_Policy_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Request_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Request_Email' is skipped: dependant action 'Invalid_Request_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Request_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Request_History' is skipped: the 'runAfter' condition for action 'Invalid_Request_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Request_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Request_Notify' is skipped: the 'runAfter' condition for action 'Invalid_Request_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Request_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Request_Outcome' is skipped: the 'runAfter' condition for action 'Invalid_Request_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Request_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Invalid_Request_Reason' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Invalid_Request_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Request_Status' is skipped: the 'runAfter' condition for action 'Invalid_Request_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Requester_Email' is skipped: dependant action 'Invalid_Requester_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Requester_History' is skipped: the 'runAfter' condition for action 'Invalid_Requester_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Requester_Notify' is skipped: the 'runAfter' condition for action 'Invalid_Requester_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Requester_Outcome' is skipped: the 'runAfter' condition for action 'Invalid_Requester_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Invalid_Requester_Reason' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Requester_Status' is skipped: the 'runAfter' condition for action 'Invalid_Requester_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Manager_Config_Valid",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Manager_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Mark_Ready_For_Approval",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Mark_Ready_For_Approval' is skipped: the 'runAfter' condition for action 'New_Worker_Claim' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Mark_Validating",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Missing_Employee_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Missing_Employee_Email' is skipped: dependant action 'Missing_Employee_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Missing_Employee_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Missing_Employee_History' is skipped: the 'runAfter' condition for action 'Missing_Employee_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Missing_Employee_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Missing_Employee_Notify' is skipped: the 'runAfter' condition for action 'Missing_Employee_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Missing_Employee_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Missing_Employee_Outcome' is skipped: the 'runAfter' condition for action 'Missing_Employee_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Missing_Employee_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Missing_Employee_Reason' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Missing_Employee_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Missing_Employee_Status' is skipped: the 'runAfter' condition for action 'Missing_Employee_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "New_Worker_Claim",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'New_Worker_Claim' is skipped: the 'runAfter' condition for action 'Build_Approval_Details' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Notify_Submission",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Notify_Submission' is skipped: the 'runAfter' condition for action 'Intake_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Only_Complete_Own_Claim",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Operations_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Persist_Required_Levels",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Publish_Ready_Event",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Publish_Ready_Event' is skipped: the 'runAfter' condition for action 'Confirm_Intake_Claim_Validated' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Read_Existing_Claim",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Read_Existing_Claim' is skipped: dependant action 'Duplicate_Or_Claim_Failure' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Record_Request_Failure",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Record_Request_Failure' is skipped: the 'runAfter' condition for action 'Set_Failure' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Report_Intake_Failure",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Resolve_Approvers",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Resolve_Director_User",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Resolve_Finance_User",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Resolve_Manager_User",
+          "status": "Succeeded",
+          "error": null
+        }
+      ]
+    },
+    {
+      "scenario": "INR 0 intake",
+      "requestId": "5e5bb0c0-8533-4fb3-bb6a-969ea64d9667",
+      "amount": 0,
+      "expectedLevels": null,
+      "expectedState": 100000006,
+      "status": "PASS",
+      "actualState": 100000006,
+      "requestNumber": "1003",
+      "actualLevels": null,
+      "reason": "Request title, employee, a positive INR amount, a current/future required date, category and business justification are required.",
+      "history": [
+        {
+          "@odata.etag": "W/\"7696671\"",
+          "new_prapprovalhistoryid": "bdcf67fe-5de2-f111-84ea-0022480ba974",
+          "new_decision": 100000006,
+          "new_comments": "Request title, employee, a positive INR amount, a current/future required date, category and business justification are required.",
+          "new_approvallevel": 100000000
+        }
+      ],
+      "executionLogs": [
+        {
+          "@odata.etag": "W/\"7696739\"",
+          "new_prworkflowexecutionlogid": "5e5bb0c0-8533-4fb3-bb6a-969ea64d9667",
+          "new_executionstatus": 100000004,
+          "new_runid": "08584067040030377227811596883CU20",
+          "new_phase": "Intake",
+          "new_errordetails": "Workflow failed. Review run 08584067040030377227811596883CU20"
+        }
+      ],
+      "approvalStageHistoryCount": 0,
+      "runId": "08584067040030377227811596883CU20",
+      "runUrl": "https://make.powerautomate.com/environments/c3a11860-6317-e2da-89c6-a35845dfcb0d/flows/75500f47-6ec7-f60a-ab24-9c8b10e77884/runs/08584067040030377227811596883CU20",
+      "actions": [
+        {
+          "name": "Alert_Operations",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Alert_Operations' is skipped: the 'runAfter' condition for action 'Failure_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Approver_Configuration_Valid",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Approver_Configuration_Valid' is skipped: the 'runAfter' condition for action 'Director_Config_Valid' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Build_Approval_Details",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Build_Approval_Details' is skipped: the 'runAfter' condition for action 'Build_Submission_Snapshot' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Build_Submission_Snapshot",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Build_Submission_Snapshot' is skipped: dependant action 'Approver_Configuration_Valid' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Cache_Employee_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Cache_Employee_Email' is skipped: dependant action 'Employee_Exists' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Cache_Employee_Name",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Cache_Employee_Name' is skipped: the 'runAfter' condition for action 'Cache_Employee_Email' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "CATCH",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'CATCH' is skipped: the 'runAfter' condition for action 'TRY' is not satisfied. Expected status values 'Failed, TimedOut' and actual value 'Succeeded'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Claim_Execution",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Claim_Is_For_This_Request",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Claim_Is_For_This_Request' is skipped: the 'runAfter' condition for action 'Read_Existing_Claim' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Claim_Token",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Complete_Intake_Log",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Confirm_Intake_Claim_Validated",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Confirm_Intake_Claim_Validated' is skipped: the 'runAfter' condition for action 'Notify_Submission' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Continue_After_Identity_Validation",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Create_Intake_Claim",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Currency_Is_INR",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Currency_Is_INR' is skipped: the 'runAfter' condition for action 'Get_Currency' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Current_Submission_Only",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Director_Config_Valid",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Director_Config_Valid' is skipped: the 'runAfter' condition for action 'Finance_Config_Valid' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Director_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Director_Email' is skipped: the 'runAfter' condition for action 'Finance_Email' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Duplicate_Already_Claimed",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Duplicate_Already_Claimed' is skipped: dependant action 'Claim_Is_For_This_Request' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Duplicate_Or_Claim_Failure",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Duplicate_Or_Claim_Failure' is skipped: the 'runAfter' condition for action 'Claim_Execution' is not satisfied. Expected status values 'Failed, TimedOut' and actual value 'Succeeded'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Email_Operations",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Email_Operations' is skipped: dependant action 'Alert_Operations' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Email_Submitted",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Email_Submitted' is skipped: dependant action 'Notify_Submission' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Employee_Exists",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Employee_Exists' is skipped: the 'runAfter' condition for action 'Find_Employee' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Environment_URL",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Failure_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Failure_History' is skipped: the 'runAfter' condition for action 'Record_Request_Failure' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "FINALLY",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Finance_Config_Valid",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Finance_Config_Valid' is skipped: the 'runAfter' condition for action 'Manager_Config_Valid' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Finance_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Finance_Email' is skipped: the 'runAfter' condition for action 'Manager_Email' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Find_Employee",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Find_Employee' is skipped: dependant action 'Currency_Is_INR' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Get_Currency",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Get_Currency' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Get_Director_Config",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Get_Director_Config' is skipped: the 'runAfter' condition for action 'Get_Finance_Config' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Get_Environment_URL",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Finance_Config",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Get_Finance_Config' is skipped: the 'runAfter' condition for action 'Get_Manager_Config' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Get_Manager_Config",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Get_Manager_Config' is skipped: dependant action 'Resolve_Approvers' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Get_Operations_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Policy",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Get_Policy' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Get_Request",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Get_Submitter",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Identity_Validated",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Identity_Validated' is skipped: dependant action 'Validate_Requester_Identity' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Ignore_Stale_Event",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Ignore_Stale_Event' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Initialize_varEmployeeEmail",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Initialize_varEmployeeName",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Initialize_varOutcome",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Initialize_varReason",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Initialize_varRequiredLevels",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Intake_Failed",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionBranchingConditionNotSatisfied",
+            "message": "The execution of template action 'Intake_Failed' skipped: the branching condition for this action is not satisfied.",
+            "messageTemplate": "The execution of template action '{0}' skipped: the branching condition for this action is not satisfied."
+          }
+        },
+        {
+          "name": "Intake_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Intake_Outcome' is skipped: the 'runAfter' condition for action 'Submission_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Approver_Config_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Approver_Config_Email' is skipped: dependant action 'Invalid_Approver_Config_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Approver_Config_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Approver_Config_History' is skipped: the 'runAfter' condition for action 'Invalid_Approver_Config_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Approver_Config_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Approver_Config_Notify' is skipped: the 'runAfter' condition for action 'Invalid_Approver_Config_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Approver_Config_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Approver_Config_Outcome' is skipped: the 'runAfter' condition for action 'Invalid_Approver_Config_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Approver_Config_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Approver_Config_Reason' is skipped: dependant action 'Approver_Configuration_Valid' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Approver_Config_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Approver_Config_Status' is skipped: the 'runAfter' condition for action 'Invalid_Approver_Config_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Currency_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Currency_Email' is skipped: dependant action 'Invalid_Currency_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Currency_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Currency_History' is skipped: the 'runAfter' condition for action 'Invalid_Currency_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Currency_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Currency_Notify' is skipped: the 'runAfter' condition for action 'Invalid_Currency_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Currency_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Currency_Outcome' is skipped: the 'runAfter' condition for action 'Invalid_Currency_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Currency_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Currency_Reason' is skipped: dependant action 'Currency_Is_INR' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Currency_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Currency_Status' is skipped: the 'runAfter' condition for action 'Invalid_Currency_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Policy_Email' is skipped: dependant action 'Invalid_Policy_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Policy_History' is skipped: the 'runAfter' condition for action 'Invalid_Policy_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Policy_Notify' is skipped: the 'runAfter' condition for action 'Invalid_Policy_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Policy_Outcome' is skipped: the 'runAfter' condition for action 'Invalid_Policy_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Policy_Reason' is skipped: dependant action 'Validate_Policy' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Policy_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Policy_Status' is skipped: the 'runAfter' condition for action 'Invalid_Policy_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Request_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Request_History",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Request_Notify",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Request_Outcome",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Request_Reason",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Request_Status",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Invalid_Requester_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Requester_Email' is skipped: dependant action 'Invalid_Requester_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Requester_History' is skipped: the 'runAfter' condition for action 'Invalid_Requester_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Requester_Notify' is skipped: the 'runAfter' condition for action 'Invalid_Requester_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Requester_Outcome' is skipped: the 'runAfter' condition for action 'Invalid_Requester_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Invalid_Requester_Reason' is skipped: dependant action 'Validate_Requester_Identity' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Invalid_Requester_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Invalid_Requester_Status' is skipped: the 'runAfter' condition for action 'Invalid_Requester_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Manager_Config_Valid",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Manager_Config_Valid' is skipped: the 'runAfter' condition for action 'Resolve_Director_User' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Manager_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Manager_Email' is skipped: the 'runAfter' condition for action 'Get_Director_Config' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Mark_Ready_For_Approval",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Mark_Ready_For_Approval' is skipped: the 'runAfter' condition for action 'New_Worker_Claim' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Mark_Validating",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Missing_Employee_Email",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Missing_Employee_Email' is skipped: dependant action 'Missing_Employee_Notify' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Missing_Employee_History",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Missing_Employee_History' is skipped: the 'runAfter' condition for action 'Missing_Employee_Status' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Missing_Employee_Notify",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Missing_Employee_Notify' is skipped: the 'runAfter' condition for action 'Missing_Employee_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Missing_Employee_Outcome",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Missing_Employee_Outcome' is skipped: the 'runAfter' condition for action 'Missing_Employee_History' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Missing_Employee_Reason",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Missing_Employee_Reason' is skipped: dependant action 'Employee_Exists' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Missing_Employee_Status",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Missing_Employee_Status' is skipped: the 'runAfter' condition for action 'Missing_Employee_Reason' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "New_Worker_Claim",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'New_Worker_Claim' is skipped: the 'runAfter' condition for action 'Build_Approval_Details' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Notify_Submission",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Notify_Submission' is skipped: the 'runAfter' condition for action 'Intake_Outcome' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Only_Complete_Own_Claim",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Operations_Email",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Persist_Required_Levels",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Persist_Required_Levels' is skipped: the 'runAfter' condition for action 'Set_Required_Levels' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Publish_Ready_Event",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Publish_Ready_Event' is skipped: the 'runAfter' condition for action 'Confirm_Intake_Claim_Validated' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Read_Existing_Claim",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionDependencyFailed",
+            "message": "The execution of template action 'Read_Existing_Claim' is skipped: dependant action 'Duplicate_Or_Claim_Failure' completed with status 'Skipped' and code 'ActionSkipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: dependant action '{1}' completed with status '{2}' and code '{3}'."
+          }
+        },
+        {
+          "name": "Record_Request_Failure",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Record_Request_Failure' is skipped: the 'runAfter' condition for action 'Set_Failure' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Report_Intake_Failure",
+          "status": "Succeeded",
+          "error": null
+        },
+        {
+          "name": "Resolve_Approvers",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Resolve_Approvers' is skipped: the 'runAfter' condition for action 'Persist_Required_Levels' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Resolve_Director_User",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Resolve_Director_User' is skipped: the 'runAfter' condition for action 'Resolve_Finance_User' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Resolve_Finance_User",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Resolve_Finance_User' is skipped: the 'runAfter' condition for action 'Resolve_Manager_User' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        },
+        {
+          "name": "Resolve_Manager_User",
+          "status": "Skipped",
+          "error": {
+            "code": "ActionConditionFailed",
+            "message": "The execution of template action 'Resolve_Manager_User' is skipped: the 'runAfter' condition for action 'Director_Email' is not satisfied. Expected status values 'Succeeded' and actual value 'Skipped'.",
+            "messageTemplate": "The execution of template action '{0}' is skipped: the 'runAfter' condition for action '{1}' is not satisfied. Expected status values '{2}' and actual value '{3}'."
+          }
+        }
+      ]
+    }
+  ],
+  "livePolicy": [
+    {
+      "@odata.etag": "W/\"7693421\"",
+      "new_prapprovalpolicyid": "0897abe3-76e4-52ba-aec8-611a4d577402",
+      "modifiedon": "2026-11-17T07:50:35Z",
+      "overriddencreatedon": null,
+      "new_currencycode": "INR",
+      "importsequencenumber": null,
+      "new_active": true,
+      "new_policykey": "Default-INR",
+      "new_managerlimit": 25000.0,
+      "_modifiedonbehalfby_value": null,
+      "new_reminderhours": 24,
+      "statecode": 0,
+      "_organizationid_value": "cfc43d94-d9a2-f111-aaa0-000d3a35772c",
+      "versionnumber": 7693421,
+      "utcconversiontimezonecode": null,
+      "new_financelimit": 100000.0,
+      "_createdonbehalfby_value": null,
+      "_modifiedby_value": "3cdcde84-03a2-f111-b8db-7ced8d6f1037",
+      "new_approvaltimeouthours": 72,
+      "new_name": "Default INR Purchase Approval Policy",
+      "createdon": "2026-11-17T07:50:35Z",
+      "statuscode": 1,
+      "_createdby_value": "3cdcde84-03a2-f111-b8db-7ced8d6f1037",
+      "timezoneruleversionnumber": null
+    }
+  ],
+  "intakeFlowResourceId": "75500f47-6ec7-f60a-ab24-9c8b10e77884"
+}

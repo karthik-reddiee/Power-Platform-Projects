@@ -1,0 +1,411 @@
+{
+  "@odata.context": "https://org3da143fd.crm.dynamics.com/api/data/v9.2/$metadata#EntityDefinitions('callbackregistration')/Attributes/Microsoft.Dynamics.CRM.PicklistAttributeMetadata(OptionSet())/$entity",
+  "MetadataId": "58bac6af-4394-424f-bbc8-e64843941942",
+  "HasChanged": null,
+  "AttributeOf": null,
+  "AttributeType": "Picklist",
+  "ColumnNumber": 6,
+  "DeprecatedVersion": null,
+  "IntroducedVersion": "9.0.2.0",
+  "EntityLogicalName": "callbackregistration",
+  "IsCustomAttribute": false,
+  "IsPrimaryId": false,
+  "IsValidODataAttribute": true,
+  "IsPrimaryName": false,
+  "IsValidForCreate": true,
+  "IsValidForRead": true,
+  "IsValidForUpdate": true,
+  "CanBeSecuredForRead": false,
+  "CanBeSecuredForCreate": false,
+  "CanBeSecuredForUpdate": false,
+  "IsSecured": false,
+  "IsRetrievable": false,
+  "IsFilterable": false,
+  "IsSearchable": false,
+  "IsManaged": true,
+  "LinkedAttributeId": null,
+  "LogicalName": "message",
+  "IsValidForForm": true,
+  "IsRequiredForForm": false,
+  "IsValidForGrid": true,
+  "SchemaName": "Message",
+  "ExternalName": null,
+  "IsLogical": false,
+  "IsDataSourceSecret": false,
+  "InheritsFrom": null,
+  "CreatedOn": "2026-08-27T11:06:49Z",
+  "ModifiedOn": "2026-08-27T16:31:27Z",
+  "SourceType": 0,
+  "AutoNumberFormat": "",
+  "DefaultFormValue": -1,
+  "FormulaDefinition": null,
+  "SourceTypeMask": 0,
+  "ParentPicklistLogicalName": null,
+  "ChildPicklistLogicalNames": [],
+  "AttributeTypeName": {
+    "Value": "PicklistType"
+  },
+  "Description": {
+    "LocalizedLabels": [
+      {
+        "Label": "Specifies the message type",
+        "LanguageCode": 1033,
+        "IsManaged": true,
+        "MetadataId": "bd781bb3-29ea-40c1-b9ee-32730dd05d94",
+        "HasChanged": null
+      }
+    ],
+    "UserLocalizedLabel": {
+      "Label": "Specifies the message type",
+      "LanguageCode": 1033,
+      "IsManaged": true,
+      "MetadataId": "bd781bb3-29ea-40c1-b9ee-32730dd05d94",
+      "HasChanged": null
+    }
+  },
+  "DisplayName": {
+    "LocalizedLabels": [
+      {
+        "Label": "Specifies the message type",
+        "LanguageCode": 1033,
+        "IsManaged": true,
+        "MetadataId": "d4d1935a-3696-47de-826e-4bd67d874a3d",
+        "HasChanged": null
+      }
+    ],
+    "UserLocalizedLabel": {
+      "Label": "Specifies the message type",
+      "LanguageCode": 1033,
+      "IsManaged": true,
+      "MetadataId": "d4d1935a-3696-47de-826e-4bd67d874a3d",
+      "HasChanged": null
+    }
+  },
+  "IsAuditEnabled": {
+    "Value": true,
+    "CanBeChanged": true,
+    "ManagedPropertyLogicalName": "canmodifyauditsettings"
+  },
+  "IsGlobalFilterEnabled": {
+    "Value": false,
+    "CanBeChanged": true,
+    "ManagedPropertyLogicalName": "canmodifyglobalfiltersettings"
+  },
+  "IsSortableEnabled": {
+    "Value": false,
+    "CanBeChanged": true,
+    "ManagedPropertyLogicalName": "canmodifyissortablesettings"
+  },
+  "IsCustomizable": {
+    "Value": false,
+    "CanBeChanged": false,
+    "ManagedPropertyLogicalName": "iscustomizable"
+  },
+  "IsRenameable": {
+    "Value": false,
+    "CanBeChanged": false,
+    "ManagedPropertyLogicalName": "isrenameable"
+  },
+  "IsValidForAdvancedFind": {
+    "Value": true,
+    "CanBeChanged": false,
+    "ManagedPropertyLogicalName": "canmodifysearchsettings"
+  },
+  "RequiredLevel": {
+    "Value": "SystemRequired",
+    "CanBeChanged": false,
+    "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+  },
+  "CanModifyAdditionalSettings": {
+    "Value": true,
+    "CanBeChanged": false,
+    "ManagedPropertyLogicalName": "canmodifyadditionalsettings"
+  },
+  "Settings": [],
+  "OptionSet": {
+    "MetadataId": "7c0d2606-8c33-48b0-b973-454644119aa4",
+    "HasChanged": null,
+    "IsCustomOptionSet": false,
+    "IsGlobal": false,
+    "IsManaged": true,
+    "Name": "callbackregistration_message",
+    "ExternalTypeName": null,
+    "OptionSetType": "Picklist",
+    "IntroducedVersion": "9.0.2.0",
+    "ParentOptionSetName": null,
+    "Description": {
+      "LocalizedLabels": [
+        {
+          "Label": "Message Type.",
+          "LanguageCode": 1033,
+          "IsManaged": true,
+          "MetadataId": "8766823b-3742-4f28-bbe0-c8134985c7ca",
+          "HasChanged": null
+        }
+      ],
+      "UserLocalizedLabel": {
+        "Label": "Message Type.",
+        "LanguageCode": 1033,
+        "IsManaged": true,
+        "MetadataId": "8766823b-3742-4f28-bbe0-c8134985c7ca",
+        "HasChanged": null
+      }
+    },
+    "DisplayName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Message",
+          "LanguageCode": 1033,
+          "IsManaged": true,
+          "MetadataId": "78fc5dfb-e153-4bc1-a85b-7ec95855bb3b",
+          "HasChanged": null
+        }
+      ],
+      "UserLocalizedLabel": {
+        "Label": "Message",
+        "LanguageCode": 1033,
+        "IsManaged": true,
+        "MetadataId": "78fc5dfb-e153-4bc1-a85b-7ec95855bb3b",
+        "HasChanged": null
+      }
+    },
+    "IsCustomizable": {
+      "Value": false,
+      "CanBeChanged": false,
+      "ManagedPropertyLogicalName": "iscustomizable"
+    },
+    "Options": [
+      {
+        "Value": 1,
+        "Color": null,
+        "IsManaged": true,
+        "ExternalValue": null,
+        "ParentValues": [],
+        "Tag": null,
+        "IsHidden": false,
+        "MetadataId": null,
+        "HasChanged": null,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Added",
+              "LanguageCode": 1033,
+              "IsManaged": true,
+              "MetadataId": "034ca488-ee29-4d52-bca4-eee103c57718",
+              "HasChanged": null
+            }
+          ],
+          "UserLocalizedLabel": {
+            "Label": "Added",
+            "LanguageCode": 1033,
+            "IsManaged": true,
+            "MetadataId": "034ca488-ee29-4d52-bca4-eee103c57718",
+            "HasChanged": null
+          }
+        },
+        "Description": {
+          "LocalizedLabels": [],
+          "UserLocalizedLabel": null
+        }
+      },
+      {
+        "Value": 2,
+        "Color": null,
+        "IsManaged": true,
+        "ExternalValue": null,
+        "ParentValues": [],
+        "Tag": null,
+        "IsHidden": false,
+        "MetadataId": null,
+        "HasChanged": null,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Deleted",
+              "LanguageCode": 1033,
+              "IsManaged": true,
+              "MetadataId": "d620fd71-87a3-463b-85cc-902b61c175f5",
+              "HasChanged": null
+            }
+          ],
+          "UserLocalizedLabel": {
+            "Label": "Deleted",
+            "LanguageCode": 1033,
+            "IsManaged": true,
+            "MetadataId": "d620fd71-87a3-463b-85cc-902b61c175f5",
+            "HasChanged": null
+          }
+        },
+        "Description": {
+          "LocalizedLabels": [],
+          "UserLocalizedLabel": null
+        }
+      },
+      {
+        "Value": 3,
+        "Color": null,
+        "IsManaged": true,
+        "ExternalValue": null,
+        "ParentValues": [],
+        "Tag": null,
+        "IsHidden": false,
+        "MetadataId": null,
+        "HasChanged": null,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Modified",
+              "LanguageCode": 1033,
+              "IsManaged": true,
+              "MetadataId": "9b2befd0-b762-4b5d-800e-e5d9906d1ed4",
+              "HasChanged": null
+            }
+          ],
+          "UserLocalizedLabel": {
+            "Label": "Modified",
+            "LanguageCode": 1033,
+            "IsManaged": true,
+            "MetadataId": "9b2befd0-b762-4b5d-800e-e5d9906d1ed4",
+            "HasChanged": null
+          }
+        },
+        "Description": {
+          "LocalizedLabels": [],
+          "UserLocalizedLabel": null
+        }
+      },
+      {
+        "Value": 4,
+        "Color": null,
+        "IsManaged": true,
+        "ExternalValue": null,
+        "ParentValues": [],
+        "Tag": null,
+        "IsHidden": false,
+        "MetadataId": null,
+        "HasChanged": null,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Added or Modified",
+              "LanguageCode": 1033,
+              "IsManaged": true,
+              "MetadataId": "d827e5f5-0d22-4efb-969e-004ac88ee151",
+              "HasChanged": null
+            }
+          ],
+          "UserLocalizedLabel": {
+            "Label": "Added or Modified",
+            "LanguageCode": 1033,
+            "IsManaged": true,
+            "MetadataId": "d827e5f5-0d22-4efb-969e-004ac88ee151",
+            "HasChanged": null
+          }
+        },
+        "Description": {
+          "LocalizedLabels": [],
+          "UserLocalizedLabel": null
+        }
+      },
+      {
+        "Value": 5,
+        "Color": null,
+        "IsManaged": true,
+        "ExternalValue": null,
+        "ParentValues": [],
+        "Tag": null,
+        "IsHidden": false,
+        "MetadataId": null,
+        "HasChanged": null,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Added or Deleted",
+              "LanguageCode": 1033,
+              "IsManaged": true,
+              "MetadataId": "01803a0d-21ec-457c-bafb-ec953ab1199e",
+              "HasChanged": null
+            }
+          ],
+          "UserLocalizedLabel": {
+            "Label": "Added or Deleted",
+            "LanguageCode": 1033,
+            "IsManaged": true,
+            "MetadataId": "01803a0d-21ec-457c-bafb-ec953ab1199e",
+            "HasChanged": null
+          }
+        },
+        "Description": {
+          "LocalizedLabels": [],
+          "UserLocalizedLabel": null
+        }
+      },
+      {
+        "Value": 6,
+        "Color": null,
+        "IsManaged": true,
+        "ExternalValue": null,
+        "ParentValues": [],
+        "Tag": null,
+        "IsHidden": false,
+        "MetadataId": null,
+        "HasChanged": null,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Modified or Deleted",
+              "LanguageCode": 1033,
+              "IsManaged": true,
+              "MetadataId": "4dbfb602-bf8c-4a07-8e88-b83dd85a923e",
+              "HasChanged": null
+            }
+          ],
+          "UserLocalizedLabel": {
+            "Label": "Modified or Deleted",
+            "LanguageCode": 1033,
+            "IsManaged": true,
+            "MetadataId": "4dbfb602-bf8c-4a07-8e88-b83dd85a923e",
+            "HasChanged": null
+          }
+        },
+        "Description": {
+          "LocalizedLabels": [],
+          "UserLocalizedLabel": null
+        }
+      },
+      {
+        "Value": 7,
+        "Color": null,
+        "IsManaged": true,
+        "ExternalValue": null,
+        "ParentValues": [],
+        "Tag": null,
+        "IsHidden": false,
+        "MetadataId": null,
+        "HasChanged": null,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Added or Modified or Deleted",
+              "LanguageCode": 1033,
+              "IsManaged": true,
+              "MetadataId": "f0298e06-bf6a-40a7-88a2-24f7697abde1",
+              "HasChanged": null
+            }
+          ],
+          "UserLocalizedLabel": {
+            "Label": "Added or Modified or Deleted",
+            "LanguageCode": 1033,
+            "IsManaged": true,
+            "MetadataId": "f0298e06-bf6a-40a7-88a2-24f7697abde1",
+            "HasChanged": null
+          }
+        },
+        "Description": {
+          "LocalizedLabels": [],
+          "UserLocalizedLabel": null
+        }
+      }
+    ]
+  }
+}
