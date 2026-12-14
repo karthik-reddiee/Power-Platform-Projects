@@ -1,0 +1,24 @@
+# Credentials and signing keys
+.env
+.env.*
+!.env.example
+*.snk
+*.pfx
+*.p12
+*.key
+secrets.json
+**/secrets.json
+
+# Installed dependencies and generated build output
+**/node_modules/
+**/bin/
+**/obj/
+**/dist/
+**/build/
+**/.vs/
+**/.vscode/
+**/usersettings.json
+
+# Local operating system files
+.DS_Store
+**/.DS_Store
