@@ -1,0 +1,916 @@
+Screens:
+  scrAIRiskAssessments:
+    Properties:
+      Fill: =RGBA(247, 249, 252, 1)
+      OnVisible: |-
+        =Set(varIUMSActiveDestination, "AI Risk Assessments");
+        Set(varIUMSNavOpen, false);
+        Set(varAirLoading, true);
+        Set(varAirError, false);
+        Set(varAirSelectedId, Blank());
+        Refresh('AI Risk Assessments');
+        Set(varAirError, IsError(CountRows(Filter('AI Risk Assessments', new_Submission.new_submissionsid = varIUMSSelectedSubmissionId))));
+        Set(varAirLoading, false)
+    Children:
+      - conAirRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(247, 249, 252, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            Width: =Parent.Width
+          Children:
+            - conAirHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =120
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =8
+                  LayoutMinHeight: =120
+                  LayoutMinWidth: =0
+                  PaddingBottom: =8
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =8
+                  Width: =Parent.Width
+                Children:
+                  - conAirHeaderTop:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        Height: =44
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =0
+                        Width: =Parent.Width
+                      Children:
+                        - icoAirMenu:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Open or close navigation"
+                              Height: =44
+                              Icon: ="GlobalNavButton"
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              OnSelect: =Set(varIUMSNavOpen, !varIUMSNavOpen)
+                              Visible: =Parent.Width < 640
+                              Width: =44
+                        - txtAirPageTitle:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="AI Risk Assessments"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =RGBA(31, 41, 55, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =120
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =20
+                              Text: ="AI Risk Assessments"
+                              Width: =1
+                              Wrap: =false
+                        - icoAirNotifications:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Notifications"
+                              Height: =44
+                              Icon: ="Ringer"
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              Tooltip: ="Notifications"
+                              Width: =44
+                        - avtAirProfile:
+                            Control: ModernAvatar
+                            Properties:
+                              AccessibleLabel: ="User profile"
+                              Badge: =PresenceBadge.None
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              Name: ="IUMS User"
+                              Tooltip: ="User profile"
+                              Width: =44
+                  - conAirSearchRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        Height: =44
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =0
+                        Width: =Parent.Width
+                      Children:
+                        - txtAirSearchLabel:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="Search"
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =64
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: ="Search"
+                              Width: =64
+                              Wrap: =false
+                        - txtAirSearch:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Search AI Risk Assessments"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =Appearance.Outline
+                              Color: =RGBA(31, 41, 55, 1)
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =200
+                              Placeholder: ="Search"
+                              Type: =TextInputType.Search
+                              Width: =1
+            - conAirBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(247, 249, 252, 1)
+                  FillPortions: =0
+                  Height: =If(Parent.Width < 900, If(varIUMSNavOpen, 1530, 930), Max(628, Parent.Height - 120))
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                  LayoutMinHeight: =628
+                  LayoutMinWidth: =0
+                  Width: =Parent.Width
+                Children:
+                  - conAirSidebar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =600
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =4
+                        LayoutMinHeight: =600
+                        LayoutMinWidth: =0
+                        PaddingBottom: =16
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        PaddingTop: =16
+                        Visible: =If(Parent.Width < 640, varIUMSNavOpen, true)
+                        Width: =If(Parent.Width < 640, Parent.Width, 220)
+                      Children:
+                        - txtAirBrand:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="IUMS"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =RGBA(47, 84, 150, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =120
+                              PaddingBottom: =0
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              PaddingTop: =0
+                              Size: =20
+                              Text: ="IUMS"
+                              Width: =1
+                              Wrap: =false
+                        - conAirNavList:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              Height: =524
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              LayoutMinHeight: =524
+                              LayoutMinWidth: =0
+                              Width: =Parent.Width
+                            Children:
+                              - btnAirNavDashboard:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Dashboard"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Dashboard", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =150
+                                    OnSelect: =Set(varIUMSActiveDestination, "Dashboard"); Navigate(Screen1)
+                                    Size: =14
+                                    Text: ="Dashboard"
+                                    Width: =1
+                              - btnAirNavSubmissions:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Submissions"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Submissions", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =150
+                                    OnSelect: =Set(varIUMSActiveDestination, "Submissions"); Navigate(scrSubmissions)
+                                    Size: =14
+                                    Text: ="Submissions"
+                                    Width: =1
+                              - btnAirNavBrokers:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Brokers"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Brokers", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =150
+                                    OnSelect: =Set(varIUMSActiveDestination, "Brokers"); Navigate(scrBrokers)
+                                    Size: =14
+                                    Text: ="Brokers"
+                                    Width: =1
+                              - btnAirNavBrokerages:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Brokerages"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Brokerages", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =150
+                                    OnSelect: =Set(varIUMSActiveDestination, "Brokerages"); Navigate(scrBrokerages)
+                                    Size: =14
+                                    Text: ="Brokerages"
+                                    Width: =1
+                              - btnAirNavInsuredAccounts:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Insured Accounts"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Insured Accounts", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =150
+                                    OnSelect: =Set(varIUMSActiveDestination, "Insured Accounts"); Navigate(scrInsuredAccounts)
+                                    Size: =14
+                                    Text: ="Insured Accounts"
+                                    Width: =1
+                              - btnAirNavRiskLocations:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Risk Locations"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Risk Locations", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =150
+                                    OnSelect: =Set(varIUMSActiveDestination, "Risk Locations"); Navigate(scrRiskLocations)
+                                    Size: =14
+                                    Text: ="Risk Locations"
+                                    Width: =1
+                              - btnAirNavDocuments:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Documents"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Documents", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =150
+                                    OnSelect: =Set(varIUMSActiveDestination, "Documents"); Navigate(scrDocuments)
+                                    Size: =14
+                                    Text: ="Documents"
+                                    Width: =1
+                              - btnAirNavUnderwritingReviews:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Underwriting Reviews"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Underwriting Reviews", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =150
+                                    OnSelect: =Set(varIUMSActiveDestination, "Underwriting Reviews"); Navigate(scrUnderwritingReviews)
+                                    Size: =14
+                                    Text: ="Underwriting Reviews"
+                                    Width: =1
+                              - btnAirNavAIRiskAssessments:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="AI Risk Assessments"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "AI Risk Assessments", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =150
+                                    OnSelect: =Set(varIUMSActiveDestination, "AI Risk Assessments"); Navigate(scrAIRiskAssessments)
+                                    Size: =14
+                                    Text: ="AI Risk Assessments"
+                                    Width: =1
+                              - btnAirNavActivities:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Activities"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Activities", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =150
+                                    OnSelect: =Set(varIUMSActiveDestination, "Activities"); Navigate(scrActivities)
+                                    Size: =14
+                                    Text: ="Activities"
+                                    Width: =1
+                              - btnAirNavCoverages:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Coverages"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Coverages", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =150
+                                    OnSelect: =Set(varIUMSActiveDestination, "Coverages"); Navigate(scrCoverages)
+                                    Size: =14
+                                    Text: ="Coverages"
+                                    Width: =1
+                  - conAirMain:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(247, 249, 252, 1)
+                        FillPortions: =If(Parent.Width < 584, 0, 1)
+                        Height: =If(Parent.Width < 584, 930, 628)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =12
+                        LayoutMinHeight: =628
+                        LayoutMinWidth: =0
+                        PaddingBottom: =24
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                        PaddingTop: =24
+                      Children:
+                        - conAirToolbar:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              Height: =44
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =12
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              Width: =Parent.Width
+                            Children:
+                              - txtAirContentTitle:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Existing AI Risk Assessments"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =180
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =16
+                                    Text: ="Existing AI Risk Assessments"
+                                    Wrap: =false
+                              - btnAirRefresh:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Refresh AI Risk Assessments"
+                                    Appearance: =ButtonAppearance.Secondary
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    OnSelect: |-
+                                      =Set(varAirLoading, true);
+                                      Set(varAirError, false);
+                                      Refresh('AI Risk Assessments');
+                                      Set(varAirError, IsError(CountRows(Filter('AI Risk Assessments', new_Submission.new_submissionsid = varIUMSSelectedSubmissionId))));
+                                      Set(varAirLoading, false)
+                                    Size: =14
+                                    Text: ="Refresh"
+                        - conAirLoading:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =If(Parent.Width < 584, 826, 520)
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutMinHeight: =520
+                              LayoutMinWidth: =0
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =16
+                              Visible: =!IsBlank(varIUMSSelectedSubmissionId) && varAirLoading
+                              Width: =Parent.Width
+                            Children:
+                              - txtAirLoading:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Loading AI Risk Assessments"
+                                    Align: =Align.Center
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =RGBA(107, 114, 128, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =14
+                                    Text: ="Loading AI Risk Assessments..."
+                                    Wrap: =false
+                        - conAirNoSelection:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =If(Parent.Width < 584, 826, 520)
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutMinHeight: =520
+                              LayoutMinWidth: =0
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =16
+                              Visible: =IsBlank(varIUMSSelectedSubmissionId)
+                              Width: =Parent.Width
+                            Children:
+                              - txtAirNoSelection:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="No submission selected"
+                                    Align: =Align.Center
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =RGBA(107, 114, 128, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =14
+                                    Text: ="Select a submission to view its AI Risk Assessments."
+                        - conAirError:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =If(Parent.Width < 584, 826, 520)
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutMinHeight: =520
+                              LayoutMinWidth: =0
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =16
+                              Visible: =!IsBlank(varIUMSSelectedSubmissionId) && !varAirLoading && varAirError
+                              Width: =Parent.Width
+                            Children:
+                              - txtAirError:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Unable to load AI Risk Assessments"
+                                    Align: =Align.Center
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =RGBA(180, 35, 24, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =14
+                                    Text: ="Unable to load AI Risk Assessments. Use Refresh to try again."
+                        - conAirEmpty:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =If(Parent.Width < 584, 826, 520)
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutMinHeight: =520
+                              LayoutMinWidth: =0
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =16
+                              Visible: =!IsBlank(varIUMSSelectedSubmissionId) && !varAirLoading && !varAirError && IsEmpty(Filter('AI Risk Assessments', new_Submission.new_submissionsid = varIUMSSelectedSubmissionId))
+                              Width: =Parent.Width
+                            Children:
+                              - txtAirEmpty:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="No AI Risk Assessments"
+                                    Align: =Align.Center
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =RGBA(107, 114, 128, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =14
+                                    Text: ="No existing AI Risk Assessments are available for this submission."
+                        - conAirContent:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              Height: =If(Parent.Width < 584, 826, 520)
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =If(Parent.Width < 584, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                              LayoutGap: =12
+                              LayoutMinHeight: =520
+                              LayoutMinWidth: =0
+                              Visible: =!IsBlank(varIUMSSelectedSubmissionId) && !varAirLoading && !varAirError && !IsEmpty(Filter('AI Risk Assessments', new_Submission.new_submissionsid = varIUMSSelectedSubmissionId))
+                              Width: =Parent.Width
+                            Children:
+                              - galAirAssessments:
+                                  Control: Gallery
+                                  Variant: Vertical
+                                  Properties:
+                                    AccessibleLabel: ="AI Risk Assessments"
+                                    BorderColor: =RGBA(220, 224, 230, 1)
+                                    BorderThickness: =1
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =0
+                                    Height: =If(Parent.Width < 584, 220, 520)
+                                    Items: |-
+                                      =SortByColumns(
+                                          Filter(
+                                              'AI Risk Assessments',
+                                              new_Submission.new_submissionsid = varIUMSSelectedSubmissionId
+                                          ),
+                                          "new_assessmentdate",
+                                          SortOrder.Descending
+                                      )
+                                    LayoutMinHeight: =220
+                                    LayoutMinWidth: =280
+                                    OnSelect: =Set(varAirSelectedId, ThisItem.new_airiskassessmentsid)
+                                    TabIndex: =0
+                                    TemplatePadding: =8
+                                    TemplateSize: =96
+                                    Width: =If(Parent.Width < 584, Parent.Width, 320)
+                                  Children:
+                                    - conAirRow:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          Height: =Parent.TemplateHeight
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          PaddingBottom: =8
+                                          PaddingLeft: =12
+                                          PaddingRight: =12
+                                          PaddingTop: =8
+                                          Width: =Parent.TemplateWidth
+                                        Children:
+                                          - txtAirRowName:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Assessment name"
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =24
+                                                LayoutMinHeight: =24
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =14
+                                                Text: =Coalesce(ThisItem.new_assessmentname, "Unnamed assessment")
+                                                Wrap: =false
+                                          - txtAirRowDate:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Assessment date"
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =RGBA(107, 114, 128, 1)
+                                                Font: =Font.'Segoe UI'
+                                                Height: =20
+                                                LayoutMinHeight: =20
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =12
+                                                Text: =If(IsBlank(ThisItem.new_assessmentdate), "No date", Text(ThisItem.new_assessmentdate, "mmm d, yyyy"))
+                                                Wrap: =false
+                                          - conAirRowMeta:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                FillPortions: =0
+                                                Height: =24
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutGap: =8
+                                                LayoutMinHeight: =24
+                                                LayoutMinWidth: =0
+                                                Width: =Parent.Width
+                                              Children:
+                                                - txtAirRowStatus:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: ="Review status"
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Color: =RGBA(47, 84, 150, 1)
+                                                      Font: =Font.'Segoe UI'
+                                                      Height: =24
+                                                      LayoutMinHeight: =24
+                                                      LayoutMinWidth: =90
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =12
+                                                      Text: =Coalesce(Text(ThisItem.new_reviewstatus), "Status not set")
+                                                      Wrap: =false
+                                                - txtAirRowClassification:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: ="Risk classification"
+                                                      AlignInContainer: =AlignInContainer.Stretch
+                                                      Color: =RGBA(31, 41, 55, 1)
+                                                      Font: =Font.'Segoe UI'
+                                                      Height: =24
+                                                      LayoutMinHeight: =24
+                                                      LayoutMinWidth: =110
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =12
+                                                      Text: =Coalesce(Text(ThisItem.new_riskclassification), "Classification not set")
+                                                      Wrap: =false
+                              - conAirDetail:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =0
+                                    Height: =If(Parent.Width < 584, 594, 520)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =520
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =16
+                                    PaddingLeft: =16
+                                    PaddingRight: =16
+                                    PaddingTop: =16
+                                    Visible: =!IsBlank(varAirSelectedId)
+                                    Width: =If(Parent.Width < 584, Parent.Width, Parent.Width - 332)
+                                  Children:
+                                    - txtAirDetailName:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Selected assessment name"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          AutoHeight: =true
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =16
+                                          Text: =Coalesce(LookUp('AI Risk Assessments', new_airiskassessmentsid = varAirSelectedId).new_assessmentname, "Unnamed assessment")
+                                    - conAirIdentity:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          FillPortions: =0
+                                          Height: =48
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =2
+                                          LayoutMinHeight: =48
+                                          LayoutMinWidth: =0
+                                          Width: =Parent.Width
+                                        Children:
+                                          - txtAirDetailDate:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Assessment date"
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =RGBA(107, 114, 128, 1)
+                                                Font: =Font.'Segoe UI'
+                                                Height: =20
+                                                LayoutMinHeight: =20
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =12
+                                                Text: =If(IsBlank(LookUp('AI Risk Assessments', new_airiskassessmentsid = varAirSelectedId).new_assessmentdate), "Date not set", Text(LookUp('AI Risk Assessments', new_airiskassessmentsid = varAirSelectedId).new_assessmentdate, "mmm d, yyyy"))
+                                                Wrap: =false
+                                          - txtAirDetailStatusClass:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Review status and risk classification"
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Font: =Font.'Segoe UI'
+                                                Height: =24
+                                                LayoutMinHeight: =24
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =12
+                                                Text: |-
+                                                  =Coalesce(Text(LookUp('AI Risk Assessments', new_airiskassessmentsid = varAirSelectedId).new_reviewstatus), "Status not set") &
+                                                  " • " &
+                                                  Coalesce(Text(LookUp('AI Risk Assessments', new_airiskassessmentsid = varAirSelectedId).new_riskclassification), "Classification not set")
+                                                Wrap: =false
+                                    - txtAirDetailSummary:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="AI assessment summary"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          AutoHeight: =true
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Font: =Font.'Segoe UI'
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: |-
+                                            ="Assessment Summary: " & Coalesce(LookUp('AI Risk Assessments', new_airiskassessmentsid = varAirSelectedId).new_aiassessmentsummary, "No summary")
+                                    - txtAirDetailFactors:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Risk factors"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          AutoHeight: =true
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Font: =Font.'Segoe UI'
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: |-
+                                            ="Risk Factors: " & Coalesce(LookUp('AI Risk Assessments', new_airiskassessmentsid = varAirSelectedId).new_riskfactors, "No risk factors")
+                                    - txtAirDetailQuestions:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Broker questions"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          AutoHeight: =true
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Font: =Font.'Segoe UI'
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: |-
+                                            ="Broker Questions: " & Coalesce(LookUp('AI Risk Assessments', new_airiskassessmentsid = varAirSelectedId).new_brokerquestions, "No broker questions")
+                                    - txtAirDetailMissing:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Missing information"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          AutoHeight: =true
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Font: =Font.'Segoe UI'
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: |-
+                                            ="Missing Information: " & Coalesce(LookUp('AI Risk Assessments', new_airiskassessmentsid = varAirSelectedId).new_missinginformation, "No missing information")
+                                    - txtAirDetailRecommendations:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Underwriter recommendations"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          AutoHeight: =true
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Font: =Font.'Segoe UI'
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: |-
+                                            ="Underwriter Recommendations: " & Coalesce(LookUp('AI Risk Assessments', new_airiskassessmentsid = varAirSelectedId).new_underwriterrecommendations, "No recommendations")

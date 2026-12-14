@@ -1,0 +1,1325 @@
+Screens:
+  scrSubmissionDetails:
+    Properties:
+      Fill: =RGBA(247, 249, 252, 1)
+      OnVisible: |-
+        =Set(varIUMSNavOpen, false);
+        Set(varIUMSActiveDestination, "Submissions");
+        Set(varSubDraftChanged, false);
+        Set(varSubFormMode,
+            If(IsBlank(varIUMSSelectedSubmissionId),
+               "Blank",
+               If(varSubFormMode = "New" || varSubFormMode = "Edit",
+                  varSubFormMode,
+                  "View")));
+        Set(varSubSaveReceipt, false)
+    Children:
+      - conSdtRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(247, 249, 252, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            Width: =Parent.Width
+          Children:
+            - conSdtHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =If(Parent.Width < 640,180,128)
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =8
+                  LayoutMaxHeight: =180
+                  LayoutMinHeight: =128
+                  LayoutMinWidth: =0
+                  PaddingBottom: =14
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =14
+                  Width: =Parent.Width
+                Children:
+                  - conSdtHeaderTop:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =44
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutMaxHeight: =44
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =0
+                        Width: =Parent.Width
+                      Children:
+                        - icoSdtMenu:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Open navigation menu"
+                              AlignInContainer: =AlignInContainer.Center
+                              Height: =44
+                              Icon: ="Menu"
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              OnSelect: =Set(varIUMSNavOpen, !varIUMSNavOpen)
+                              Tooltip: ="Open navigation menu"
+                              Visible: =Parent.Width < 640
+                              Width: =44
+                        - txtSdtPageTitle:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="Submission Details"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =RGBA(31, 41, 55, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =120
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              Size: =20
+                              Text: ="Submission Details"
+                              Wrap: =false
+                        - icoSdtNotification:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Notifications"
+                              AlignInContainer: =AlignInContainer.Center
+                              DisplayMode: =DisplayMode.View
+                              Height: =44
+                              Icon: ="Bell"
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              Tooltip: ="Notifications"
+                              Width: =44
+                        - avtSdtProfile:
+                            Control: ModernAvatar
+                            Properties:
+                              AccessibleLabel: ="User profile"
+                              AlignInContainer: =AlignInContainer.Center
+                              Badge: =PresenceBadge.None
+                              DisplayMode: =DisplayMode.View
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              Tooltip: ="User profile"
+                              Width: =44
+                  - conSdtHeaderActions:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =If(Parent.Width < 640,96,44)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                        LayoutGap: =8
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutMaxHeight: =96
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =0
+                        Width: =Parent.Width
+                      Children:
+                        - btnSdtBack:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Back to Submissions"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =ButtonAppearance.Outline
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varSubDraftChanged, false);
+                                Set(varSubSaveReceipt, false);
+                                Set(varSubFormMode, "View");
+                                Set(varIUMSSelectedSubmissionId, Blank());
+                                Navigate(scrSubmissions)
+                              Size: =14
+                              Text: ="Back"
+                              Width: =If(Parent.Width < 640, Parent.Width, 96)
+                        - btnSdtNew:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="New submission"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSSelectedSubmissionId, Blank());
+                                Set(varSubCreatedId, Blank());
+                                Set(varSubDraftChanged, false);
+                                Set(varSubSaveReceipt, false);
+                                Set(varSubFormMode, "New");
+                                ResetForm(frmSdtSubmission)
+                              Size: =14
+                              Text: ="New"
+                              Width: =If(Parent.Width < 640, Parent.Width, 96)
+            - conSdtBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(247, 249, 252, 1)
+                  FillPortions: =0
+                  Height: =If(Parent.Width < 640,Max(Parent.Height - 180,640),Max(Parent.Height - 128,640))
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                  LayoutMinHeight: =640
+                  LayoutMinWidth: =0
+                  Width: =Parent.Width
+                Children:
+                  - conSdtSidebar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =If(Parent.Width < 640, 560, Parent.Height)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =2
+                        LayoutMinHeight: =560
+                        LayoutMinWidth: =If(Parent.Width < 640, 0, 240)
+                        PaddingBottom: =16
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =16
+                        Visible: =If(Parent.Width < 640, varIUMSNavOpen, true)
+                        Width: =If(Parent.Width < 640, Parent.Width, 240)
+                      Children:
+                        - txtSdtBrand:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="IUMS"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =RGBA(47, 84, 150, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              Size: =20
+                              Text: ="IUMS"
+                              Width: =Parent.Width
+                              Wrap: =false
+                        - btnSdtNavDashboard:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Dashboard"
+                              Appearance: =If(varIUMSActiveDestination="Dashboard",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: =Set(varIUMSActiveDestination,"Dashboard");Set(varIUMSNavOpen,false);Navigate(Screen1)
+                              Text: ="Dashboard"
+                              Width: =Parent.Width
+                        - btnSdtNavSubmissions:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Submissions"
+                              Appearance: =If(varIUMSActiveDestination="Submissions",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: =Set(varIUMSActiveDestination,"Submissions");Set(varIUMSNavOpen,false);Navigate(scrSubmissions)
+                              Text: ="Submissions"
+                              Width: =Parent.Width
+                        - btnSdtNavBrokers:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Brokers"
+                              Appearance: =If(varIUMSActiveDestination="Brokers",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: =Set(varIUMSActiveDestination,"Brokers");Set(varIUMSNavOpen,false);Navigate(scrBrokers)
+                              Text: ="Brokers"
+                              Width: =Parent.Width
+                        - btnSdtNavBrokerages:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Brokerages"
+                              Appearance: =If(varIUMSActiveDestination="Brokerages",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: =Set(varIUMSActiveDestination,"Brokerages");Set(varIUMSNavOpen,false);Navigate(scrBrokerages)
+                              Text: ="Brokerages"
+                              Width: =Parent.Width
+                        - btnSdtNavInsuredAccounts:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Insured Accounts"
+                              Appearance: =If(varIUMSActiveDestination="Insured Accounts",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: =Set(varIUMSActiveDestination,"Insured Accounts");Set(varIUMSNavOpen,false);Navigate(scrInsuredAccounts)
+                              Text: ="Insured Accounts"
+                              Width: =Parent.Width
+                  - conSdtContent:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(247, 249, 252, 1)
+                        Height: =Parent.Height
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =12
+                        LayoutMinHeight: =640
+                        LayoutMinWidth: =0
+                        PaddingBottom: =16
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =16
+                        Width: =If(Parent.Width < 640, Parent.Width, Parent.Width - 240)
+                      Children:
+                        - conSdtNoSelection:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =96
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =8
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutMinHeight: =96
+                              LayoutMinWidth: =0
+                              PaddingBottom: =12
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =12
+                              Visible: =IsBlank(varIUMSSelectedSubmissionId) || IsBlank(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId))
+                              Width: =Parent.Width
+                            Children:
+                              - txtSdtNoSelection:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="No submission selected"
+                                    Align: =Align.Center
+                                    Color: =RGBA(107, 114, 128, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    Size: =14
+                                    Text: ="Select a submission from the Submissions screen or use New."
+                                    Width: =Parent.Width
+                        - conSdtDetail:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =If(Parent.Width < 640,1880,800)
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =12
+                              LayoutMinHeight: =If(Parent.Width < 640,1880,800)
+                              LayoutMinWidth: =0
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =16
+                              Visible: =varSubFormMode="View" && !IsBlank(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId))
+                              Width: =Parent.Width
+                            Children:
+                              - conSdtDetailHeader:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =0
+                                    Height: =44
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =8
+                                    LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - txtSdtIdentity:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Submission name"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FillPortions: =1
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =120
+                                          Size: =16
+                                          Text: =Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_submissionname,"Submission")
+                                          Wrap: =false
+                                    - btnSdtEdit:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Edit submission"
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          OnSelect: |-
+                                            =Set(varSubSaveReceipt, false);
+                                            Set(varSubDraftChanged, false);
+                                            Set(varSubFormMode, "Edit");
+                                            ResetForm(frmSdtSubmission)
+                                          Text: ="Edit"
+                              - conSdtDetailGrid:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =0
+                                    Height: =If(Parent.Width < 640,1400,548)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =If(Parent.Width < 640,1400,548)
+                                    LayoutMinWidth: =0
+                                    LayoutWrap: =If(Parent.Width < 640,false,true)
+                                    Width: =Parent.Width
+                                  Children:
+                                    - txtSdtRefDetail:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Submission reference"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =240
+                                          Text: |-
+                                            ="Reference: " & Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_submissionreference,"—")
+                                          Width: =If(Parent.Width < 640,Parent.Width,240)
+                                          Wrap: =false
+                                    - txtSdtStatusDetail:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Submission status"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =240
+                                          Text: |-
+                                            ="Status: " & Coalesce(Text(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_submissionstatus),"—")
+                                          Width: =If(Parent.Width < 640,Parent.Width,240)
+                                          Wrap: =false
+                                    - txtSdtTypeDetail:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Submission type"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =240
+                                          Text: |-
+                                            ="Type: " & Coalesce(Text(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_submissiontype),"—")
+                                          Width: =If(Parent.Width < 640,Parent.Width,240)
+                                          Wrap: =false
+                                    - txtSdtLOBDetail:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Line of business"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =240
+                                          Text: |-
+                                            ="LOB: " & Coalesce(Text(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_lineofbusiness),"—")
+                                          Width: =If(Parent.Width < 640,Parent.Width,240)
+                                          Wrap: =false
+                                    - txtSdtInsuredDetail:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Insured account"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =240
+                                          Text: |-
+                                            ="Insured: " & Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_InsuredAccount.new_accountname,"—")
+                                          Width: =If(Parent.Width < 640,Parent.Width,240)
+                                          Wrap: =false
+                                    - txtSdtBrokerDetail:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Broker"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =240
+                                          Text: |-
+                                            ="Broker: " & Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_Broker.new_brokername,"—")
+                                          Width: =If(Parent.Width < 640,Parent.Width,240)
+                                          Wrap: =false
+                                    - txtSdtBrokerageDetail:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Brokerage"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =240
+                                          Text: |-
+                                            ="Brokerage: " & Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_Brokerage.new_brokeragename,"—")
+                                          Width: =If(Parent.Width < 640,Parent.Width,240)
+                                          Wrap: =false
+                                    - txtSdtUnderwriterDetail:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Assigned underwriter"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =240
+                                          Text: |-
+                                            ="Underwriter: " & Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_AssignedUnderwriter.new_underwritername,"—")
+                                          Width: =If(Parent.Width < 640,Parent.Width,240)
+                                          Wrap: =false
+                                    - txtSdtPremiumDetail:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Estimated annual premium"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =240
+                                          Text: |-
+                                            ="Premium: " & If(IsBlank(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_estimatedannualpremium),"—",Text(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_estimatedannualpremium,"#,##0.00"))
+                                          Width: =If(Parent.Width < 640,Parent.Width,240)
+                                          Wrap: =false
+                                    - txtSdtCoverageDetail:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Coverage"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =240
+                                          Text: |-
+                                            ="Coverage: " & Coalesce(Text(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_requestedcoverageamount),"—")
+                                          Width: =If(Parent.Width < 640,Parent.Width,240)
+                                          Wrap: =false
+                                    - txtSdtDeductibleDetail:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Deductible"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =240
+                                          Text: |-
+                                            ="Deductible: " & Coalesce(Text(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_deductibleamount),"—")
+                                          Width: =If(Parent.Width < 640,Parent.Width,240)
+                                          Wrap: =false
+                                    - txtSdtReceivedDetail:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Submission received date"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =240
+                                          Text: |-
+                                            ="Received: " & If(IsBlank(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_submissionreceiveddate),"—",Text(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_submissionreceiveddate,"m/d/yyyy"))
+                                          Width: =If(Parent.Width < 640,Parent.Width,240)
+                                          Wrap: =false
+                                    - txtSdtRiskDetail:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Risk rating"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =240
+                                          Text: |-
+                                            ="Risk: " & Coalesce(Text(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_riskrating),"—")
+                                          Width: =If(Parent.Width < 640,Parent.Width,240)
+                                          Wrap: =false
+                                    - txtSdtPriorityDetail:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Underwriting priority"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =240
+                                          Text: |-
+                                            ="Priority: " & Coalesce(Text(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_underwritingpriority),"—")
+                                          Width: =If(Parent.Width < 640,Parent.Width,240)
+                                          Wrap: =false
+                                    - txtSdtRiskDescriptionDetail:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Risk description"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Height: =64
+                                          LayoutMinHeight: =64
+                                          LayoutMinWidth: =240
+                                          Text: |-
+                                            ="Risk Description: " & Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_riskdescription,"—")
+                                          Width: =If(Parent.Width < 640,Parent.Width,480)
+                                    - txtSdtOperationsDetail:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Operations"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Height: =64
+                                          LayoutMinHeight: =64
+                                          LayoutMinWidth: =240
+                                          Text: |-
+                                            ="Operations: " & Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_businessoperations,"—")
+                                          Width: =If(Parent.Width < 640,Parent.Width,480)
+                                    - txtSdtNotesDetail:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Notes"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Height: =64
+                                          LayoutMinHeight: =64
+                                          LayoutMinWidth: =240
+                                          Text: |-
+                                            ="Notes: " & Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_submissionnotes,"—")
+                                          Width: =If(Parent.Width < 640,Parent.Width,480)
+                              - conSdtChildNav:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =0
+                                    Height: =If(Parent.Width < 640,304,152)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =If(Parent.Width < 640,LayoutDirection.Vertical,LayoutDirection.Horizontal)
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =If(Parent.Width < 640,304,152)
+                                    LayoutMinWidth: =0
+                                    LayoutWrap: =true
+                                    Visible: =!IsBlank(varIUMSSelectedSubmissionId)
+                                    Width: =Parent.Width
+                                  Children:
+                                    - btnSdtRiskLocations:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Open Risk Locations"
+                                          Appearance: =ButtonAppearance.Outline
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =160
+                                          OnSelect: =Set(varIUMSNavOpen,false);Set(varIUMSActiveDestination,"Risk Locations");Navigate(scrRiskLocations)
+                                          Text: ="Risk Locations"
+                                          Width: =If(Parent.Width < 640,Parent.Width,160)
+                                    - btnSdtCoverages:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Open Coverages"
+                                          Appearance: =ButtonAppearance.Outline
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =160
+                                          OnSelect: =Set(varIUMSNavOpen,false);Set(varIUMSActiveDestination,"Coverages");Navigate(scrCoverages)
+                                          Text: ="Coverages"
+                                          Width: =If(Parent.Width < 640,Parent.Width,160)
+                                    - btnSdtDocuments:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Open Documents"
+                                          Appearance: =ButtonAppearance.Outline
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =160
+                                          OnSelect: =Set(varIUMSNavOpen,false);Set(varIUMSActiveDestination,"Documents");Navigate(scrDocuments)
+                                          Text: ="Documents"
+                                          Width: =If(Parent.Width < 640,Parent.Width,160)
+                                    - btnSdtUnderwritingReviews:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Open Underwriting Reviews"
+                                          Appearance: =ButtonAppearance.Outline
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =190
+                                          OnSelect: =Set(varIUMSNavOpen,false);Set(varIUMSActiveDestination,"Underwriting Reviews");Navigate(scrUnderwritingReviews)
+                                          Text: ="Underwriting Reviews"
+                                          Width: =If(Parent.Width < 640,Parent.Width,190)
+                                    - btnSdtAIRiskAssessments:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Open AI Risk Assessments"
+                                          Appearance: =ButtonAppearance.Outline
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =190
+                                          OnSelect: =Set(varIUMSNavOpen,false);Set(varIUMSActiveDestination,"AI Risk Assessments");Navigate(scrAIRiskAssessments)
+                                          Text: ="AI Risk Assessments"
+                                          Width: =If(Parent.Width < 640,Parent.Width,190)
+                                    - btnSdtActivities:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Open Activities"
+                                          Appearance: =ButtonAppearance.Outline
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =160
+                                          OnSelect: =Set(varIUMSNavOpen,false);Set(varIUMSActiveDestination,"Activities");Navigate(scrActivities)
+                                          Text: ="Activities"
+                                          Width: =If(Parent.Width < 640,Parent.Width,160)
+                        - conSdtReceipt:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =276
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =8
+                              LayoutMinHeight: =276
+                              LayoutMinWidth: =0
+                              PaddingBottom: =12
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =12
+                              Visible: =varSubSaveReceipt
+                              Width: =Parent.Width
+                            Children:
+                              - txtSdtReceiptTitle:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Submission saved"
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    Size: =16
+                                    Text: ="Submission saved"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtSdtReceiptReference:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Saved submission reference"
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    Text: |-
+                                      ="Reference: " & Coalesce(LookUp(Submissions,new_submissionsid=varSubReceiptId).new_submissionreference,"—")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtSdtReceiptName:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Saved submission name"
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    Text: |-
+                                      ="Name: " & Coalesce(LookUp(Submissions,new_submissionsid=varSubReceiptId).new_submissionname,"—")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtSdtReceiptStatusLOB:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Saved submission status and line of business"
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    Text: |-
+                                      ="Status: " & Coalesce(Text(LookUp(Submissions,new_submissionsid=varSubReceiptId).new_submissionstatus),"—") & " | LOB: " & Coalesce(Text(LookUp(Submissions,new_submissionsid=varSubReceiptId).new_lineofbusiness),"—")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - btnSdtDismissReceipt:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Dismiss save result"
+                                    Appearance: =ButtonAppearance.Outline
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    OnSelect: =Set(varSubSaveReceipt,false)
+                                    Text: ="Dismiss"
+                        - txtSdtSaveError:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="Submission save error"
+                              Color: =RGBA(180, 35, 24, 1)
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              Text: =Coalesce(varSubSaveError,frmSdtSubmission.Error)
+                              Visible: =!IsBlank(varSubSaveError) || !IsBlank(frmSdtSubmission.Error)
+                              Width: =Parent.Width
+                        - frmSdtSubmission:
+                            Control: Form
+                            Variant: Classic
+                            Layout: Vertical
+                            Properties:
+                              DataSource: =Submissions
+                              DefaultMode: =If(varSubFormMode="New",FormMode.New,FormMode.Edit)
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =1800
+                              Item: =LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId)
+                              LayoutMinHeight: =1800
+                              LayoutMinWidth: =0
+                              NumberOfColumns: =1
+                              OnFailure: |-
+                                =Set(varSubDraftChanged, true);
+                                Set(varSubSaveReceipt, false)
+                              OnSuccess: |-
+                                =Set(varSubReceiptId, frmSdtSubmission.LastSubmit.new_submissionsid);
+                                Set(varIUMSSelectedSubmissionId, frmSdtSubmission.LastSubmit.new_submissionsid);
+                                Set(varSubCreatedId, If(varSubFormMode="New",frmSdtSubmission.LastSubmit.new_submissionsid,Blank()));
+                                Set(varSubDraftChanged, false);
+                                Set(varSubSaveReceipt, true);
+                                Set(varSubFormMode, "View")
+                              SnapToColumns: =false
+                              Visible: =varSubFormMode="New" || varSubFormMode="Edit"
+                              Width: =Parent.Width
+                            Children:
+                              - dcrSdtIdentity:
+                                  Control: DataCard
+                                  Variant: BlankCard
+                                  Properties:
+                                    Height: =264
+                                    Update: |-
+                                      =If(varSubFormMode="New",
+                                          {new_submissionname:txtSdtName.Text,new_submissionreference:txtSdtReference.Text},
+                                          If(txtSdtName.Text<>Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_submissionname,"") ||
+                                             txtSdtReference.Text<>Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_submissionreference,""),
+                                             If(txtSdtName.Text<>Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_submissionname,"") &&
+                                                txtSdtReference.Text<>Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_submissionreference,""),
+                                                {new_submissionname:txtSdtName.Text,new_submissionreference:txtSdtReference.Text},
+                                                If(txtSdtName.Text<>Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_submissionname,""),
+                                                   {new_submissionname:txtSdtName.Text},
+                                                   If(txtSdtReference.Text<>Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_submissionreference,""),
+                                                      {new_submissionreference:txtSdtReference.Text},
+                                                      Blank()))),
+                                             Blank()))
+                                    Width: =Parent.Width
+                                    WidthFit: =true
+                                    X: =0
+                                    Y: =0
+                                  Children:
+                                    - lblSdtName:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Text: ="Submission Name"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                    - txtSdtName:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Submission Name"
+                                          Appearance: =Appearance.Outline
+                                          Default: =If(varSubFormMode="New","",Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_submissionname,""))
+                                          Height: =44
+                                          OnChange: =Set(varSubDraftChanged,true)
+                                          Placeholder: ="Submission name"
+                                          Required: =true
+                                          ValidationState: =If(varSubFormMode="New" && IsBlank(txtSdtName.Text),ValidationState.Error,ValidationState.None)
+                                          Width: =Parent.Width
+                                          Y: =44
+                                    - lblSdtReference:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Text: ="Submission Reference"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                          Y: =88
+                                    - txtSdtReference:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Submission Reference"
+                                          Appearance: =Appearance.Outline
+                                          Default: =If(varSubFormMode="New","",Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_submissionreference,""))
+                                          Height: =44
+                                          OnChange: =Set(varSubDraftChanged,true)
+                                          Placeholder: ="Submission reference"
+                                          Required: =true
+                                          ValidationState: =If(varSubFormMode="New" && IsBlank(txtSdtReference.Text),ValidationState.Error,ValidationState.None)
+                                          Width: =Parent.Width
+                                          Y: =132
+                              - dcrSdtLifecycle:
+                                  Control: DataCard
+                                  Variant: BlankCard
+                                  Properties:
+                                    Height: =264
+                                    Update: ={new_submissionstatus:cmbSdtStatus.Selected,new_lineofbusiness:cmbSdtLOB.Selected,new_submissiontype:cmbSdtType.Selected}
+                                    Width: =Parent.Width
+                                    WidthFit: =true
+                                    X: =0
+                                    Y: =0
+                                  Children:
+                                    - lblSdtStatus:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Text: ="Submission Status"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                    - cmbSdtStatus:
+                                        Control: ModernCombobox
+                                        Properties:
+                                          AccessibleLabel: ="Submission Status"
+                                          Appearance: =Appearance.Outline
+                                          DefaultSelectedItems: =[]
+                                          Height: =44
+                                          ItemDisplayText: =ThisItem.Value
+                                          Items: =Choices(Submissions.new_submissionstatus)
+                                          OnChange: =Set(varSubDraftChanged,true)
+                                          Required: =true
+                                          SelectMultiple: =false
+                                          Width: =Parent.Width
+                                          Y: =44
+                                    - lblSdtLOB:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Text: ="Line of Business"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                          Y: =88
+                                    - cmbSdtLOB:
+                                        Control: ModernCombobox
+                                        Properties:
+                                          AccessibleLabel: ="Line of Business"
+                                          Appearance: =Appearance.Outline
+                                          DefaultSelectedItems: =[]
+                                          Height: =44
+                                          ItemDisplayText: =ThisItem.Value
+                                          Items: =Choices(Submissions.new_lineofbusiness)
+                                          OnChange: =Set(varSubDraftChanged,true)
+                                          Required: =true
+                                          SelectMultiple: =false
+                                          Width: =Parent.Width
+                                          Y: =132
+                                    - lblSdtType:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Text: ="Submission Type"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                          Y: =176
+                                    - cmbSdtType:
+                                        Control: ModernCombobox
+                                        Properties:
+                                          AccessibleLabel: ="Submission Type"
+                                          Appearance: =Appearance.Outline
+                                          DefaultSelectedItems: =[]
+                                          Height: =44
+                                          ItemDisplayText: =ThisItem.Value
+                                          Items: =Choices(Submissions.new_submissiontype)
+                                          OnChange: =Set(varSubDraftChanged,true)
+                                          Required: =true
+                                          SelectMultiple: =false
+                                          Width: =Parent.Width
+                                          Y: =220
+                              - dcrSdtRelationships:
+                                  Control: DataCard
+                                  Variant: BlankCard
+                                  Properties:
+                                    Height: =352
+                                    Update: ={new_InsuredAccount:cmbSdtInsured.Selected,new_Broker:cmbSdtBroker.Selected,new_Brokerage:cmbSdtBrokerage.Selected,new_AssignedUnderwriter:cmbSdtUnderwriter.Selected}
+                                    Width: =Parent.Width
+                                    WidthFit: =true
+                                    X: =0
+                                    Y: =0
+                                  Children:
+                                    - lblSdtInsured:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Text: ="Insured Account"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                    - cmbSdtInsured:
+                                        Control: ModernCombobox
+                                        Properties:
+                                          AccessibleLabel: ="Insured Account"
+                                          Appearance: =Appearance.Outline
+                                          DefaultSelectedItems: =If(varSubFormMode="New",[],Table(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_InsuredAccount))
+                                          Height: =44
+                                          ItemDisplayText: =ThisItem.new_accountname
+                                          Items: ='Insured Accounts'
+                                          OnChange: =Set(varSubDraftChanged,true)
+                                          SelectMultiple: =false
+                                          Width: =Parent.Width
+                                          Y: =44
+                                    - lblSdtBroker:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Text: ="Broker"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                          Y: =88
+                                    - cmbSdtBroker:
+                                        Control: ModernCombobox
+                                        Properties:
+                                          AccessibleLabel: ="Broker"
+                                          Appearance: =Appearance.Outline
+                                          DefaultSelectedItems: =If(varSubFormMode="New",[],Table(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_Broker))
+                                          Height: =44
+                                          ItemDisplayText: =ThisItem.new_brokername
+                                          Items: =Brokers
+                                          OnChange: =Set(varSubDraftChanged,true)
+                                          SelectMultiple: =false
+                                          Width: =Parent.Width
+                                          Y: =132
+                                    - lblSdtBrokerage:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Text: ="Brokerage"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                          Y: =176
+                                    - cmbSdtBrokerage:
+                                        Control: ModernCombobox
+                                        Properties:
+                                          AccessibleLabel: ="Brokerage"
+                                          Appearance: =Appearance.Outline
+                                          DefaultSelectedItems: =If(varSubFormMode="New",[],Table(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_Brokerage))
+                                          Height: =44
+                                          ItemDisplayText: =ThisItem.new_brokeragename
+                                          Items: =Brokerages
+                                          OnChange: =Set(varSubDraftChanged,true)
+                                          SelectMultiple: =false
+                                          Width: =Parent.Width
+                                          Y: =220
+                                    - lblSdtUnderwriter:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Text: ="Assigned Underwriter"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                          Y: =264
+                                    - cmbSdtUnderwriter:
+                                        Control: ModernCombobox
+                                        Properties:
+                                          AccessibleLabel: ="Assigned Underwriter"
+                                          Appearance: =Appearance.Outline
+                                          DefaultSelectedItems: =If(varSubFormMode="New",[],Table(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_AssignedUnderwriter))
+                                          Height: =44
+                                          ItemDisplayText: =ThisItem.new_underwritername
+                                          Items: =Underwriters
+                                          OnChange: =Set(varSubDraftChanged,true)
+                                          SelectMultiple: =false
+                                          Width: =Parent.Width
+                                          Y: =308
+                              - dcrSdtCommercial:
+                                  Control: DataCard
+                                  Variant: BlankCard
+                                  Properties:
+                                    Height: =352
+                                    Update: ={new_submissionreceiveddate:dtpSdtReceived.SelectedDate,new_estimatedannualpremium:If(IsBlank(txtSdtPremium.Text),Blank(),Value(txtSdtPremium.Text)),new_requestedcoverageamount:If(IsBlank(txtSdtCoverage.Text),Blank(),Value(txtSdtCoverage.Text)),new_deductibleamount:If(IsBlank(txtSdtDeductible.Text),Blank(),Value(txtSdtDeductible.Text))}
+                                    Width: =Parent.Width
+                                    WidthFit: =true
+                                    X: =0
+                                    Y: =0
+                                  Children:
+                                    - lblSdtReceived:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Text: ="Submission Received Date"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                    - dtpSdtReceived:
+                                        Control: ModernDatePicker
+                                        Properties:
+                                          AccessibleLabel: ="Submission Received Date"
+                                          Appearance: =Appearance.Outline
+                                          DefaultDate: =If(varSubFormMode="New",Today(),LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_submissionreceiveddate)
+                                          Height: =44
+                                          OnChange: =Set(varSubDraftChanged,true)
+                                          StartDate: =Date(1900,1,1)
+                                          Width: =Parent.Width
+                                          Y: =44
+                                    - lblSdtPremium:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Text: ="Estimated Annual Premium"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                          Y: =88
+                                    - txtSdtPremium:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Estimated Annual Premium"
+                                          Appearance: =Appearance.Outline
+                                          Default: =If(varSubFormMode="New","",Text(Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_estimatedannualpremium,0),"0.00"))
+                                          Height: =44
+                                          OnChange: =Set(varSubDraftChanged,true)
+                                          Placeholder: ="0.00"
+                                          Width: =Parent.Width
+                                          Y: =132
+                                    - lblSdtCoverage:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Text: ="Coverage"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                          Y: =176
+                                    - txtSdtCoverage:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Coverage"
+                                          Appearance: =Appearance.Outline
+                                          Default: =If(varSubFormMode="New","",Text(Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_requestedcoverageamount,0)))
+                                          Height: =44
+                                          OnChange: =Set(varSubDraftChanged,true)
+                                          Placeholder: ="Coverage"
+                                          Width: =Parent.Width
+                                          Y: =220
+                                    - lblSdtDeductible:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Text: ="Deductible"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                          Y: =264
+                                    - txtSdtDeductible:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Deductible"
+                                          Appearance: =Appearance.Outline
+                                          Default: =If(varSubFormMode="New","",Text(Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_deductibleamount,0)))
+                                          Height: =44
+                                          OnChange: =Set(varSubDraftChanged,true)
+                                          Placeholder: ="Deductible"
+                                          Width: =Parent.Width
+                                          Y: =308
+                              - dcrSdtRisk:
+                                  Control: DataCard
+                                  Variant: BlankCard
+                                  Properties:
+                                    Height: =440
+                                    Update: ={new_riskrating:cmbSdtRisk.Selected,new_underwritingpriority:cmbSdtPriority.Selected,new_riskdescription:txtSdtRiskDescription.Text,new_businessoperations:txtSdtOperations.Text,new_submissionnotes:txtSdtNotes.Text}
+                                    Width: =Parent.Width
+                                    WidthFit: =true
+                                    X: =0
+                                    Y: =0
+                                  Children:
+                                    - lblSdtRisk:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Text: ="Risk Rating"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                    - cmbSdtRisk:
+                                        Control: ModernCombobox
+                                        Properties:
+                                          AccessibleLabel: ="Risk Rating"
+                                          Appearance: =Appearance.Outline
+                                          DefaultSelectedItems: =[]
+                                          Height: =44
+                                          ItemDisplayText: =ThisItem.Value
+                                          Items: =Choices(Submissions.new_riskrating)
+                                          OnChange: =Set(varSubDraftChanged,true)
+                                          SelectMultiple: =false
+                                          Width: =Parent.Width
+                                          Y: =44
+                                    - lblSdtPriority:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Text: ="Underwriting Priority"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                          Y: =88
+                                    - cmbSdtPriority:
+                                        Control: ModernCombobox
+                                        Properties:
+                                          AccessibleLabel: ="Underwriting Priority"
+                                          Appearance: =Appearance.Outline
+                                          DefaultSelectedItems: =[]
+                                          Height: =44
+                                          ItemDisplayText: =ThisItem.Value
+                                          Items: =Choices(Submissions.new_underwritingpriority)
+                                          OnChange: =Set(varSubDraftChanged,true)
+                                          SelectMultiple: =false
+                                          Width: =Parent.Width
+                                          Y: =132
+                                    - lblSdtRiskDescription:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Text: ="Risk Description"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                          Y: =176
+                                    - txtSdtRiskDescription:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Risk Description"
+                                          Appearance: =Appearance.Outline
+                                          Default: =If(varSubFormMode="New","",Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_riskdescription,""))
+                                          Height: =44
+                                          OnChange: =Set(varSubDraftChanged,true)
+                                          Placeholder: ="Risk description"
+                                          Type: =TextInputType.Multiline
+                                          Width: =Parent.Width
+                                          Y: =220
+                                    - lblSdtOperations:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Text: ="Operations"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                          Y: =264
+                                    - txtSdtOperations:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Operations"
+                                          Appearance: =Appearance.Outline
+                                          Default: =If(varSubFormMode="New","",Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_businessoperations,""))
+                                          Height: =44
+                                          OnChange: =Set(varSubDraftChanged,true)
+                                          Placeholder: ="Operations"
+                                          Type: =TextInputType.Multiline
+                                          Width: =Parent.Width
+                                          Y: =308
+                                    - lblSdtNotes:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =44
+                                          Text: ="Notes"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                          Y: =352
+                                    - txtSdtNotes:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Notes"
+                                          Appearance: =Appearance.Outline
+                                          Default: =If(varSubFormMode="New","",Coalesce(LookUp(Submissions,new_submissionsid=varIUMSSelectedSubmissionId).new_submissionnotes,""))
+                                          Height: =44
+                                          OnChange: =Set(varSubDraftChanged,true)
+                                          Placeholder: ="Notes"
+                                          Type: =TextInputType.Multiline
+                                          Width: =Parent.Width
+                                          Y: =396
+                        - conSdtFormActions:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(247, 249, 252, 1)
+                              FillPortions: =0
+                              Height: =If(Parent.Width < 640,96,44)
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =If(Parent.Width < 640,LayoutDirection.Vertical,LayoutDirection.Horizontal)
+                              LayoutGap: =8
+                              LayoutJustifyContent: =LayoutJustifyContent.End
+                              LayoutMinHeight: =If(Parent.Width < 640,96,44)
+                              LayoutMinWidth: =0
+                              Visible: =varSubFormMode="New" || varSubFormMode="Edit"
+                              Width: =Parent.Width
+                            Children:
+                              - btnSdtSave:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Save submission"
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    OnSelect: |-
+                                      =Set(varSubDraftChanged,true);
+                                      If(IsBlank(txtSdtName.Text) || IsBlank(txtSdtReference.Text) ||
+                                         IsBlank(cmbSdtStatus.Selected) || IsBlank(cmbSdtLOB.Selected) || IsBlank(cmbSdtType.Selected),
+                                         Set(varSubSaveError,"Complete Submission Name, Submission Reference, Status, Line of Business, and Submission Type."),
+                                         SubmitForm(frmSdtSubmission))
+                                    Text: ="Save"
+                                    Width: =If(Parent.Width < 640,Parent.Width,96)
+                              - btnSdtCancel:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Cancel submission changes"
+                                    Appearance: =ButtonAppearance.Outline
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    OnSelect: |-
+                                      =ResetForm(frmSdtSubmission);
+                                      Set(varSubDraftChanged,false);
+                                      Set(varSubSaveReceipt,false);
+                                      Set(varSubSaveError,Blank());
+                                      If(varSubFormMode="New",
+                                         Set(varIUMSSelectedSubmissionId,Blank());Set(varSubCreatedId,Blank());Set(varSubFormMode,"View");Navigate(scrSubmissions),
+                                         Set(varSubFormMode,"View"))
+                                    Text: ="Cancel"
+                                    Width: =If(Parent.Width < 640,Parent.Width,96)

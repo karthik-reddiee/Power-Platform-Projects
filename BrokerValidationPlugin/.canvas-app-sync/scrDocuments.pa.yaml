@@ -1,0 +1,478 @@
+Screens:
+  scrDocuments:
+    Properties:
+      Fill: =RGBA(247, 249, 252, 1)
+      OnVisible: |-
+        =Set(varIUMSActiveDestination, "Documents");
+        Set(varIUMSNavOpen, false)
+    Children:
+      - conDocRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Width: =Parent.Width
+            Height: =Parent.Height
+            LayoutMinWidth: =0
+            LayoutMinHeight: =0
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutJustifyContent: =LayoutJustifyContent.Start
+            LayoutGap: =0
+            LayoutOverflowX: =LayoutOverflow.Hide
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            Fill: =RGBA(247, 249, 252, 1)
+          Children:
+            - conDocHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =Parent.Width
+                  Height: =116
+                  FillPortions: =0
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =116
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =0
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =8
+                  PaddingBottom: =8
+                  Fill: =RGBA(255, 255, 255, 1)
+                Children:
+                  - conDocHeaderTop:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Width: =Parent.Width
+                        Height: =44
+                        FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =44
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Start
+                        LayoutGap: =8
+                        Fill: =RGBA(255, 255, 255, 1)
+                      Children:
+                        - icoDocMenu:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Open or close navigation"
+                              Tooltip: ="Navigation"
+                              Icon: ="GlobalNavButton"
+                              IconStyle: =IconStyle.Outline
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              Width: =44
+                              Height: =44
+                              FillPortions: =0
+                              LayoutMinWidth: =44
+                              LayoutMinHeight: =44
+                              Visible: |-
+                                =If(Parent.Width < 640, true, false)
+                              OnSelect: |-
+                                =Set(varIUMSNavOpen, !varIUMSNavOpen)
+                        - txtDocPageTitle:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="Documents page"
+                              Text: ="Documents"
+                              Color: =RGBA(31, 41, 55, 1)
+                              Fill: =RGBA(255, 255, 255, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =20
+                              Height: =44
+                              Width: =220
+                              FillPortions: =1
+                              LayoutMinWidth: =120
+                              LayoutMinHeight: =44
+                              Align: =Align.Left
+                              VerticalAlign: =VerticalAlign.Middle
+                              Wrap: =false
+                        - icoDocNotifications:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Notifications"
+                              Tooltip: ="Notifications"
+                              Icon: ="Ringer"
+                              IconStyle: =IconStyle.Outline
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              Width: =44
+                              Height: =44
+                              FillPortions: =0
+                              LayoutMinWidth: =44
+                              LayoutMinHeight: =44
+                        - avtDocProfile:
+                            Control: ModernAvatar
+                            Properties:
+                              AccessibleLabel: ="User profile"
+                              Tooltip: ="Profile"
+                              Name: =User().FullName
+                              Shape: =AvatarShape.Circular
+                              Appearance: =AvatarColor.Brand
+                              Badge: =PresenceBadge.None
+                              Font: =Font.'Segoe UI'
+                              Width: =44
+                              Height: =44
+                              FillPortions: =0
+                              LayoutMinWidth: =44
+                              LayoutMinHeight: =44
+                  - conDocHeaderSearch:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Width: =Parent.Width
+                        Height: =44
+                        FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =44
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Start
+                        LayoutGap: =0
+                        Fill: =RGBA(255, 255, 255, 1)
+                      Children:
+                        - txtDocSearch:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Search Documents"
+                              Placeholder: ="Search"
+                              Type: =TextInputType.Search
+                              Appearance: =Appearance.Outline
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Size: =14
+                              Color: =RGBA(31, 41, 55, 1)
+                              Height: =44
+                              Width: |-
+                                =If(Parent.Width < 352, Parent.Width, 320)
+                              FillPortions: =0
+                              LayoutMinWidth: =44
+                              LayoutMinHeight: =44
+                              TriggerOutput: =TriggerOutput.Keypress
+            - conDocBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =Parent.Width
+                  Height: |-
+                    =If(Parent.Width < 640, If(varIUMSNavOpen, 1192, 644), Max(Parent.Height - 116, 600))
+                  FillPortions: =0
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =600
+                  LayoutDirection: |-
+                    =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutJustifyContent: =LayoutJustifyContent.Start
+                  LayoutGap: =0
+                  LayoutOverflowX: =LayoutOverflow.Hide
+                  LayoutOverflowY: =LayoutOverflow.Hide
+                  Fill: =RGBA(247, 249, 252, 1)
+                Children:
+                  - conDocSidebar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Width: |-
+                          =If(Parent.Width < 640, Parent.Width, 220)
+                        Height: |-
+                          =If(Parent.Width < 640, If(varIUMSNavOpen, 592, 44), Parent.Height)
+                        FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =44
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutJustifyContent: =LayoutJustifyContent.Start
+                        LayoutGap: =8
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        PaddingTop: =8
+                        PaddingBottom: =8
+                        Fill: =RGBA(255, 255, 255, 1)
+                      Children:
+                        - txtDocBrand:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="IUMS"
+                              Text: ="IUMS"
+                              Color: =RGBA(47, 84, 150, 1)
+                              Fill: =RGBA(255, 255, 255, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =20
+                              Height: =44
+                              FillPortions: =0
+                              LayoutMinWidth: =120
+                              LayoutMinHeight: =44
+                              Align: =Align.Left
+                              VerticalAlign: =VerticalAlign.Middle
+                              Wrap: =false
+                        - conDocNav:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Width: =Parent.Width
+                              Height: =524
+                              FillPortions: =0
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =524
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutJustifyContent: =LayoutJustifyContent.Start
+                              LayoutGap: =4
+                              Visible: |-
+                                =If(icoDocMenu.Visible, varIUMSNavOpen, true)
+                              Fill: =RGBA(255, 255, 255, 1)
+                            Children:
+                              - btnDocNavDashboard:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Dashboard"
+                                    Text: ="Dashboard"
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: |-
+                                      =If(varIUMSActiveDestination = "Dashboard", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =44
+                                    Width: =Parent.Width
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Dashboard");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(Screen1, ScreenTransition.Fade)
+                              - btnDocNavSubmissions:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Submissions"
+                                    Text: ="Submissions"
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: |-
+                                      =If(varIUMSActiveDestination = "Submissions", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =44
+                                    Width: =Parent.Width
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Submissions");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrSubmissions, ScreenTransition.Fade)
+                              - btnDocNavBrokers:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Brokers"
+                                    Text: ="Brokers"
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: |-
+                                      =If(varIUMSActiveDestination = "Brokers", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =44
+                                    Width: =Parent.Width
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Brokers");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrBrokers, ScreenTransition.Fade)
+                              - btnDocNavBrokerages:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Brokerages"
+                                    Text: ="Brokerages"
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: |-
+                                      =If(varIUMSActiveDestination = "Brokerages", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =44
+                                    Width: =Parent.Width
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Brokerages");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrBrokerages, ScreenTransition.Fade)
+                              - btnDocNavInsuredAccounts:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Insured Accounts"
+                                    Text: ="Insured Accounts"
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: |-
+                                      =If(varIUMSActiveDestination = "Insured Accounts", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =44
+                                    Width: =Parent.Width
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Insured Accounts");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrInsuredAccounts, ScreenTransition.Fade)
+                              - btnDocNavRiskLocations:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Risk Locations"
+                                    Text: ="Risk Locations"
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: |-
+                                      =If(varIUMSActiveDestination = "Risk Locations", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =44
+                                    Width: =Parent.Width
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Risk Locations");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrRiskLocations, ScreenTransition.Fade)
+                              - btnDocNavDocuments:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Documents"
+                                    Text: ="Documents"
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: |-
+                                      =If(varIUMSActiveDestination = "Documents", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =44
+                                    Width: =Parent.Width
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Documents");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrDocuments, ScreenTransition.Fade)
+                              - btnDocNavUnderwritingReviews:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Underwriting Reviews"
+                                    Text: ="Underwriting Reviews"
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: |-
+                                      =If(varIUMSActiveDestination = "Underwriting Reviews", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =44
+                                    Width: =Parent.Width
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Underwriting Reviews");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrUnderwritingReviews, ScreenTransition.Fade)
+                              - btnDocNavAIRiskAssessments:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="AI Risk Assessments"
+                                    Text: ="AI Risk Assessments"
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: |-
+                                      =If(varIUMSActiveDestination = "AI Risk Assessments", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =44
+                                    Width: =Parent.Width
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "AI Risk Assessments");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrAIRiskAssessments, ScreenTransition.Fade)
+                              - btnDocNavActivities:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Activities"
+                                    Text: ="Activities"
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: |-
+                                      =If(varIUMSActiveDestination = "Activities", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =44
+                                    Width: =Parent.Width
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Activities");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrActivities, ScreenTransition.Fade)
+                              - btnDocNavCoverages:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Coverages"
+                                    Text: ="Coverages"
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: |-
+                                      =If(varIUMSActiveDestination = "Coverages", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    FillPortions: =0
+                                    LayoutMinWidth: =0
+                                    LayoutMinHeight: =44
+                                    Width: =Parent.Width
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Coverages");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrCoverages, ScreenTransition.Fade)
+                  - conDocMain:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Width: |-
+                          =If(Parent.Width < 640, Parent.Width, Max(Parent.Width - 220, 0))
+                        Height: |-
+                          =If(Parent.Width < 640, 600, Parent.Height)
+                        FillPortions: =0
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =600
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutJustifyContent: =LayoutJustifyContent.Start
+                        LayoutGap: =0
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                        PaddingTop: =24
+                        PaddingBottom: =24
+                        Fill: =RGBA(247, 249, 252, 1)

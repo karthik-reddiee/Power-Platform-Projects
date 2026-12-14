@@ -1,0 +1,378 @@
+Screens:
+  scrInsuredAccounts:
+    Properties:
+      Fill: =RGBA(247, 249, 252, 1)
+      OnVisible: |-
+        =Set(varIUMSActiveDestination, "Insured Accounts");
+        Set(varIUMSNavOpen, false)
+    Children:
+      - conIacRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(247, 249, 252, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            Width: =Parent.Width
+          Children:
+            - conIacHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =If(Parent.Width < 768, 184, 76)
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =If(Parent.Width < 768, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                  LayoutGap: =16
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =16
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =16
+                  Width: =Parent.Width
+                Children:
+                  - txtIacPageTitle:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: ="Insured Accounts page title"
+                        AlignInContainer: =AlignInContainer.Start
+                        Color: =RGBA(31, 41, 55, 1)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        LayoutMinWidth: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =20
+                        Text: ="Insured Accounts"
+                        Width: =If(Parent.Width < 768, Parent.Width - 32, 220)
+                        Wrap: =false
+                  - txtIacSearch:
+                      Control: ModernTextInput
+                      Properties:
+                        AccessibleLabel: ="Search insured accounts"
+                        AlignInContainer: =If(Parent.Width < 768, AlignInContainer.Stretch, AlignInContainer.Start)
+                        Appearance: =Appearance.Outline
+                        Color: =RGBA(31, 41, 55, 1)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =44
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =44
+                        Placeholder: ="Search"
+                        Type: =TextInputType.Search
+                        Width: =If(Parent.Width < 768, Parent.Width - 32, 320)
+                  - conIacHeaderActions:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.End
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =44
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =132
+                        Width: =132
+                      Children:
+                        - icoIacMenu:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Toggle navigation menu"
+                              Height: =44
+                              Icon: ="Menu"
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              OnSelect: =Set(varIUMSNavOpen, !varIUMSNavOpen)
+                              Tooltip: ="Navigation menu"
+                              Visible: =conIacHeader.Width < 768
+                              Width: =44
+                        - icoIacNotifications:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Notifications"
+                              Height: =44
+                              Icon: ="Alert"
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              Tooltip: ="Notifications"
+                              Width: =44
+                        - avtIacProfile:
+                            Control: ModernAvatar
+                            Properties:
+                              AccessibleLabel: ="User profile"
+                              Color: =RGBA(255, 255, 255, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              Name: ="IU"
+                              Size: =14
+                              Tooltip: ="User profile"
+                              Width: =44
+            - conIacBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(247, 249, 252, 1)
+                  FillPortions: =0
+                  Height: =If(Parent.Width < 640 && varIUMSNavOpen, 1156, Max(Parent.Height - If(conIacHeader.Height > 76, 184, 76), 600))
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                  LayoutMinHeight: =600
+                  LayoutMinWidth: =0
+                  Width: =Parent.Width
+                Children:
+                  - conIacSidebar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =If(Parent.Width < 640, 556, Parent.Height)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =4
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =16
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =16
+                        Visible: =If(Parent.Width >= 640, true, varIUMSNavOpen)
+                        Width: =If(Parent.Width < 640, Parent.Width, 240)
+                      Children:
+                        - btnIacNavDashboard:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Dashboard"
+                              Appearance: =If(varIUMSActiveDestination = "Dashboard", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Color: =If(varIUMSActiveDestination = "Dashboard", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Dashboard");
+                                Navigate(Screen1)
+                              Size: =14
+                              Text: ="Dashboard"
+                              Tooltip: ="Dashboard"
+                              Width: =Parent.Width
+                        - btnIacNavSubmissions:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Submissions"
+                              Appearance: =If(varIUMSActiveDestination = "Submissions", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Color: =If(varIUMSActiveDestination = "Submissions", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Submissions");
+                                Navigate(scrSubmissions)
+                              Size: =14
+                              Text: ="Submissions"
+                              Tooltip: ="Submissions"
+                              Width: =Parent.Width
+                        - btnIacNavBrokers:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Brokers"
+                              Appearance: =If(varIUMSActiveDestination = "Brokers", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Color: =If(varIUMSActiveDestination = "Brokers", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Brokers");
+                                Navigate(scrBrokers)
+                              Size: =14
+                              Text: ="Brokers"
+                              Tooltip: ="Brokers"
+                              Width: =Parent.Width
+                        - btnIacNavBrokerages:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Brokerages"
+                              Appearance: =If(varIUMSActiveDestination = "Brokerages", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Color: =If(varIUMSActiveDestination = "Brokerages", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Brokerages");
+                                Navigate(scrBrokerages)
+                              Size: =14
+                              Text: ="Brokerages"
+                              Tooltip: ="Brokerages"
+                              Width: =Parent.Width
+                        - btnIacNavInsuredAccounts:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Insured Accounts"
+                              Appearance: =If(varIUMSActiveDestination = "Insured Accounts", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Color: =If(varIUMSActiveDestination = "Insured Accounts", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Insured Accounts");
+                                Navigate(scrInsuredAccounts)
+                              Size: =14
+                              Text: ="Insured Accounts"
+                              Tooltip: ="Insured Accounts"
+                              Width: =Parent.Width
+                        - btnIacNavRiskLocations:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Risk Locations"
+                              Appearance: =If(varIUMSActiveDestination = "Risk Locations", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Color: =If(varIUMSActiveDestination = "Risk Locations", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Risk Locations");
+                                Navigate(scrRiskLocations)
+                              Size: =14
+                              Text: ="Risk Locations"
+                              Tooltip: ="Risk Locations"
+                              Width: =Parent.Width
+                        - btnIacNavDocuments:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Documents"
+                              Appearance: =If(varIUMSActiveDestination = "Documents", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Color: =If(varIUMSActiveDestination = "Documents", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Documents");
+                                Navigate(scrDocuments)
+                              Size: =14
+                              Text: ="Documents"
+                              Tooltip: ="Documents"
+                              Width: =Parent.Width
+                        - btnIacNavUnderwritingReviews:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Underwriting Reviews"
+                              Appearance: =If(varIUMSActiveDestination = "Underwriting Reviews", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Color: =If(varIUMSActiveDestination = "Underwriting Reviews", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Underwriting Reviews");
+                                Navigate(scrUnderwritingReviews)
+                              Size: =14
+                              Text: ="Underwriting Reviews"
+                              Tooltip: ="Underwriting Reviews"
+                              Width: =Parent.Width
+                        - btnIacNavAIRiskAssessments:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="AI Risk Assessments"
+                              Appearance: =If(varIUMSActiveDestination = "AI Risk Assessments", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Color: =If(varIUMSActiveDestination = "AI Risk Assessments", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "AI Risk Assessments");
+                                Navigate(scrAIRiskAssessments)
+                              Size: =14
+                              Text: ="AI Risk Assessments"
+                              Tooltip: ="AI Risk Assessments"
+                              Width: =Parent.Width
+                        - btnIacNavActivities:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Activities"
+                              Appearance: =If(varIUMSActiveDestination = "Activities", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Color: =If(varIUMSActiveDestination = "Activities", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Activities");
+                                Navigate(scrActivities)
+                              Size: =14
+                              Text: ="Activities"
+                              Tooltip: ="Activities"
+                              Width: =Parent.Width
+                        - btnIacNavCoverages:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Coverages"
+                              Appearance: =If(varIUMSActiveDestination = "Coverages", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Color: =If(varIUMSActiveDestination = "Coverages", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Coverages");
+                                Navigate(scrCoverages)
+                              Size: =14
+                              Text: ="Coverages"
+                              Tooltip: ="Coverages"
+                              Width: =Parent.Width
+                  - conIacMain:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(247, 249, 252, 1)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =24
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                        PaddingTop: =24

@@ -1,0 +1,1373 @@
+Screens:
+  scrCoverages:
+    Properties:
+      Fill: =RGBA(247, 249, 252, 1)
+      OnVisible: |-
+        =Set(varCovLoading, true);
+        Set(varCovError, false);
+        Set(varCovFormMode, Blank());
+        Set(varCovSelectedId, Blank());
+        Set(varCovDraftChanged, false);
+        Set(varCovConfirmDelete, false);
+        Refresh('Submission Coverages');
+        Set(varCovLoading, false);
+        Set(varCovError, CountRows(Errors('Submission Coverages')) > 0)
+    Children:
+      - conCovRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(247, 249, 252, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            Width: =Parent.Width
+          Children:
+            - conCovHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =If(Parent.Width < 640, 128, 72)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =8
+                  LayoutMinHeight: =72
+                  LayoutMinWidth: =0
+                  LayoutWrap: =true
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  Width: =Parent.Width
+                Children:
+                  - icoCovMenu:
+                      Control: ModernIcon
+                      Properties:
+                        AccessibleLabel: ="Open navigation"
+                        AlignInContainer: =AlignInContainer.Center
+                        Height: =44
+                        Icon: ="GlobalNavButton"
+                        IconColor: =RGBA(31, 41, 55, 1)
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =44
+                        OnSelect: =Set(varIUMSNavOpen, !varIUMSNavOpen)
+                        Tooltip: ="Navigation"
+                        Visible: =Parent.Width < 640
+                        Width: =44
+                  - txtCovPageTitle:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: ="Coverages"
+                        AlignInContainer: =AlignInContainer.Center
+                        Color: =RGBA(31, 41, 55, 1)
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =44
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =160
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =8
+                        PaddingTop: =0
+                        Size: =20
+                        Text: ="Coverages"
+                        Width: =If(Parent.Width < 640, 160, 240)
+                        Wrap: =false
+                  - txtCovSearch:
+                      Control: ModernTextInput
+                      Properties:
+                        AccessibleLabel: ="Search Coverages"
+                        AlignInContainer: =AlignInContainer.Center
+                        Appearance: =Appearance.Outline
+                        Color: =RGBA(31, 41, 55, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =44
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =200
+                        Placeholder: ="Search"
+                        Type: =TextInputType.Search
+                        Width: =If(Parent.Width < 640, 200, 320)
+                  - icoCovNotifications:
+                      Control: ModernIcon
+                      Properties:
+                        AccessibleLabel: ="Notifications"
+                        AlignInContainer: =AlignInContainer.Center
+                        Height: =44
+                        Icon: ="Ringer"
+                        IconColor: =RGBA(31, 41, 55, 1)
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =44
+                        Tooltip: ="Notifications"
+                        Width: =44
+                  - avtCovProfile:
+                      Control: ModernAvatar
+                      Properties:
+                        AccessibleLabel: ="User profile"
+                        AlignInContainer: =AlignInContainer.Center
+                        Badge: =PresenceBadge.None
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =44
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =44
+                        Size: =14
+                        Tooltip: ="Profile"
+                        Width: =44
+            - conCovBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(247, 249, 252, 1)
+                  FillPortions: =0
+                  Height: =If(Parent.Width < 640, If(varCovFormMode="New" || varCovFormMode="Edit", 1260, 960), If(varCovFormMode="New" || varCovFormMode="Edit", 1200, Max(Parent.Height - 72, 640)))
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                  LayoutMinHeight: =640
+                  LayoutMinWidth: =0
+                  Width: =Parent.Width
+                Children:
+                  - conCovMain:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(247, 249, 252, 1)
+                        Height: =Parent.Height
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        LayoutMinHeight: =400
+                        LayoutMinWidth: =0
+                        PaddingBottom: =16
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =16
+                        Width: =Parent.Width
+                      Children:
+                        - conCovToolbar:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              Height: =If(Parent.Width < 640, 132, 44)
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                              LayoutGap: =8
+                              LayoutMinHeight: =If(Parent.Width < 640, 132, 44)
+                              LayoutMinWidth: =0
+                              Width: =Parent.Width
+                            Children:
+                              - txtCovSubmission:
+                                  Control: ModernText
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Start
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =200
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =8
+                                    PaddingTop: =0
+                                    Size: =16
+                                    Text: ="Submission Coverages"
+                                    Wrap: =false
+                              - btnCovRefresh:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Refresh coverages"
+                                    AlignInContainer: =AlignInContainer.End
+                                    Appearance: =ButtonAppearance.Secondary
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    OnSelect: |-
+                                      =Set(varCovLoading, true);
+                                      Set(varCovError, false);
+                                      Refresh('Submission Coverages');
+                                      Set(varCovLoading, false);
+                                      Set(varCovError, CountRows(Errors('Submission Coverages')) > 0)
+                                    Text: ="Refresh"
+                              - btnCovNew:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="New coverage"
+                                    AlignInContainer: =AlignInContainer.End
+                                    DisplayMode: =If(IsBlank(varIUMSSelectedSubmissionId), DisplayMode.Disabled, DisplayMode.Edit)
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    OnSelect: |-
+                                      =Set(varCovFormMode, "New");
+                                      Set(varCovSelectedId, Blank());
+                                      Set(varCovDraftChanged, false);
+                                      Set(varCovReceipt, Blank());
+                                      Reset(txtCovName);
+                                      Reset(txtCovNotes);
+                                      Reset(numCovRequestedAmount);
+                                      Reset(numCovRequestedDeductible);
+                                      Reset(numCovQuotedAmount);
+                                      Reset(numCovQuotedDeductible);
+                                      Reset(numCovQuotedPremium);
+                                      Reset(dtpCovEffective);
+                                      Reset(dtpCovExpiry);
+                                      Reset(cmbCovStatus);
+                                      Reset(cmbCovApproved)
+                                    Text: ="New"
+                        - txtCovNoSelection:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="No submission selected"
+                              Color: =RGBA(107, 114, 128, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =200
+                              Size: =14
+                              Text: ="Select a submission before managing coverages."
+                              Visible: =IsBlank(varIUMSSelectedSubmissionId)
+                              Width: =Parent.Width
+                        - txtCovLoading:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="Loading coverages"
+                              Color: =RGBA(107, 114, 128, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =200
+                              Size: =14
+                              Text: ="Loading coverages..."
+                              Visible: =varCovLoading
+                              Width: =Parent.Width
+                              Wrap: =false
+                        - txtCovError:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="Coverage loading error"
+                              Color: =RGBA(180, 35, 24, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =200
+                              Size: =14
+                              Text: ="Unable to load coverages. Use Refresh to retry."
+                              Visible: =varCovError
+                              Width: =Parent.Width
+                        - galCovList:
+                            Control: Gallery
+                            Variant: Vertical
+                            Properties:
+                              AccessibleLabel: ="Submission coverages"
+                              BorderColor: =RGBA(224, 229, 236, 1)
+                              BorderThickness: =1
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =420
+                              Items: |-
+                                =Filter(
+                                  'Submission Coverages',
+                                  new_Submission.new_submissionsid = varIUMSSelectedSubmissionId
+                                )
+                              LayoutMinHeight: =420
+                              LoadingSpinnerColor: =RGBA(47, 84, 150, 1)
+                              OnSelect: |-
+                                =Set(varCovSelectedId, ThisItem.new_submissioncoveragesid);
+                                Set(varCovFormMode, Blank());
+                                Set(varCovDraftChanged, false);
+                                Set(varCovReceipt, Blank())
+                              TemplatePadding: =8
+                              TemplateSize: =112
+                              Visible: =!IsBlank(varIUMSSelectedSubmissionId) && varCovFormMode <> "New" && varCovFormMode <> "Edit"
+                            Children:
+                              - txtCovRowName:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Coverage name"
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    Size: =14
+                                    Text: =ThisItem.new_submissioncoveragename
+                                    Width: =If(Parent.Width < 640, Parent.Width - 16, Parent.Width * 0.42)
+                                    Wrap: =false
+                                    X: =8
+                                    Y: =8
+                              - txtCovRowStatus:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Coverage status"
+                                    Color: =RGBA(107, 114, 128, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =44
+                                    Size: =14
+                                    Text: =Text(ThisItem.new_coveragestatus)
+                                    Width: =If(Parent.Width < 640, 120, 180)
+                                    Wrap: =false
+                                    X: =If(Parent.Width < 640, 8, Parent.Width * 0.44)
+                                    Y: =If(Parent.Width < 640, 52, 8)
+                              - btnCovEditRow:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Edit coverage"
+                                    Appearance: =ButtonAppearance.Secondary
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    OnSelect: |-
+                                      =Set(varCovSelectedId, ThisItem.new_submissioncoveragesid);
+                                      Set(varCovFormMode, "Edit");
+                                      Set(varCovDraftChanged, false);
+                                      Set(varCovReceipt, Blank());
+                                      Reset(txtCovName);
+                                      Reset(txtCovNotes);
+                                      Reset(numCovRequestedAmount);
+                                      Reset(numCovRequestedDeductible);
+                                      Reset(numCovQuotedAmount);
+                                      Reset(numCovQuotedDeductible);
+                                      Reset(numCovQuotedPremium);
+                                      Reset(dtpCovEffective);
+                                      Reset(dtpCovExpiry);
+                                      Reset(cmbCovStatus);
+                                      Reset(cmbCovApproved)
+                                    Text: ="Edit"
+                                    Width: =84
+                                    X: =Parent.Width - 184
+                                    Y: =If(Parent.Width < 640, 60, 8)
+                              - btnCovDeleteRow:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Delete coverage"
+                                    Appearance: =ButtonAppearance.Outline
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    OnSelect: |-
+                                      =Set(varCovSelectedId, ThisItem.new_submissioncoveragesid);
+                                      Set(varCovDeleteTarget, LookUp('Submission Coverages', new_submissioncoveragesid = ThisItem.new_submissioncoveragesid));
+                                      Set(varCovConfirmDelete, true)
+                                    Text: ="Delete"
+                                    Width: =92
+                                    X: =Parent.Width - 92
+                                    Y: =If(Parent.Width < 640, 60, 8)
+                        - txtCovEmpty:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="No coverages"
+                              Color: =RGBA(107, 114, 128, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =200
+                              Size: =14
+                              Text: ="No coverages match this submission."
+                              Visible: |-
+                                =!IsBlank(varIUMSSelectedSubmissionId) &&
+                                !varCovLoading &&
+                                CountRows(Filter('Submission Coverages', new_Submission.new_submissionsid = varIUMSSelectedSubmissionId)) = 0
+                              Width: =Parent.Width
+                        - conCovDetail:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =680
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              LayoutMinHeight: =680
+                              LayoutMinWidth: =320
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =16
+                              Visible: =!IsBlank(varCovSelectedId) && IsBlank(varCovFormMode) && !varCovConfirmDelete
+                              Width: =Parent.Width
+                            Children:
+                              - txtCovDetailTitle:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Coverage detail"
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =200
+                                    Size: =16
+                                    Text: ="Coverage detail"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovDetailName:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Name: " & Coalesce(LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_submissioncoveragename, "")
+                                    Width: =Parent.Width
+                              - txtCovDetailStatus:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Status: " & Coalesce(Text(LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_coveragestatus), "")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovDetailApproved:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Approved: " & Coalesce(Text(LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_iscoverageapproved), "")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovDetailRequested:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Requested amount: " & Text(LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_requestedcoverageamount, "$#,##0.00")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovDetailReqDed:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Requested deductible: " & Text(LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_requesteddeductible, "$#,##0.00")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovDetailQuoted:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Quoted amount: " & Text(LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_quotedcoverageamount, "$#,##0.00")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovDetailQuotDed:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Quoted deductible: " & Text(LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_quoteddeductible, "$#,##0.00")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovDetailPremium:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Quoted premium: " & Text(LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_quotedpremium, "$#,##0.00")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovDetailEffective:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Effective: " & Text(LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_coverageeffectivedate, "mm/dd/yyyy")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovDetailExpiry:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Expiry: " & Text(LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_coverageexpirydate, "mm/dd/yyyy")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovDetailNotes:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =64
+                                    LayoutMinHeight: =64
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Notes: " & Coalesce(LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_coveragenotes, "")
+                                    Width: =Parent.Width
+                              - btnCovDetailEdit:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Edit selected coverage"
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    OnSelect: |-
+                                      =Set(varCovFormMode, "Edit");
+                                      Set(varCovDraftChanged, false);
+                                      Set(varCovReceipt, Blank());
+                                      Reset(txtCovName);
+                                      Reset(txtCovNotes);
+                                      Reset(numCovRequestedAmount);
+                                      Reset(numCovRequestedDeductible);
+                                      Reset(numCovQuotedAmount);
+                                      Reset(numCovQuotedDeductible);
+                                      Reset(numCovQuotedPremium);
+                                      Reset(dtpCovEffective);
+                                      Reset(dtpCovExpiry);
+                                      Reset(cmbCovStatus);
+                                      Reset(cmbCovApproved)
+                                    Text: ="Edit"
+                        - conCovForm:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =1120
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =8
+                              LayoutMinHeight: =1120
+                              LayoutMinWidth: =320
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =16
+                              Visible: =varCovFormMode = "New" || varCovFormMode = "Edit"
+                              Width: =Parent.Width
+                            Children:
+                              - txtCovFormTitle:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Coverage form title"
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =200
+                                    Size: =16
+                                    Text: =If(varCovFormMode="New","New coverage","Edit coverage")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovNameLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =28
+                                    LayoutMinHeight: =28
+                                    LayoutMinWidth: =200
+                                    Text: ="Coverage name"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovName:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: ="Coverage name"
+                                    Appearance: =Appearance.Outline
+                                    Default: =If(varCovFormMode="Edit", LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_submissioncoveragename, "")
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    OnChange: =Set(varCovDraftChanged, true)
+                                    Placeholder: ="Coverage name"
+                                    Required: =true
+                                    Width: =Parent.Width
+                              - txtCovStatusLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =28
+                                    LayoutMinHeight: =28
+                                    LayoutMinWidth: =200
+                                    Text: ="Coverage status"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - cmbCovStatus:
+                                  Control: ModernCombobox
+                                  Properties:
+                                    AccessibleLabel: ="Coverage status"
+                                    Appearance: =Appearance.Outline
+                                    Height: =44
+                                    ItemDisplayText: =ThisItem.Value
+                                    Items: =Choices('Submission Coverages'.new_coveragestatus)
+                                    LayoutMinHeight: =44
+                                    Required: =true
+                                    SelectMultiple: =false
+                                    Width: =Parent.Width
+                              - txtCovApprovedLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =28
+                                    LayoutMinHeight: =28
+                                    LayoutMinWidth: =200
+                                    Text: ="Coverage approved"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - cmbCovApproved:
+                                  Control: ModernCombobox
+                                  Properties:
+                                    AccessibleLabel: ="Coverage approved"
+                                    Appearance: =Appearance.Outline
+                                    Height: =44
+                                    ItemDisplayText: =ThisItem.Value
+                                    Items: =Choices('Submission Coverages'.new_iscoverageapproved)
+                                    LayoutMinHeight: =44
+                                    SelectMultiple: =false
+                                    Width: =Parent.Width
+                              - txtCovRequestedAmountLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =28
+                                    LayoutMinHeight: =28
+                                    LayoutMinWidth: =200
+                                    Text: ="Requested coverage amount"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - numCovRequestedAmount:
+                                  Control: ModernNumberInput
+                                  Properties:
+                                    AccessibleLabel: ="Requested coverage amount"
+                                    Appearance: =Appearance.Outline
+                                    Default: =If(varCovFormMode="Edit", Coalesce(LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_requestedcoverageamount, 0), 0)
+                                    Height: =44
+                                    HintText: ="Requested coverage amount"
+                                    LayoutMinHeight: =44
+                                    Min: =0
+                                    OnChange: =Set(varCovDraftChanged, true)
+                                    Precision: =DecimalPrecision.'2'
+                                    Width: =Parent.Width
+                              - txtCovRequestedDeductibleLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =28
+                                    LayoutMinHeight: =28
+                                    LayoutMinWidth: =200
+                                    Text: ="Requested deductible"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - numCovRequestedDeductible:
+                                  Control: ModernNumberInput
+                                  Properties:
+                                    AccessibleLabel: ="Requested deductible"
+                                    Appearance: =Appearance.Outline
+                                    Default: =If(varCovFormMode="Edit", Coalesce(LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_requesteddeductible, 0), 0)
+                                    Height: =44
+                                    HintText: ="Requested deductible"
+                                    LayoutMinHeight: =44
+                                    Min: =0
+                                    OnChange: =Set(varCovDraftChanged, true)
+                                    Precision: =DecimalPrecision.'2'
+                                    Width: =Parent.Width
+                              - txtCovQuotedAmountLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =28
+                                    LayoutMinHeight: =28
+                                    LayoutMinWidth: =200
+                                    Text: ="Quoted coverage amount"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - numCovQuotedAmount:
+                                  Control: ModernNumberInput
+                                  Properties:
+                                    AccessibleLabel: ="Quoted coverage amount"
+                                    Appearance: =Appearance.Outline
+                                    Default: =If(varCovFormMode="Edit", Coalesce(LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_quotedcoverageamount, 0), 0)
+                                    Height: =44
+                                    HintText: ="Quoted coverage amount"
+                                    LayoutMinHeight: =44
+                                    Min: =0
+                                    OnChange: =Set(varCovDraftChanged, true)
+                                    Precision: =DecimalPrecision.'2'
+                                    Width: =Parent.Width
+                              - txtCovQuotedDeductibleLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =28
+                                    LayoutMinHeight: =28
+                                    LayoutMinWidth: =200
+                                    Text: ="Quoted deductible"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - numCovQuotedDeductible:
+                                  Control: ModernNumberInput
+                                  Properties:
+                                    AccessibleLabel: ="Quoted deductible"
+                                    Appearance: =Appearance.Outline
+                                    Default: =If(varCovFormMode="Edit", Coalesce(LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_quoteddeductible, 0), 0)
+                                    Height: =44
+                                    HintText: ="Quoted deductible"
+                                    LayoutMinHeight: =44
+                                    Min: =0
+                                    OnChange: =Set(varCovDraftChanged, true)
+                                    Precision: =DecimalPrecision.'2'
+                                    Width: =Parent.Width
+                              - txtCovQuotedPremiumLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =28
+                                    LayoutMinHeight: =28
+                                    LayoutMinWidth: =200
+                                    Text: ="Quoted premium"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - numCovQuotedPremium:
+                                  Control: ModernNumberInput
+                                  Properties:
+                                    AccessibleLabel: ="Quoted premium"
+                                    Appearance: =Appearance.Outline
+                                    Default: =If(varCovFormMode="Edit", Coalesce(LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_quotedpremium, 0), 0)
+                                    Height: =44
+                                    HintText: ="Quoted premium"
+                                    LayoutMinHeight: =44
+                                    Min: =0
+                                    OnChange: =Set(varCovDraftChanged, true)
+                                    Precision: =DecimalPrecision.'2'
+                                    Width: =Parent.Width
+                              - txtCovEffectiveLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =28
+                                    LayoutMinHeight: =28
+                                    LayoutMinWidth: =200
+                                    Text: ="Coverage effective date"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - dtpCovEffective:
+                                  Control: ModernDatePicker
+                                  Properties:
+                                    AccessibleLabel: ="Coverage effective date"
+                                    Appearance: =Appearance.Outline
+                                    DefaultDate: =If(varCovFormMode="Edit", LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_coverageeffectivedate, Today())
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    OnChange: =Set(varCovDraftChanged, true)
+                                    Placeholder: ="Effective date"
+                                    Width: =Parent.Width
+                              - txtCovExpiryLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =28
+                                    LayoutMinHeight: =28
+                                    LayoutMinWidth: =200
+                                    Text: ="Coverage expiry date"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - dtpCovExpiry:
+                                  Control: ModernDatePicker
+                                  Properties:
+                                    AccessibleLabel: ="Coverage expiry date"
+                                    Appearance: =Appearance.Outline
+                                    DefaultDate: =If(varCovFormMode="Edit", LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_coverageexpirydate, Today())
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    OnChange: =Set(varCovDraftChanged, true)
+                                    Placeholder: ="Expiry date"
+                                    Width: =Parent.Width
+                              - txtCovNotesLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =28
+                                    LayoutMinHeight: =28
+                                    LayoutMinWidth: =200
+                                    Text: ="Coverage notes"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovNotes:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: ="Coverage notes"
+                                    Appearance: =Appearance.Outline
+                                    Default: =If(varCovFormMode="Edit", LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId).new_coveragenotes, "")
+                                    Height: =88
+                                    LayoutMinHeight: =88
+                                    OnChange: =Set(varCovDraftChanged, true)
+                                    Placeholder: ="Notes"
+                                    Type: =TextInputType.Multiline
+                                    Width: =Parent.Width
+                              - conCovFormActions:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    Height: =If(Parent.Width < 640, 96, 44)
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =If(Parent.Width < 640, 96, 44)
+                                    LayoutMinWidth: =320
+                                    Width: =Parent.Width
+                                  Children:
+                                    - btnCovSave:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Save coverage"
+                                          DisplayMode: =If(IsBlank(txtCovName.Text) || CountRows(cmbCovStatus.SelectedItems)=0 || IsBlank(varIUMSSelectedSubmissionId), DisplayMode.Disabled, DisplayMode.Edit)
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          OnSelect: |-
+                                            =Set(varCovError, false);
+                                            With(
+                                              {saved:
+                                                If(
+                                                  varCovFormMode="New",
+                                                  Patch(
+                                                    'Submission Coverages',
+                                                    Defaults('Submission Coverages'),
+                                                    {
+                                                      new_submissioncoveragename: txtCovName.Text,
+                                                      new_requestedcoverageamount: numCovRequestedAmount.Value,
+                                                      new_requesteddeductible: numCovRequestedDeductible.Value,
+                                                      new_quotedcoverageamount: numCovQuotedAmount.Value,
+                                                      new_quoteddeductible: numCovQuotedDeductible.Value,
+                                                      new_quotedpremium: numCovQuotedPremium.Value,
+                                                      new_coverageeffectivedate: dtpCovEffective.SelectedDate,
+                                                      new_coverageexpirydate: dtpCovExpiry.SelectedDate,
+                                                      new_coveragenotes: txtCovNotes.Text,
+                                                      new_Submission: LookUp(Submissions, new_submissionsid = varIUMSSelectedSubmissionId)
+                                                    }
+                                                  ),
+                                                  Patch(
+                                                    'Submission Coverages',
+                                                    LookUp('Submission Coverages', new_submissioncoveragesid = varCovSelectedId),
+                                                    {
+                                                      new_submissioncoveragename: txtCovName.Text,
+                                                      new_requestedcoverageamount: numCovRequestedAmount.Value,
+                                                      new_requesteddeductible: numCovRequestedDeductible.Value,
+                                                      new_quotedcoverageamount: numCovQuotedAmount.Value,
+                                                      new_quoteddeductible: numCovQuotedDeductible.Value,
+                                                      new_quotedpremium: numCovQuotedPremium.Value,
+                                                      new_coverageeffectivedate: dtpCovEffective.SelectedDate,
+                                                      new_coverageexpirydate: dtpCovExpiry.SelectedDate,
+                                                      new_coveragenotes: txtCovNotes.Text
+                                                    }
+                                                  )
+                                                )
+                                              },
+                                              If(
+                                                IsBlank(saved.new_submissioncoveragesid),
+                                                Set(varCovError, true),
+                                                Set(varCovReceipt, saved);
+                                                Set(varCovSelectedId, saved.new_submissioncoveragesid);
+                                                Set(varCovFormMode, Blank());
+                                                Set(varCovDraftChanged, false);
+                                                Refresh('Submission Coverages')
+                                              )
+                                            )
+                                          Text: ="Save"
+                                    - btnCovCancel:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Cancel coverage edit"
+                                          Appearance: =ButtonAppearance.Secondary
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          OnSelect: |-
+                                            =Set(varCovFormMode, Blank());
+                                            Set(varCovDraftChanged, false);
+                                            Set(varCovReceipt, Blank());
+                                            Reset(txtCovName);
+                                            Reset(txtCovNotes)
+                                          Text: ="Cancel"
+                        - conCovDeleteConfirm:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 248, 248, 1)
+                              FillPortions: =0
+                              Height: =If(Parent.Width < 640, 232, 180)
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =8
+                              LayoutMinHeight: =If(Parent.Width < 640, 232, 180)
+                              LayoutMinWidth: =320
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =16
+                              Visible: =varCovConfirmDelete
+                              Width: =Parent.Width
+                            Children:
+                              - txtCovDeleteTitle:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Delete coverage confirmation"
+                                    Color: =RGBA(180, 35, 24, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =200
+                                    Size: =16
+                                    Text: ="Delete coverage?"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovDeleteIdentity:
+                                  Control: ModernText
+                                  Properties:
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Record: " & Coalesce(varCovDeleteTarget.new_submissioncoveragename, "")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - conCovDeleteActions:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    Height: =If(Parent.Width < 640, 96, 44)
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =If(Parent.Width < 640, 96, 44)
+                                    LayoutMinWidth: =320
+                                    Width: =Parent.Width
+                                  Children:
+                                    - btnCovDeleteConfirm:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Confirm delete coverage"
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          OnSelect: |-
+                                            =With(
+                                              {deleted: varCovDeleteTarget},
+                                              Remove('Submission Coverages', deleted);
+                                              If(
+                                                IsEmpty(Errors('Submission Coverages')),
+                                                Set(varCovReceipt,
+                                                  {
+                                                    new_submissioncoveragesid: deleted.new_submissioncoveragesid,
+                                                    new_submissioncoveragename: deleted.new_submissioncoveragename,
+                                                    new_coveragestatus: deleted.new_coveragestatus,
+                                                    action: "Deleted"
+                                                  });
+                                                Set(varCovSelectedId, Blank());
+                                                Set(varCovConfirmDelete, false);
+                                                Set(varCovDeleteTarget, Blank());
+                                                Set(varCovFormMode, Blank());
+                                                Refresh('Submission Coverages'),
+                                                Set(varCovError, true)
+                                              )
+                                            )
+                                          Text: ="Delete"
+                                    - btnCovDeleteCancel:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Cancel delete coverage"
+                                          Appearance: =ButtonAppearance.Secondary
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          OnSelect: |-
+                                            =Set(varCovConfirmDelete, false);
+                                            Set(varCovDeleteTarget, Blank())
+                                          Text: ="Cancel"
+                        - conCovReceipt:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(240, 247, 255, 1)
+                              FillPortions: =0
+                              Height: =680
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              LayoutMinHeight: =680
+                              LayoutMinWidth: =320
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =16
+                              Visible: =!IsBlank(varCovReceipt)
+                              Width: =Parent.Width
+                            Children:
+                              - txtCovReceiptTitle:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Coverage result"
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =200
+                                    Size: =16
+                                    Text: =If(varCovReceipt.action="Deleted","Coverage deleted","Coverage saved")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovReceiptName:
+                                  Control: ModernText
+                                  Properties:
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Name: " & Coalesce(varCovReceipt.new_submissioncoveragename, "")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovReceiptStatus:
+                                  Control: ModernText
+                                  Properties:
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Status: " & Coalesce(Text(varCovReceipt.new_coveragestatus),"")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovReceiptApproved:
+                                  Control: ModernText
+                                  Properties:
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Approved: " & Coalesce(Text(varCovReceipt.new_iscoverageapproved),"")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovReceiptSubmission:
+                                  Control: ModernText
+                                  Properties:
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Submission ID: " & If(IsBlank(varCovReceipt.new_Submission), varIUMSSelectedSubmissionId, varCovReceipt.new_Submission.new_submissionsid)
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovReceiptRequested:
+                                  Control: ModernText
+                                  Properties:
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Requested amount: " & Text(varCovReceipt.new_requestedcoverageamount, "$#,##0.00")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovReceiptReqDed:
+                                  Control: ModernText
+                                  Properties:
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Requested deductible: " & Text(varCovReceipt.new_requesteddeductible, "$#,##0.00")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovReceiptQuoted:
+                                  Control: ModernText
+                                  Properties:
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Quoted amount: " & Text(varCovReceipt.new_quotedcoverageamount, "$#,##0.00")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovReceiptQuotDed:
+                                  Control: ModernText
+                                  Properties:
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Quoted deductible: " & Text(varCovReceipt.new_quoteddeductible, "$#,##0.00")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovReceiptPremium:
+                                  Control: ModernText
+                                  Properties:
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Quoted premium: " & Text(varCovReceipt.new_quotedpremium, "$#,##0.00")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovReceiptEffective:
+                                  Control: ModernText
+                                  Properties:
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Effective: " & Text(varCovReceipt.new_coverageeffectivedate, "mm/dd/yyyy")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovReceiptExpiry:
+                                  Control: ModernText
+                                  Properties:
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Expiry: " & Text(varCovReceipt.new_coverageexpirydate, "mm/dd/yyyy")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - txtCovReceiptNotes:
+                                  Control: ModernText
+                                  Properties:
+                                    Height: =64
+                                    LayoutMinHeight: =64
+                                    LayoutMinWidth: =200
+                                    Text: |-
+                                      ="Notes: " & Coalesce(varCovReceipt.new_coveragenotes, "")
+                                    Width: =Parent.Width
+                              - btnCovReceiptDismiss:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Dismiss coverage result"
+                                    Appearance: =ButtonAppearance.Secondary
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    OnSelect: =Set(varCovReceipt, Blank())
+                                    Text: ="Dismiss"
+                  - conCovSidebar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =If(Parent.Width < 640, 560, Parent.Height)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutMinHeight: =560
+                        LayoutMinWidth: =0
+                        PaddingBottom: =16
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        PaddingTop: =16
+                        Visible: =If(Parent.Width < 640, varIUMSNavOpen, true)
+                        Width: =If(Parent.Width < 640, Parent.Width, 240)
+                      Children:
+                        - txtCovBrand:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="IUMS"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              PaddingTop: =0
+                              Size: =20
+                              Text: ="IUMS"
+                              Width: =Parent.Width
+                              Wrap: =false
+                        - btnCovNavDashboard:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Dashboard"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Dashboard",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Dashboard");
+                                Set(varIUMSNavOpen, false);
+                                Navigate(Screen1)
+                              Size: =14
+                              Text: ="Dashboard"
+                              Width: =Parent.Width
+                        - btnCovNavAIRiskAssessments:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="AI Risk Assessments"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="AI Risk Assessments",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "AI Risk Assessments");
+                                Set(varIUMSNavOpen, false);
+                                Navigate(scrAIRiskAssessments)
+                              Size: =14
+                              Text: ="AI Risk Assessments"
+                              Width: =Parent.Width
+                        - btnCovNavSubmissions:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Submissions"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Submissions",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Submissions");
+                                Set(varIUMSNavOpen, false);
+                                Navigate(scrSubmissions)
+                              Size: =14
+                              Text: ="Submissions"
+                              Width: =Parent.Width
+                        - btnCovNavActivities:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Activities"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Activities",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Activities");
+                                Set(varIUMSNavOpen, false);
+                                Navigate(scrActivities)
+                              Size: =14
+                              Text: ="Activities"
+                              Width: =Parent.Width
+                        - btnCovNavBrokers:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Brokers"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Brokers",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Brokers");
+                                Set(varIUMSNavOpen, false);
+                                Navigate(scrBrokers)
+                              Size: =14
+                              Text: ="Brokers"
+                              Width: =Parent.Width
+                        - btnCovNavCoverages:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Coverages"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Coverages",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Color: =RGBA(255, 255, 255, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Coverages");
+                                Set(varIUMSNavOpen, false);
+                                Navigate(scrCoverages)
+                              Size: =14
+                              Text: ="Coverages"
+                              Width: =Parent.Width
+                        - btnCovNavBrokerages:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Brokerages"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Brokerages",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Brokerages");
+                                Set(varIUMSNavOpen, false);
+                                Navigate(scrBrokerages)
+                              Size: =14
+                              Text: ="Brokerages"
+                              Width: =Parent.Width
+                        - btnCovNavInsuredAccounts:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Insured Accounts"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Insured Accounts",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Insured Accounts");
+                                Set(varIUMSNavOpen, false);
+                                Navigate(scrInsuredAccounts)
+                              Size: =14
+                              Text: ="Insured Accounts"
+                              Width: =Parent.Width
+                        - btnCovNavRiskLocations:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Risk Locations"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Risk Locations",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Risk Locations");
+                                Set(varIUMSNavOpen, false);
+                                Navigate(scrRiskLocations)
+                              Size: =14
+                              Text: ="Risk Locations"
+                              Width: =Parent.Width
+                        - btnCovNavDocuments:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Documents"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Documents",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Documents");
+                                Set(varIUMSNavOpen, false);
+                                Navigate(scrDocuments)
+                              Size: =14
+                              Text: ="Documents"
+                              Width: =Parent.Width
+                        - btnCovNavUnderwritingReviews:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Underwriting Reviews"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Underwriting Reviews",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Underwriting Reviews");
+                                Set(varIUMSNavOpen, false);
+                                Navigate(scrUnderwritingReviews)
+                              Size: =14
+                              Text: ="Underwriting Reviews"
+                              Width: =Parent.Width

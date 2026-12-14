@@ -1,0 +1,990 @@
+Screens:
+  scrSubmissions:
+    Properties:
+      Fill: =RGBA(247, 249, 252, 1)
+      OnVisible: |-
+        =Set(varIUMSActiveDestination, "Submissions");
+        Set(varIUMSNavOpen, false);
+        Set(varSubLoading, true);
+        Set(varSubError, false);
+        With(
+            {submissionCount: IfError(CountIf(Submissions, true), -1)},
+            Set(varSubError, submissionCount < 0);
+            Set(varSubLoading, false)
+        )
+    Children:
+      - conSubRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(247, 249, 252, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            Width: =Parent.Width
+          Children:
+            - conSubHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =128
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =2
+                  LayoutMinHeight: =128
+                  LayoutMinWidth: =0
+                  PaddingBottom: =14
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =14
+                  Width: =Parent.Width
+                Children:
+                  - conSubHeaderTop:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =44
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =If(Parent.Width < 640, 8, 12)
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =0
+                        Width: =Parent.Width
+                      Children:
+                        - icoSubMenu:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Open navigation menu"
+                              AlignInContainer: =AlignInContainer.Center
+                              Height: =44
+                              Icon: ="Menu"
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              OnSelect: =Set(varIUMSNavOpen, !varIUMSNavOpen)
+                              Tooltip: ="Open navigation menu"
+                              Visible: =Parent.Width < 640
+                              Width: =44
+                        - txtSubPageTitle:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="Submissions"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =RGBA(31, 41, 55, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              Size: =20
+                              Text: ="Submissions"
+                              Wrap: =false
+                        - icoSubNotification:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Notifications"
+                              AlignInContainer: =AlignInContainer.Center
+                              DisplayMode: =DisplayMode.View
+                              Height: =44
+                              Icon: ="Bell"
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              Tooltip: ="Notifications"
+                              Width: =44
+                        - avtSubProfile:
+                            Control: ModernAvatar
+                            Properties:
+                              AccessibleLabel: ="User profile"
+                              AlignInContainer: =AlignInContainer.Center
+                              Badge: =PresenceBadge.None
+                              DisplayMode: =DisplayMode.View
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              Tooltip: ="User profile"
+                              Width: =44
+                  - conSubHeaderSearch:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =44
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =0
+                        Width: =Parent.Width
+                      Children:
+                        - txtSubSearch:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Search submissions"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =Appearance.Outline
+                              Color: =RGBA(31, 41, 55, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              Placeholder: ="Search submissions"
+                              Type: =TextInputType.Search
+                              Width: =Parent.Width
+            - conSubBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(247, 249, 252, 1)
+                  FillPortions: =0
+                  Height: =If(Parent.Width < 640, If(varIUMSNavOpen, 1200, 600), Max(600, Parent.Height - 128))
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                  LayoutMinHeight: =600
+                  LayoutMinWidth: =0
+                  Width: =Parent.Width
+                Children:
+                  - conSubSidebar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =If(Parent.Width < 640, 600, Parent.Height)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        LayoutMinHeight: =600
+                        LayoutMinWidth: =If(Parent.Width < 640, 0, 240)
+                        PaddingBottom: =4
+                        PaddingLeft: =4
+                        PaddingRight: =4
+                        PaddingTop: =4
+                        Visible: =If(Parent.Width < 640, varIUMSNavOpen, true)
+                        Width: =If(Parent.Width < 640, Parent.Width, 240)
+                      Children:
+                        - txtSubBrand:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="IUMS"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =RGBA(47, 84, 150, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              Size: =20
+                              Text: ="IUMS"
+                              Width: =Parent.Width
+                              Wrap: =false
+                        - conSubNav:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =504
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =2
+                              LayoutMinHeight: =504
+                              LayoutMinWidth: =0
+                              Width: =Parent.Width
+                            Children:
+                              - btnSubNavDashboard:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Dashboard"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Dashboard", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Dashboard");
+                                      Navigate(Screen1)
+                                    Size: =14
+                                    Text: ="Dashboard"
+                                    Width: =Parent.Width
+                              - btnSubNavSubmissions:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Submissions"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Submissions", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Submissions");
+                                      Navigate(scrSubmissions)
+                                    Size: =14
+                                    Text: ="Submissions"
+                                    Width: =Parent.Width
+                              - btnSubNavBrokers:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Brokers"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Brokers", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Brokers");
+                                      Navigate(scrBrokers)
+                                    Size: =14
+                                    Text: ="Brokers"
+                                    Width: =Parent.Width
+                              - btnSubNavBrokerages:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Brokerages"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Brokerages", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Brokerages");
+                                      Navigate(scrBrokerages)
+                                    Size: =14
+                                    Text: ="Brokerages"
+                                    Width: =Parent.Width
+                              - btnSubNavInsuredAccounts:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Insured Accounts"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Insured Accounts", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Insured Accounts");
+                                      Navigate(scrInsuredAccounts)
+                                    Size: =14
+                                    Text: ="Insured Accounts"
+                                    Width: =Parent.Width
+                              - btnSubNavRiskLocations:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Risk Locations"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Risk Locations", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Risk Locations");
+                                      Navigate(scrRiskLocations)
+                                    Size: =14
+                                    Text: ="Risk Locations"
+                                    Width: =Parent.Width
+                              - btnSubNavDocuments:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Documents"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Documents", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Documents");
+                                      Navigate(scrDocuments)
+                                    Size: =14
+                                    Text: ="Documents"
+                                    Width: =Parent.Width
+                              - btnSubNavUnderwritingReviews:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Underwriting Reviews"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Underwriting Reviews", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Underwriting Reviews");
+                                      Navigate(scrUnderwritingReviews)
+                                    Size: =14
+                                    Text: ="Underwriting Reviews"
+                                    Width: =Parent.Width
+                              - btnSubNavAIRiskAssessments:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="AI Risk Assessments"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "AI Risk Assessments", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "AI Risk Assessments");
+                                      Navigate(scrAIRiskAssessments)
+                                    Size: =14
+                                    Text: ="AI Risk Assessments"
+                                    Width: =Parent.Width
+                              - btnSubNavActivities:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Activities"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Activities", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Activities");
+                                      Navigate(scrActivities)
+                                    Size: =14
+                                    Text: ="Activities"
+                                    Width: =Parent.Width
+                              - btnSubNavCoverages:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Coverages"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =If(varIUMSActiveDestination = "Coverages", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Coverages");
+                                      Navigate(scrCoverages)
+                                    Size: =14
+                                    Text: ="Coverages"
+                                    Width: =Parent.Width
+                  - conSubMain:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(247, 249, 252, 1)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =2
+                        LayoutMinHeight: =600
+                        LayoutMinWidth: =0
+                        PaddingBottom: =4
+                        PaddingLeft: =4
+                        PaddingRight: =4
+                        PaddingTop: =4
+                        Width: =Parent.Width
+                      Children:
+                        - conSubToolbar:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =If(Parent.Width < 640, 426, If(Parent.Width < 932, 364, 296))
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =8
+                              LayoutMinHeight: =If(Parent.Width < 640, 426, If(Parent.Width < 932, 364, 296))
+                              LayoutMinWidth: =0
+                              PaddingBottom: =12
+                              PaddingLeft: =12
+                              PaddingRight: =12
+                              PaddingTop: =12
+                              Width: =Parent.Width
+                            Children:
+                              - conSubSearchField:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =0
+                                    Height: =68
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =4
+                                    LayoutMinHeight: =68
+                                    LayoutMinWidth: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - lblSubSearch:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =20
+                                          LayoutMinHeight: =20
+                                          LayoutMinWidth: =0
+                                          Size: =12
+                                          Text: ="Search Submissions"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                    - txtSubMainSearch:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Search Submissions"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Appearance: =Appearance.Outline
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Font: =Font.'Segoe UI'
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =0
+                                          Placeholder: ="Reference or name"
+                                          TriggerOutput: =TriggerOutput.Delayed
+                                          Type: =TextInputType.Search
+                                          Width: =Parent.Width
+                              - conSubFilters:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =0
+                                    Height: =If(Parent.Width < 640, 198, If(Parent.Width < 932, 136, 68))
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =If(Parent.Width < 640, 198, If(Parent.Width < 932, 136, 68))
+                                    LayoutMinWidth: =0
+                                    LayoutWrap: =true
+                                    Width: =Parent.Width
+                                  Children:
+                                    - conSubStatusField:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          FillPortions: =If(Parent.Width < 640, 0, 1)
+                                          Height: =68
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =68
+                                          LayoutMinWidth: =0
+                                          Width: =If(Parent.Width < 640, Parent.Width / 2 - 4, 180)
+                                        Children:
+                                          - lblSubStatus:
+                                              Control: ModernText
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =20
+                                                LayoutMinHeight: =20
+                                                LayoutMinWidth: =0
+                                                Size: =12
+                                                Text: ="Submission Status"
+                                                Wrap: =false
+                                          - cmbSubStatus:
+                                              Control: ModernCombobox
+                                              Properties:
+                                                AccessibleLabel: ="Submission Status"
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Appearance: =Appearance.Outline
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Height: =44
+                                                IsSearchable: =false
+                                                ItemDisplayText: =ThisItem.Value
+                                                Items: =Table({Value:"Draft"},{Value:"Submitted"},{Value:"Under Review"},{Value:"Information Required"},{Value:"Quoted"},{Value:"Bound"},{Value:"Declined"},{Value:"Withdrawn"})
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =0
+                                                SelectMultiple: =false
+                                                Width: =Parent.Width
+                                    - conSubLOBField:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          FillPortions: =If(Parent.Width < 640, 0, 1)
+                                          Height: =68
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =68
+                                          LayoutMinWidth: =0
+                                          Width: =If(Parent.Width < 640, Parent.Width / 2 - 4, 180)
+                                        Children:
+                                          - lblSubLOB:
+                                              Control: ModernText
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =20
+                                                LayoutMinHeight: =20
+                                                LayoutMinWidth: =0
+                                                Size: =12
+                                                Text: ="Line of Business"
+                                                Wrap: =false
+                                          - cmbSubLOB:
+                                              Control: ModernCombobox
+                                              Properties:
+                                                AccessibleLabel: ="Line of Business"
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Appearance: =Appearance.Outline
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Height: =44
+                                                IsSearchable: =false
+                                                ItemDisplayText: =ThisItem.Value
+                                                Items: =Table({Value:"Property"},{Value:"Casualty"},{Value:"Marine"},{Value:"Financial Lines"},{Value:"General Liability"},{Value:"Commercial Package"})
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =0
+                                                SelectMultiple: =false
+                                                Width: =Parent.Width
+                                    - conSubTypeField:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          FillPortions: =If(Parent.Width < 640, 0, 1)
+                                          Height: =68
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =68
+                                          LayoutMinWidth: =0
+                                          Width: =If(Parent.Width < 640, Parent.Width / 2 - 4, 180)
+                                        Children:
+                                          - lblSubType:
+                                              Control: ModernText
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =20
+                                                LayoutMinHeight: =20
+                                                LayoutMinWidth: =0
+                                                Size: =12
+                                                Text: ="Submission Type"
+                                                Wrap: =false
+                                          - cmbSubType:
+                                              Control: ModernCombobox
+                                              Properties:
+                                                AccessibleLabel: ="Submission Type"
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Appearance: =Appearance.Outline
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Height: =44
+                                                IsSearchable: =false
+                                                ItemDisplayText: =ThisItem.Value
+                                                Items: =Table({Value:"New Business"},{Value:"Renewal"},{Value:"Endorsement"})
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =0
+                                                SelectMultiple: =false
+                                                Width: =Parent.Width
+                                    - conSubRiskField:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          FillPortions: =If(Parent.Width < 640, 0, 1)
+                                          Height: =68
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =68
+                                          LayoutMinWidth: =0
+                                          Width: =If(Parent.Width < 640, Parent.Width / 2 - 4, 180)
+                                        Children:
+                                          - lblSubRisk:
+                                              Control: ModernText
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =20
+                                                LayoutMinHeight: =20
+                                                LayoutMinWidth: =0
+                                                Size: =12
+                                                Text: ="Risk Rating"
+                                                Wrap: =false
+                                          - cmbSubRisk:
+                                              Control: ModernCombobox
+                                              Properties:
+                                                AccessibleLabel: ="Risk Rating"
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Appearance: =Appearance.Outline
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Height: =44
+                                                IsSearchable: =false
+                                                ItemDisplayText: =ThisItem.Value
+                                                Items: =Table({Value:"Low"},{Value:"Medium"},{Value:"High"},{Value:"Critical"})
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =0
+                                                SelectMultiple: =false
+                                                Width: =Parent.Width
+                                    - conSubPriorityField:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          FillPortions: =If(Parent.Width < 640, 0, 1)
+                                          Height: =68
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =68
+                                          LayoutMinWidth: =0
+                                          Width: =If(Parent.Width < 640, Parent.Width / 2 - 4, 180)
+                                        Children:
+                                          - lblSubPriority:
+                                              Control: ModernText
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =20
+                                                LayoutMinHeight: =20
+                                                LayoutMinWidth: =0
+                                                Size: =12
+                                                Text: ="Underwriting Priority"
+                                                Wrap: =false
+                                          - cmbSubPriority:
+                                              Control: ModernCombobox
+                                              Properties:
+                                                AccessibleLabel: ="Underwriting Priority"
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Appearance: =Appearance.Outline
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Height: =44
+                                                IsSearchable: =false
+                                                ItemDisplayText: =ThisItem.Value
+                                                Items: =Table({Value:"Low"},{Value:"Normal"},{Value:"High"},{Value:"Urgent"})
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =0
+                                                SelectMultiple: =false
+                                                Width: =Parent.Width
+                              - conSubSortRow:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =0
+                                    Height: =68
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =68
+                                    LayoutMinWidth: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - conSubSortField:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          Height: =68
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =68
+                                          LayoutMinWidth: =0
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblSubSort:
+                                              Control: ModernText
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =20
+                                                LayoutMinHeight: =20
+                                                LayoutMinWidth: =0
+                                                Size: =12
+                                                Text: ="Sort By"
+                                                Wrap: =false
+                                          - cmbSubSortField:
+                                              Control: ModernCombobox
+                                              Properties:
+                                                AccessibleLabel: ="Sort By"
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Appearance: =Appearance.Outline
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Height: =44
+                                                IsSearchable: =false
+                                                ItemDisplayText: =ThisItem.Value
+                                                Items: =Table({Value:"Received Date"},{Value:"Status"},{Value:"LOB"},{Value:"Submission Type"},{Value:"Risk Rating"},{Value:"Priority"})
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =0
+                                                SelectMultiple: =false
+                                                Width: =Parent.Width
+                                    - conSubDirectionField:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          FillPortions: =If(Parent.Width < 640, 0, 1)
+                                          Height: =68
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =68
+                                          LayoutMinWidth: =0
+                                          Width: =If(Parent.Width < 640, 150, 180)
+                                        Children:
+                                          - lblSubDirection:
+                                              Control: ModernText
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =20
+                                                LayoutMinHeight: =20
+                                                LayoutMinWidth: =0
+                                                Size: =12
+                                                Text: ="Direction"
+                                                Wrap: =false
+                                          - cmbSubDirection:
+                                              Control: ModernCombobox
+                                              Properties:
+                                                AccessibleLabel: ="Direction"
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Appearance: =Appearance.Outline
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Height: =44
+                                                IsSearchable: =false
+                                                ItemDisplayText: =ThisItem.Value
+                                                Items: =Table({Value:"Ascending"},{Value:"Descending"})
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =0
+                                                SelectMultiple: =false
+                                                Width: =Parent.Width
+                              - conSubActions:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =0
+                                    Height: =44
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =8
+                                    LayoutJustifyContent: =LayoutJustifyContent.End
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - btnSubClear:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Clear filters"
+                                          AlignInContainer: =AlignInContainer.End
+                                          Appearance: =ButtonAppearance.Secondary
+                                          Font: =Font.'Segoe UI'
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          OnSelect: |-
+                                            =Reset(txtSubMainSearch);
+                                            Reset(cmbSubStatus);
+                                            Reset(cmbSubLOB);
+                                            Reset(cmbSubType);
+                                            Reset(cmbSubRisk);
+                                            Reset(cmbSubPriority);
+                                            Reset(cmbSubSortField);
+                                            Reset(cmbSubDirection)
+                                          Size: =14
+                                          Text: ="Clear"
+                                          Tooltip: ="Clear search and filters"
+                                    - btnSubRefresh:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Refresh submissions"
+                                          AlignInContainer: =AlignInContainer.End
+                                          Font: =Font.'Segoe UI'
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =112
+                                          OnSelect: |-
+                                            =Set(varSubLoading, true);
+                                            Set(varSubError, false);
+                                            With(
+                                                {submissionCount: IfError(CountIf(Submissions, true), -1)},
+                                                Set(varSubError, submissionCount < 0);
+                                                Set(varSubLoading, false)
+                                            )
+                                          Size: =14
+                                          Text: ="Refresh"
+                                          Tooltip: ="Refresh live submissions"
+                                          Width: =112
+                        - txtSubLoading:
+                            Control: ModernText
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =RGBA(107, 114, 128, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              Size: =14
+                              Text: ="Loading submissions..."
+                              Visible: =varSubLoading
+                              Wrap: =false
+                        - conSubError:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =44
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              Visible: =varSubError && !varSubLoading
+                              Width: =Parent.Width
+                            Children:
+                              - txtSubError:
+                                  Control: ModernText
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =RGBA(180, 35, 24, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    Size: =14
+                                    Text: ="Unable to load submissions."
+                                    Wrap: =false
+                        - txtSubEmpty:
+                            Control: ModernText
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =RGBA(107, 114, 128, 1)
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              Size: =14
+                              Text: ="No submissions match the current search and filters."
+                              Visible: =!varSubLoading && !varSubError && galSubList.AllItemsCount = 0
+                        - galSubList:
+                            Control: Gallery
+                            Variant: Vertical
+                            Properties:
+                              AccessibleLabel: ="Submissions"
+                              BorderColor: =RGBA(224, 228, 235, 1)
+                              BorderThickness: =1
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =If(Parent.Width < 900, 164, 200)
+                              Items: =Submissions
+                              LayoutMinHeight: =156
+                              LayoutMinWidth: =0
+                              LoadingSpinnerColor: =RGBA(47, 84, 150, 1)
+                              Selectable: =false
+                              TemplatePadding: =8
+                              TemplateSize: =If(Parent.Width < 900, 164, 76)
+                              Visible: =!varSubLoading && !varSubError && galSubList.AllItemsCount > 0
+                              Width: =Parent.Width
+                            Children:
+                              - conSubRow:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    Height: =Parent.TemplateHeight
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =If(Parent.TemplateWidth < 900, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                                    LayoutGap: =8
+                                    PaddingBottom: =8
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    PaddingTop: =8
+                                    Width: =Parent.TemplateWidth
+                                  Children:
+                                    - txtSubRowIdentity:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FillPortions: =If(Parent.Width < 640, 0, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =If(Parent.Width < 640, 44, 44)
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =0
+                                          Size: =14
+                                          Text: =Coalesce(ThisItem.new_submissionreference, "") & " - " & Coalesce(ThisItem.new_submissionname, "")
+                                          Width: =If(Parent.Width < 640, Parent.Width, 240)
+                                    - txtSubRowStatus:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          FillPortions: =If(Parent.Width < 640, 0, 1)
+                                          Font: =Font.'Segoe UI'
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =0
+                                          Size: =12
+                                          Text: =Coalesce(Text(ThisItem.new_submissionstatus), "") & " | " & Coalesce(Text(ThisItem.new_lineofbusiness), "") & " | " & Coalesce(Text(ThisItem.new_submissiontype), "") & " | " & Coalesce(Text(ThisItem.new_riskrating), "") & " | " & Coalesce(Text(ThisItem.new_underwritingpriority), "") & " | " & Text(ThisItem.new_submissionreceiveddate, "m/d/yyyy")
+                                          Width: =If(Parent.Width < 640, Parent.Width, 260)
+                                    - btnSubDetails:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Details"
+                                          AlignInContainer: =AlignInContainer.End
+                                          Font: =Font.'Segoe UI'
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          OnSelect: |-
+                                            =Set(varIUMSSelectedSubmissionId, ThisItem.new_submissionsid);
+                                            Navigate(scrSubmissionDetails)
+                                          Size: =14
+                                          Text: ="Details"
+                                          Tooltip: ="Open submission details"
+                                          Width: =If(Parent.Width < 640, Parent.Width, 96)

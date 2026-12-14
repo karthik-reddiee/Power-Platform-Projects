@@ -1,0 +1,460 @@
+Screens:
+  scrAIRiskAssessments:
+    Properties:
+      Fill: =RGBA(247, 249, 252, 1)
+      OnVisible: |-
+        =Set(varIUMSActiveDestination, "AI Risk Assessments");
+        Set(varIUMSNavOpen, false)
+    Children:
+      - conAirRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Width: =Parent.Width
+            Height: =Parent.Height
+            LayoutMinWidth: =0
+            LayoutMinHeight: =0
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutJustifyContent: =LayoutJustifyContent.Start
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            LayoutGap: =0
+            Fill: =RGBA(247, 249, 252, 1)
+          Children:
+            - conAirHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =Parent.Width
+                  Height: =120
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =120
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutJustifyContent: =LayoutJustifyContent.Start
+                  LayoutGap: =8
+                  PaddingTop: =8
+                  PaddingBottom: =8
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                Children:
+                  - conAirHeaderTop:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Width: =Parent.Width
+                        Height: =44
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =44
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Start
+                        LayoutGap: =8
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                      Children:
+                        - icoAirMenu:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Open or close navigation"
+                              Icon: ="GlobalNavButton"
+                              IconStyle: =IconStyle.Outline
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              Width: =44
+                              Height: =44
+                              LayoutMinWidth: =44
+                              LayoutMinHeight: =44
+                              FillPortions: =0
+                              Visible: =Parent.Width < 640
+                              OnSelect: |-
+                                =Set(varIUMSNavOpen, !varIUMSNavOpen)
+                        - txtAirPageTitle:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="AI Risk Assessments"
+                              Text: ="AI Risk Assessments"
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =20
+                              Color: =RGBA(31, 41, 55, 1)
+                              Width: =1
+                              Height: =44
+                              LayoutMinWidth: =120
+                              LayoutMinHeight: =44
+                              FillPortions: =1
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Wrap: =false
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                        - icoAirNotifications:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Notifications"
+                              Icon: ="Ringer"
+                              IconStyle: =IconStyle.Outline
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              Tooltip: ="Notifications"
+                              Width: =44
+                              Height: =44
+                              LayoutMinWidth: =44
+                              LayoutMinHeight: =44
+                              FillPortions: =0
+                        - avtAirProfile:
+                            Control: ModernAvatar
+                            Properties:
+                              AccessibleLabel: ="User profile"
+                              Name: ="IUMS User"
+                              Shape: =AvatarShape.Circular
+                              Badge: =PresenceBadge.None
+                              Appearance: =AvatarColor.Brand
+                              Font: =Font.'Segoe UI'
+                              Tooltip: ="User profile"
+                              Width: =44
+                              Height: =44
+                              LayoutMinWidth: =44
+                              LayoutMinHeight: =44
+                              FillPortions: =0
+                  - conAirSearchRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Width: =Parent.Width
+                        Height: =44
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =44
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Start
+                        LayoutGap: =8
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                      Children:
+                        - txtAirSearchLabel:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="Search"
+                              Text: ="Search"
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =14
+                              Color: =RGBA(31, 41, 55, 1)
+                              Width: =64
+                              Height: =44
+                              LayoutMinWidth: =64
+                              LayoutMinHeight: =44
+                              FillPortions: =0
+                              Wrap: =false
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                        - txtAirSearch:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Search AI Risk Assessments"
+                              Placeholder: ="Search"
+                              Type: =TextInputType.Search
+                              Appearance: =Appearance.Outline
+                              Font: =Font.'Segoe UI'
+                              Size: =14
+                              Color: =RGBA(31, 41, 55, 1)
+                              Fill: =RGBA(255, 255, 255, 1)
+                              TriggerOutput: =TriggerOutput.Keypress
+                              Width: =1
+                              Height: =44
+                              LayoutMinWidth: =200
+                              LayoutMinHeight: =44
+                              FillPortions: =1
+                              AlignInContainer: =AlignInContainer.Stretch
+            - conAirBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =Parent.Width
+                  Height: =If(Parent.Width < 640, If(varIUMSNavOpen, 1228, 628), Max(628, Parent.Height - 120))
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =628
+                  LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutJustifyContent: =LayoutJustifyContent.Start
+                  LayoutGap: =0
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Fill: =RGBA(247, 249, 252, 1)
+                Children:
+                  - conAirSidebar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Width: =If(Parent.Width < 640, Parent.Width, 220)
+                        Height: =600
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =600
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutJustifyContent: =LayoutJustifyContent.Start
+                        LayoutGap: =4
+                        PaddingTop: =16
+                        PaddingBottom: =16
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Visible: =If(Parent.Width < 640, varIUMSNavOpen, true)
+                        AlignInContainer: =AlignInContainer.Stretch
+                      Children:
+                        - txtAirBrand:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="IUMS"
+                              Text: ="IUMS"
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =20
+                              Color: =RGBA(47, 84, 150, 1)
+                              Width: =1
+                              Height: =44
+                              LayoutMinWidth: =120
+                              LayoutMinHeight: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Wrap: =false
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                        - conAirNavList:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Width: =Parent.Width
+                              Height: =524
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =524
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutJustifyContent: =LayoutJustifyContent.Start
+                              LayoutGap: =4
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                            Children:
+                              - btnAirNavDashboard:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Dashboard"
+                                    Text: ="Dashboard"
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: =If(varIUMSActiveDestination = "Dashboard", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Width: =1
+                                    LayoutMinWidth: =150
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Dashboard"); Navigate(Screen1)
+                              - btnAirNavSubmissions:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Submissions"
+                                    Text: ="Submissions"
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: =If(varIUMSActiveDestination = "Submissions", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Width: =1
+                                    LayoutMinWidth: =150
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Submissions"); Navigate(scrSubmissions)
+                              - btnAirNavBrokers:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Brokers"
+                                    Text: ="Brokers"
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: =If(varIUMSActiveDestination = "Brokers", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Width: =1
+                                    LayoutMinWidth: =150
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Brokers"); Navigate(scrBrokers)
+                              - btnAirNavBrokerages:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Brokerages"
+                                    Text: ="Brokerages"
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: =If(varIUMSActiveDestination = "Brokerages", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Width: =1
+                                    LayoutMinWidth: =150
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Brokerages"); Navigate(scrBrokerages)
+                              - btnAirNavInsuredAccounts:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Insured Accounts"
+                                    Text: ="Insured Accounts"
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: =If(varIUMSActiveDestination = "Insured Accounts", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Width: =1
+                                    LayoutMinWidth: =150
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Insured Accounts"); Navigate(scrInsuredAccounts)
+                              - btnAirNavRiskLocations:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Risk Locations"
+                                    Text: ="Risk Locations"
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: =If(varIUMSActiveDestination = "Risk Locations", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Width: =1
+                                    LayoutMinWidth: =150
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Risk Locations"); Navigate(scrRiskLocations)
+                              - btnAirNavDocuments:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Documents"
+                                    Text: ="Documents"
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: =If(varIUMSActiveDestination = "Documents", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Width: =1
+                                    LayoutMinWidth: =150
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Documents"); Navigate(scrDocuments)
+                              - btnAirNavUnderwritingReviews:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Underwriting Reviews"
+                                    Text: ="Underwriting Reviews"
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: =If(varIUMSActiveDestination = "Underwriting Reviews", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Width: =1
+                                    LayoutMinWidth: =150
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Underwriting Reviews"); Navigate(scrUnderwritingReviews)
+                              - btnAirNavAIRiskAssessments:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="AI Risk Assessments"
+                                    Text: ="AI Risk Assessments"
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: =If(varIUMSActiveDestination = "AI Risk Assessments", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Width: =1
+                                    LayoutMinWidth: =150
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "AI Risk Assessments"); Navigate(scrAIRiskAssessments)
+                              - btnAirNavActivities:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Activities"
+                                    Text: ="Activities"
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: =If(varIUMSActiveDestination = "Activities", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Width: =1
+                                    LayoutMinWidth: =150
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Activities"); Navigate(scrActivities)
+                              - btnAirNavCoverages:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Coverages"
+                                    Text: ="Coverages"
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Size: =14
+                                    Layout: =ButtonLayout.TextOnly
+                                    Appearance: =If(varIUMSActiveDestination = "Coverages", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Width: =1
+                                    LayoutMinWidth: =150
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Coverages"); Navigate(scrCoverages)
+                  - conAirMain:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Height: =628
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =628
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutJustifyContent: =LayoutJustifyContent.Start
+                        PaddingTop: =24
+                        PaddingBottom: =24
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                        Fill: =RGBA(247, 249, 252, 1)
+                        FillPortions: =If(Parent.Width < 640, 0, 1)
+                        AlignInContainer: =AlignInContainer.Stretch
