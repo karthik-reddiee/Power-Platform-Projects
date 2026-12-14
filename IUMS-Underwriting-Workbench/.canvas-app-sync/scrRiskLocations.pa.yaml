@@ -1,0 +1,486 @@
+Screens:
+  scrRiskLocations:
+    Properties:
+      Fill: =RGBA(247, 249, 252, 1)
+    Children:
+      - conRloRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Width: =Parent.Width
+            Height: =Parent.Height
+            LayoutMinWidth: =0
+            LayoutMinHeight: =0
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutOverflowX: =LayoutOverflow.Hide
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            LayoutGap: =0
+            PaddingTop: =0
+            PaddingRight: =0
+            PaddingBottom: =0
+            PaddingLeft: =0
+            Fill: =RGBA(247, 249, 252, 1)
+          Children:
+            - conRloHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =Parent.Width
+                  Height: =112
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =112
+                  LayoutMaxHeight: =112
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutJustifyContent: =LayoutJustifyContent.Start
+                  LayoutGap: =8
+                  PaddingTop: =8
+                  PaddingRight: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =16
+                  Fill: =RGBA(255, 255, 255, 1)
+                Children:
+                  - conRloHeaderPrimary:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Width: =Parent.Width
+                        Height: =44
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =44
+                        LayoutMaxHeight: =44
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Start
+                        LayoutGap: =8
+                        PaddingTop: =0
+                        PaddingRight: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        Fill: =RGBA(255, 255, 255, 1)
+                      Children:
+                        - icoRloMenu:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Open navigation menu"
+                              Icon: ="GlobalNavButton"
+                              IconStyle: =IconStyle.Outline
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              Width: =44
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Center
+                              LayoutMinWidth: =44
+                              LayoutMinHeight: =44
+                              Visible: =Parent.Width < 640
+                              Tooltip: ="Open navigation"
+                              OnSelect: =Set(varIUMSNavOpen, !varIUMSNavOpen)
+                        - txtRloBrand:
+                            Control: ModernText
+                            Properties:
+                              Text: ="IUMS"
+                              AccessibleLabel: ="IUMS"
+                              Color: =RGBA(47, 84, 150, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =14
+                              Width: =160
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Center
+                              LayoutMinWidth: =160
+                              LayoutMinHeight: =44
+                              Visible: =Parent.Width >= 640
+                              Wrap: =false
+                              PaddingTop: =0
+                              PaddingRight: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                        - txtRloPageTitle:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Risk Locations"
+                              AccessibleLabel: ="Risk Locations"
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =20
+                              Height: =44
+                              FillPortions: =1
+                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =120
+                              LayoutMinHeight: =44
+                              Wrap: =false
+                              PaddingTop: =0
+                              PaddingRight: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                        - icoRloNotifications:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Notifications"
+                              Icon: ="Alert"
+                              IconStyle: =IconStyle.Outline
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              Width: =44
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Center
+                              LayoutMinWidth: =44
+                              LayoutMinHeight: =44
+                              Visible: =true
+                              Tooltip: ="Notifications"
+                        - avtRloProfile:
+                            Control: ModernAvatar
+                            Properties:
+                              AccessibleLabel: ="Current user profile"
+                              Name: =User().FullName
+                              Appearance: =AvatarColor.Brand
+                              Shape: =AvatarShape.Circular
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =14
+                              Width: =44
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Center
+                              LayoutMinWidth: =44
+                              LayoutMinHeight: =44
+                              Visible: =true
+                              Tooltip: ="Profile"
+                  - conRloHeaderSecondary:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Width: =Parent.Width
+                        Height: =44
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =44
+                        LayoutMaxHeight: =44
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutGap: =0
+                        PaddingTop: =0
+                        PaddingRight: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        Fill: =RGBA(255, 255, 255, 1)
+                      Children:
+                        - txtRloSearch:
+                            Control: ModernTextInput
+                            Properties:
+                              Default: =""
+                              Placeholder: ="Search"
+                              AccessibleLabel: ="Search risk locations"
+                              Type: =TextInputType.Search
+                              Appearance: =Appearance.Outline
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Size: =14
+                              Color: =RGBA(31, 41, 55, 1)
+                              Width: =If(Parent.Width < 640, Parent.Width, 320)
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =44
+                              TriggerOutput: =TriggerOutput.Keypress
+                              Visible: =true
+            - conRloBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =Parent.Width
+                  Height: =Max(Parent.Height - 112, 596)
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutJustifyContent: =LayoutJustifyContent.Start
+                  LayoutGap: =0
+                  PaddingTop: =0
+                  PaddingRight: =0
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  Fill: =RGBA(247, 249, 252, 1)
+                Children:
+                  - conRloSidebar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Width: =224
+                        Height: =Parent.Height
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        LayoutMinWidth: =224
+                        LayoutMinHeight: =0
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutJustifyContent: =LayoutJustifyContent.Start
+                        LayoutGap: =8
+                        PaddingTop: =16
+                        PaddingRight: =8
+                        PaddingBottom: =16
+                        PaddingLeft: =8
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Visible: =If(Parent.Width < 640, varIUMSNavOpen, true)
+                      Children:
+                        - btnRloNavDashboard:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Dashboard"
+                              AccessibleLabel: ="Navigate to Dashboard"
+                              Appearance: =If(varIUMSActiveDestination="Dashboard", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Layout: =ButtonLayout.TextOnly
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =14
+                              Color: =If(varIUMSActiveDestination="Dashboard", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Width: =Parent.Width
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =96
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Dashboard");
+                                Navigate(Screen1)
+                        - btnRloNavSubmissions:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Submissions"
+                              AccessibleLabel: ="Navigate to Submissions"
+                              Appearance: =If(varIUMSActiveDestination="Submissions", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Layout: =ButtonLayout.TextOnly
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =14
+                              Color: =If(varIUMSActiveDestination="Submissions", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Width: =Parent.Width
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =96
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Submissions");
+                                Navigate(scrSubmissions)
+                        - btnRloNavBrokers:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Brokers"
+                              AccessibleLabel: ="Navigate to Brokers"
+                              Appearance: =If(varIUMSActiveDestination="Brokers", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Layout: =ButtonLayout.TextOnly
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =14
+                              Color: =If(varIUMSActiveDestination="Brokers", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Width: =Parent.Width
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =96
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Brokers");
+                                Navigate(scrBrokers)
+                        - btnRloNavBrokerages:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Brokerages"
+                              AccessibleLabel: ="Navigate to Brokerages"
+                              Appearance: =If(varIUMSActiveDestination="Brokerages", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Layout: =ButtonLayout.TextOnly
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =14
+                              Color: =If(varIUMSActiveDestination="Brokerages", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Width: =Parent.Width
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =96
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Brokerages");
+                                Navigate(scrBrokerages)
+                        - btnRloNavInsuredAccounts:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Insured Accounts"
+                              AccessibleLabel: ="Navigate to Insured Accounts"
+                              Appearance: =If(varIUMSActiveDestination="Insured Accounts", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Layout: =ButtonLayout.TextOnly
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =14
+                              Color: =If(varIUMSActiveDestination="Insured Accounts", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Width: =Parent.Width
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =96
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Insured Accounts");
+                                Navigate(scrInsuredAccounts)
+                        - btnRloNavRiskLocations:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Risk Locations"
+                              AccessibleLabel: ="Navigate to Risk Locations"
+                              Appearance: =If(varIUMSActiveDestination="Risk Locations", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Layout: =ButtonLayout.TextOnly
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =14
+                              Color: =If(varIUMSActiveDestination="Risk Locations", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Width: =Parent.Width
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =96
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Risk Locations");
+                                Navigate(scrRiskLocations)
+                        - btnRloNavDocuments:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Documents"
+                              AccessibleLabel: ="Navigate to Documents"
+                              Appearance: =If(varIUMSActiveDestination="Documents", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Layout: =ButtonLayout.TextOnly
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =14
+                              Color: =If(varIUMSActiveDestination="Documents", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Width: =Parent.Width
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =96
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Documents");
+                                Navigate(scrDocuments)
+                        - btnRloNavUnderwritingReviews:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Underwriting Reviews"
+                              AccessibleLabel: ="Navigate to Underwriting Reviews"
+                              Appearance: =If(varIUMSActiveDestination="Underwriting Reviews", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Layout: =ButtonLayout.TextOnly
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =14
+                              Color: =If(varIUMSActiveDestination="Underwriting Reviews", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Width: =Parent.Width
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =96
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Underwriting Reviews");
+                                Navigate(scrUnderwritingReviews)
+                        - btnRloNavAIRiskAssessments:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="AI Risk Assessments"
+                              AccessibleLabel: ="Navigate to AI Risk Assessments"
+                              Appearance: =If(varIUMSActiveDestination="AI Risk Assessments", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Layout: =ButtonLayout.TextOnly
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =14
+                              Color: =If(varIUMSActiveDestination="AI Risk Assessments", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Width: =Parent.Width
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =96
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "AI Risk Assessments");
+                                Navigate(scrAIRiskAssessments)
+                        - btnRloNavActivities:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Activities"
+                              AccessibleLabel: ="Navigate to Activities"
+                              Appearance: =If(varIUMSActiveDestination="Activities", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Layout: =ButtonLayout.TextOnly
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =14
+                              Color: =If(varIUMSActiveDestination="Activities", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Width: =Parent.Width
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =96
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Activities");
+                                Navigate(scrActivities)
+                        - btnRloNavCoverages:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Coverages"
+                              AccessibleLabel: ="Navigate to Coverages"
+                              Appearance: =If(varIUMSActiveDestination="Coverages", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Layout: =ButtonLayout.TextOnly
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Size: =14
+                              Color: =If(varIUMSActiveDestination="Coverages", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Width: =Parent.Width
+                              Height: =44
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =96
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Coverages");
+                                Navigate(scrCoverages)
+                  - conRloMain:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Height: =Parent.Height
+                        FillPortions: =1
+                        AlignInContainer: =AlignInContainer.Stretch
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutJustifyContent: =LayoutJustifyContent.Start
+                        LayoutGap: =0
+                        PaddingTop: =24
+                        PaddingRight: =24
+                        PaddingBottom: =24
+                        PaddingLeft: =24
+                        Fill: =RGBA(247, 249, 252, 1)

@@ -1,0 +1,1640 @@
+Screens:
+  scrRiskLocations:
+    Properties:
+      Fill: =RGBA(247, 249, 252, 1)
+      OnVisible: |-
+        =Set(varRloLoading, false);
+        Set(varRloError, false);
+        Set(varRloMode, "View");
+        Set(varRloSelectedId, Blank());
+        Set(varRloConfirmDelete, false);
+        Set(varRloReceipt, Blank())
+    Children:
+      - conRloRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(247, 249, 252, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            Width: =Parent.Width
+          Children:
+            - conRloHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =112
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =8
+                  LayoutMaxHeight: =112
+                  LayoutMinHeight: =112
+                  LayoutMinWidth: =0
+                  PaddingBottom: =8
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =8
+                  Width: =Parent.Width
+                Children:
+                  - conRloHeaderPrimary:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =44
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutMaxHeight: =44
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =0
+                        Width: =Parent.Width
+                      Children:
+                        - icoRloMenu:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Open navigation menu"
+                              AlignInContainer: =AlignInContainer.Center
+                              Height: =44
+                              Icon: ="GlobalNavButton"
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              OnSelect: =Set(varIUMSNavOpen, !varIUMSNavOpen)
+                              Tooltip: ="Open navigation"
+                              Visible: =Parent.Width < 640
+                              Width: =44
+                        - txtRloBrand:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="IUMS"
+                              AlignInContainer: =AlignInContainer.Center
+                              Color: =RGBA(47, 84, 150, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =160
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: ="IUMS"
+                              Visible: =Parent.Width >= 640
+                              Width: =160
+                              Wrap: =false
+                        - txtRloPageTitle:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="Risk Locations"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =RGBA(31, 41, 55, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =120
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =20
+                              Text: ="Risk Locations"
+                              Wrap: =false
+                        - icoRloNotifications:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Notifications"
+                              AlignInContainer: =AlignInContainer.Center
+                              Height: =44
+                              Icon: ="Alert"
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              Tooltip: ="Notifications"
+                              Width: =44
+                        - avtRloProfile:
+                            Control: ModernAvatar
+                            Properties:
+                              AccessibleLabel: ="Current user profile"
+                              AlignInContainer: =AlignInContainer.Center
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              Size: =14
+                              Tooltip: ="Profile"
+                              Width: =44
+                  - conRloHeaderSecondary:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =44
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutMaxHeight: =44
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =0
+                        Width: =Parent.Width
+                      Children:
+                        - txtRloSearch:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Search risk locations"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =Appearance.Outline
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              Placeholder: ="Search"
+                              Type: =TextInputType.Search
+                              Width: =If(Parent.Width < 640, Parent.Width, 320)
+            - conRloBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(247, 249, 252, 1)
+                  FillPortions: =0
+                  Height: =Max(Parent.Height - 112, 596)
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  Width: =Parent.Width
+                Children:
+                  - conRloSidebar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =Parent.Height
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =224
+                        PaddingBottom: =16
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        PaddingTop: =16
+                        Visible: =If(Parent.Width < 640, varIUMSNavOpen, true)
+                        Width: =224
+                      Children:
+                        - btnRloNavDashboard:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Navigate to Dashboard"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Dashboard", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Color: =If(varIUMSActiveDestination="Dashboard", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Dashboard");
+                                Navigate(Screen1)
+                              Size: =14
+                              Text: ="Dashboard"
+                              Width: =Parent.Width
+                        - btnRloNavSubmissions:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Navigate to Submissions"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Submissions", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Color: =If(varIUMSActiveDestination="Submissions", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Submissions");
+                                Navigate(scrSubmissions)
+                              Size: =14
+                              Text: ="Submissions"
+                              Width: =Parent.Width
+                        - btnRloNavBrokers:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Navigate to Brokers"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Brokers", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Color: =If(varIUMSActiveDestination="Brokers", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Brokers");
+                                Navigate(scrBrokers)
+                              Size: =14
+                              Text: ="Brokers"
+                              Width: =Parent.Width
+                        - btnRloNavBrokerages:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Navigate to Brokerages"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Brokerages", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Color: =If(varIUMSActiveDestination="Brokerages", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Brokerages");
+                                Navigate(scrBrokerages)
+                              Size: =14
+                              Text: ="Brokerages"
+                              Width: =Parent.Width
+                        - btnRloNavInsuredAccounts:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Navigate to Insured Accounts"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Insured Accounts", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Color: =If(varIUMSActiveDestination="Insured Accounts", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Insured Accounts");
+                                Navigate(scrInsuredAccounts)
+                              Size: =14
+                              Text: ="Insured Accounts"
+                              Width: =Parent.Width
+                        - btnRloNavRiskLocations:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Navigate to Risk Locations"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Risk Locations", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Color: =If(varIUMSActiveDestination="Risk Locations", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Risk Locations");
+                                Navigate(scrRiskLocations)
+                              Size: =14
+                              Text: ="Risk Locations"
+                              Width: =Parent.Width
+                        - btnRloNavDocuments:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Navigate to Documents"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Documents", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Color: =If(varIUMSActiveDestination="Documents", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Documents");
+                                Navigate(scrDocuments)
+                              Size: =14
+                              Text: ="Documents"
+                              Width: =Parent.Width
+                        - btnRloNavUnderwritingReviews:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Navigate to Underwriting Reviews"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Underwriting Reviews", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Color: =If(varIUMSActiveDestination="Underwriting Reviews", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Underwriting Reviews");
+                                Navigate(scrUnderwritingReviews)
+                              Size: =14
+                              Text: ="Underwriting Reviews"
+                              Width: =Parent.Width
+                        - btnRloNavAIRiskAssessments:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Navigate to AI Risk Assessments"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="AI Risk Assessments", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Color: =If(varIUMSActiveDestination="AI Risk Assessments", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "AI Risk Assessments");
+                                Navigate(scrAIRiskAssessments)
+                              Size: =14
+                              Text: ="AI Risk Assessments"
+                              Width: =Parent.Width
+                        - btnRloNavActivities:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Navigate to Activities"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Activities", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Color: =If(varIUMSActiveDestination="Activities", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Activities");
+                                Navigate(scrActivities)
+                              Size: =14
+                              Text: ="Activities"
+                              Width: =Parent.Width
+                        - btnRloNavCoverages:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Navigate to Coverages"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Coverages", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              Color: =If(varIUMSActiveDestination="Coverages", RGBA(255, 255, 255, 1), RGBA(31, 41, 55, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Coverages");
+                                Navigate(scrCoverages)
+                              Size: =14
+                              Text: ="Coverages"
+                              Width: =Parent.Width
+                  - conRloMain:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(247, 249, 252, 1)
+                        Height: =Parent.Height
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =24
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                        PaddingTop: =24
+                      Children:
+                        - conRloToolbar:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              Height: =If(Parent.Width < 640, 152, 64)
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                              LayoutGap: =12
+                              LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                              LayoutMaxHeight: =152
+                              LayoutMinHeight: =If(Parent.Width < 640, 152, 64)
+                              LayoutMinWidth: =0
+                              Width: =Parent.Width
+                            Children:
+                              - txtRloSection:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Selected submission risk locations"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =160
+                                    Size: =16
+                                    Text: ="Risk Locations"
+                                    Wrap: =false
+                              - btnRloRefresh:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Refresh risk locations"
+                                    Appearance: =ButtonAppearance.Secondary
+                                    BasePaletteColor: =RGBA(47, 84, 150, 1)
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    OnSelect: |-
+                                      =Set(varRloLoading, true);
+                                      Set(varRloError, false);
+                                      Set(varRloLoading, false)
+                                    Text: ="Refresh"
+                              - btnRloNew:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Create risk location"
+                                    BasePaletteColor: =RGBA(47, 84, 150, 1)
+                                    DisplayMode: =If(IsBlank(varIUMSSelectedSubmissionId), DisplayMode.Disabled, DisplayMode.Edit)
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =112
+                                    OnSelect: |-
+                                      =Set(varRloMode, "New");
+                                      Set(varRloSelectedId, Blank());
+                                      Set(varRloConfirmDelete, false);
+                                      Set(varRloReceipt, Blank());
+                                      Set(varRloError, false)
+                                    Text: ="New"
+                                    Width: =112
+                        - conRloNoSelection:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =72
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutMaxHeight: =72
+                              LayoutMinHeight: =72
+                              LayoutMinWidth: =0
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              Visible: =IsBlank(varIUMSSelectedSubmissionId)
+                              Width: =Parent.Width
+                            Children:
+                              - txtRloNoSelection:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="No submission selected"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =RGBA(107, 114, 128, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    Size: =14
+                                    Text: ="Select a submission before managing risk locations."
+                                    Wrap: =false
+                        - conRloLoading:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =72
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutMaxHeight: =72
+                              LayoutMinHeight: =72
+                              LayoutMinWidth: =0
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              Visible: =varRloLoading && !IsBlank(varIUMSSelectedSubmissionId)
+                              Width: =Parent.Width
+                            Children:
+                              - txtRloLoading:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Loading risk locations"
+                                    Color: =RGBA(107, 114, 128, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    Size: =14
+                                    Text: ="Loading risk locations..."
+                                    Width: =Parent.Width
+                        - conRloError:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =72
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutMaxHeight: =72
+                              LayoutMinHeight: =72
+                              LayoutMinWidth: =0
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              Visible: =varRloError
+                              Width: =Parent.Width
+                            Children:
+                              - txtRloError:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Risk location error"
+                                    Color: =RGBA(180, 35, 24, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    Size: =14
+                                    Text: ="Unable to load or save risk locations. Refresh and try again."
+                                    Width: =Parent.Width
+                        - galRloLocations:
+                            Control: Gallery
+                            Variant: Vertical
+                            Properties:
+                              AccessibleLabel: ="Risk locations"
+                              BorderColor: =RGBA(214, 219, 226, 1)
+                              BorderThickness: =1
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =360
+                              Items: |-
+                                =Filter(
+                                  'Risk Locations',
+                                  new_Submission.new_submissionsid = varIUMSSelectedSubmissionId
+                                )
+                              LayoutMinHeight: =360
+                              TemplatePadding: =8
+                              TemplateSize: =112
+                              Visible: =!varRloLoading && !varRloError && !IsBlank(varIUMSSelectedSubmissionId)
+                              Width: =Parent.Width
+                            Children:
+                              - conRloRow:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    Height: =104
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =12
+                                    PaddingBottom: =8
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    PaddingTop: =8
+                                    Width: =Parent.Width
+                                  Children:
+                                    - btnRloRowSelect:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="View location"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Appearance: =ButtonAppearance.Subtle
+                                          BasePaletteColor: =RGBA(47, 84, 150, 1)
+                                          FillPortions: =1
+                                          Height: =88
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =88
+                                          LayoutMinWidth: =0
+                                          OnSelect: |-
+                                            =Set(varRloSelectedId, ThisItem.new_risklocationsid);
+                                            Set(varRloMode, "View");
+                                            Set(varRloConfirmDelete, false);
+                                            Set(varRloReceipt, Blank())
+                                          Text: =Coalesce(ThisItem.new_locationname, "Unnamed location") & "  |  " & Coalesce(ThisItem.new_locationreference, "") & "  |  " & Coalesce(Text(ThisItem.new_locationtype),"")
+                                          Width: =Parent.Width
+                                    - btnRloEdit:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Edit risk location"
+                                          Appearance: =ButtonAppearance.Secondary
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =72
+                                          OnSelect: |-
+                                            =Set(varRloSelectedId, ThisItem.new_risklocationsid);
+                                            Set(varRloMode, "Edit");
+                                            Set(varRloConfirmDelete, false);
+                                            Set(varRloReceipt, Blank())
+                                          Text: ="Edit"
+                                          Width: =72
+                                    - btnRloDelete:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Delete risk location"
+                                          Appearance: =ButtonAppearance.Outline
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =72
+                                          OnSelect: |-
+                                            =Set(varRloSelectedId, ThisItem.new_risklocationsid);
+                                            Set(varRloConfirmDelete, true);
+                                            Set(varRloReceipt, Blank())
+                                          Text: ="Delete"
+                                          Width: =72
+                        - txtRloEmpty:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="No risk locations"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =RGBA(107, 114, 128, 1)
+                              Fill: =RGBA(255, 255, 255, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =72
+                              LayoutMinHeight: =72
+                              LayoutMinWidth: =0
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =16
+                              Size: =14
+                              Text: ="No risk locations match this submission."
+                              Visible: =!varRloLoading && !varRloError && !IsBlank(varIUMSSelectedSubmissionId) && CountRows(Filter('Risk Locations', new_Submission.new_submissionsid = varIUMSSelectedSubmissionId)) = 0
+                              Width: =Parent.Width
+                              Wrap: =false
+                        - conRloReceipt:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =72
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutMaxHeight: =72
+                              LayoutMinHeight: =72
+                              LayoutMinWidth: =0
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              Visible: =!IsBlank(varRloReceipt)
+                              Width: =Parent.Width
+                            Children:
+                              - txtRloReceipt:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Risk location result"
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    Size: =14
+                                    Text: =varRloReceipt
+                                    Width: =Parent.Width
+                        - conRloEditor:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =If(Parent.Width < 640, 2200, 1328)
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =8
+                              LayoutMaxHeight: =2200
+                              LayoutMinHeight: =1328
+                              LayoutMinWidth: =0
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =16
+                              Visible: =varRloMode = "New" || varRloMode = "Edit"
+                              Width: =Parent.Width
+                            Children:
+                              - txtRloEditorTitle:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Risk location form"
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    Size: =16
+                                    Text: =If(varRloMode = "New", "New Risk Location", "Edit Risk Location")
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                              - conRloIdentity:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    Height: =If(Parent.Width < 640, 240, 120)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =If(Parent.Width < 640, 240, 120)
+                                    LayoutMinWidth: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - conRloName:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: =120
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =120
+                                          LayoutMinWidth: =200
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblRloName:
+                                              Control: ModernText
+                                              Properties:
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =28
+                                                LayoutMinHeight: =28
+                                                Size: =12
+                                                Text: ="Location name"
+                                                Width: =Parent.Width
+                                          - txtRloName:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="Location name"
+                                                Appearance: =Appearance.Outline
+                                                Default: =Coalesce(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_locationname, "")
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =200
+                                                Placeholder: ="Required"
+                                                Required: =true
+                                                Width: =Parent.Width
+                                    - conRloReference:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: =120
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =120
+                                          LayoutMinWidth: =200
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblRloReference:
+                                              Control: ModernText
+                                              Properties:
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =28
+                                                LayoutMinHeight: =28
+                                                Size: =12
+                                                Text: ="Location reference"
+                                                Width: =Parent.Width
+                                          - txtRloReference:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="Location reference"
+                                                Appearance: =Appearance.Outline
+                                                Default: =Coalesce(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_locationreference, "")
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =200
+                                                Placeholder: ="Required"
+                                                Required: =true
+                                                Width: =Parent.Width
+                              - conRloAddress1:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    Height: =If(Parent.Width < 640, 240, 120)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =If(Parent.Width < 640, 240, 120)
+                                    LayoutMinWidth: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - conRloAddressLine1:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: =120
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =120
+                                          LayoutMinWidth: =200
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblRloAddress1:
+                                              Control: ModernText
+                                              Properties:
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =28
+                                                LayoutMinHeight: =28
+                                                Size: =12
+                                                Text: ="Address line 1"
+                                                Width: =Parent.Width
+                                          - txtRloAddress1:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="Address line 1"
+                                                Appearance: =Appearance.Outline
+                                                Default: =Coalesce(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_addressline1, "")
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =200
+                                                Placeholder: ="Street address"
+                                                Width: =Parent.Width
+                                    - conRloAddressLine2:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: =120
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =120
+                                          LayoutMinWidth: =200
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblRloAddress2:
+                                              Control: ModernText
+                                              Properties:
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =28
+                                                LayoutMinHeight: =28
+                                                Size: =12
+                                                Text: ="Address line 2"
+                                                Width: =Parent.Width
+                                          - txtRloAddress2:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="Address line 2"
+                                                Appearance: =Appearance.Outline
+                                                Default: =Coalesce(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_addressline2, "")
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =200
+                                                Placeholder: ="Suite, unit or floor"
+                                                Width: =Parent.Width
+                              - conRloLocality:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    Height: =If(Parent.Width < 640, 480, 120)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =If(Parent.Width < 640, 480, 120)
+                                    LayoutMinWidth: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - conRloCity:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: =120
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =120
+                                          LayoutMinWidth: =160
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblRloCity:
+                                              Control: ModernText
+                                              Properties:
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =28
+                                                LayoutMinHeight: =28
+                                                Size: =12
+                                                Text: ="City"
+                                                Width: =Parent.Width
+                                          - txtRloCity:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="City"
+                                                Appearance: =Appearance.Outline
+                                                Default: =Coalesce(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_city, "")
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =160
+                                                Width: =Parent.Width
+                                    - conRloState:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: =120
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =120
+                                          LayoutMinWidth: =160
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblRloState:
+                                              Control: ModernText
+                                              Properties:
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =28
+                                                LayoutMinHeight: =28
+                                                Size: =12
+                                                Text: ="State"
+                                                Width: =Parent.Width
+                                          - txtRloState:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="State"
+                                                Appearance: =Appearance.Outline
+                                                Default: =Coalesce(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_state, "")
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =160
+                                                Width: =Parent.Width
+                                    - conRloPostal:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: =120
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =120
+                                          LayoutMinWidth: =160
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblRloPostal:
+                                              Control: ModernText
+                                              Properties:
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =28
+                                                LayoutMinHeight: =28
+                                                Size: =12
+                                                Text: ="Postal code"
+                                                Width: =Parent.Width
+                                          - txtRloPostal:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="Postal code"
+                                                Appearance: =Appearance.Outline
+                                                Default: =Coalesce(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_postalcode, "")
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =160
+                                                Width: =Parent.Width
+                                    - conRloCountry:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: =120
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =120
+                                          LayoutMinWidth: =160
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblRloCountry:
+                                              Control: ModernText
+                                              Properties:
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =28
+                                                LayoutMinHeight: =28
+                                                Size: =12
+                                                Text: ="Country"
+                                                Width: =Parent.Width
+                                          - txtRloCountry:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="Country"
+                                                Appearance: =Appearance.Outline
+                                                Default: =Coalesce(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_country, "")
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =160
+                                                Width: =Parent.Width
+                              - conRloCoordinates:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    Height: =If(Parent.Width < 640, 240, 120)
+                                    LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =If(Parent.Width < 640, 240, 120)
+                                    LayoutMinWidth: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - conRloLatitude:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: =120
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =120
+                                          LayoutMinWidth: =200
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblRloLatitude:
+                                              Control: ModernText
+                                              Properties:
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =28
+                                                LayoutMinHeight: =28
+                                                Size: =12
+                                                Text: ="Latitude"
+                                                Width: =Parent.Width
+                                          - txtRloLatitude:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="Latitude"
+                                                Appearance: =Appearance.Outline
+                                                Default: =Text(Coalesce(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_latitude, 0), "0.######")
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =200
+                                                Width: =Parent.Width
+                                    - conRloLongitude:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: =120
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =120
+                                          LayoutMinWidth: =200
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblRloLongitude:
+                                              Control: ModernText
+                                              Properties:
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =28
+                                                LayoutMinHeight: =28
+                                                Size: =12
+                                                Text: ="Longitude"
+                                                Width: =Parent.Width
+                                          - txtRloLongitude:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="Longitude"
+                                                Appearance: =Appearance.Outline
+                                                Default: =Text(Coalesce(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_longitude, 0), "0.######")
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =200
+                                                Width: =Parent.Width
+                              - conRloClassification:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    Height: =If(Parent.Width < 640, 240, 120)
+                                    LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =If(Parent.Width < 640, 240, 120)
+                                    LayoutMinWidth: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - conRloLocationType:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: =120
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =120
+                                          LayoutMinWidth: =200
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblRloLocationType:
+                                              Control: ModernText
+                                              Properties:
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =28
+                                                LayoutMinHeight: =28
+                                                Size: =12
+                                                Text: ="Location type"
+                                                Width: =Parent.Width
+                                          - txtRloLocationType:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="Location type"
+                                                Appearance: =Appearance.Outline
+                                                Default: =Coalesce(Text(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_locationtype),"")
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =200
+                                                Required: =true
+                                                Width: =Parent.Width
+                                    - conRloConstruction:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: =120
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =120
+                                          LayoutMinWidth: =200
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblRloConstruction:
+                                              Control: ModernText
+                                              Properties:
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =28
+                                                LayoutMinHeight: =28
+                                                Size: =12
+                                                Text: ="Building construction"
+                                                Width: =Parent.Width
+                                          - txtRloConstruction:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="Building construction"
+                                                Appearance: =Appearance.Outline
+                                                Default: =Coalesce(Text(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_buildingconstructiontype),"")
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =200
+                                                Width: =Parent.Width
+                              - conRloRisk:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    Height: =If(Parent.Width < 640, 360, 120)
+                                    LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =If(Parent.Width < 640, 360, 120)
+                                    LayoutMinWidth: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - conRloRiskRating:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: =120
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =120
+                                          LayoutMinWidth: =200
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblRloRiskRating:
+                                              Control: ModernText
+                                              Properties:
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =28
+                                                LayoutMinHeight: =28
+                                                Size: =12
+                                                Text: ="Risk rating"
+                                                Width: =Parent.Width
+                                          - txtRloRiskRating:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="Risk rating"
+                                                Appearance: =Appearance.Outline
+                                                Default: =Coalesce(Text(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_locationriskrating),"")
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =200
+                                                Width: =Parent.Width
+                                    - conRloEarthquake:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: =120
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =120
+                                          LayoutMinWidth: =200
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblRloEarthquake:
+                                              Control: ModernText
+                                              Properties:
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =28
+                                                LayoutMinHeight: =28
+                                                Size: =12
+                                                Text: ="Earthquake exposure"
+                                                Width: =Parent.Width
+                                          - txtRloEarthquake:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="Earthquake exposure"
+                                                Appearance: =Appearance.Outline
+                                                Default: =Coalesce(Text(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_earthquakeexposure),"")
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =200
+                                                Width: =Parent.Width
+                                    - conRloFlood:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: =120
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =120
+                                          LayoutMinWidth: =200
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblRloFlood:
+                                              Control: ModernText
+                                              Properties:
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =28
+                                                LayoutMinHeight: =28
+                                                Size: =12
+                                                Text: ="Flood exposure"
+                                                Width: =Parent.Width
+                                          - txtRloFlood:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="Flood exposure"
+                                                Appearance: =Appearance.Outline
+                                                Default: =Coalesce(Text(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_floodexposure),"")
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =200
+                                                Width: =Parent.Width
+                              - conRloProtection:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    Height: =If(Parent.Width < 640, 360, 120)
+                                    LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                                    LayoutGap: =12
+                                    LayoutMinHeight: =If(Parent.Width < 640, 360, 120)
+                                    LayoutMinWidth: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - conRloFire:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: =120
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =120
+                                          LayoutMinWidth: =200
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblRloFire:
+                                              Control: ModernText
+                                              Properties:
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =28
+                                                LayoutMinHeight: =28
+                                                Size: =12
+                                                Text: ="Fire protection"
+                                                Width: =Parent.Width
+                                          - txtRloFire:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="Fire protection"
+                                                Appearance: =Appearance.Outline
+                                                Default: =Coalesce(Text(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_fireprotectionavailable),"")
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =200
+                                                Width: =Parent.Width
+                                    - conRloSprinkler:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: =120
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =120
+                                          LayoutMinWidth: =200
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblRloSprinkler:
+                                              Control: ModernText
+                                              Properties:
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =28
+                                                LayoutMinHeight: =28
+                                                Size: =12
+                                                Text: ="Sprinkler"
+                                                Width: =Parent.Width
+                                          - txtRloSprinkler:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="Sprinkler"
+                                                Appearance: =Appearance.Outline
+                                                Default: =Coalesce(Text(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_sprinklersystemavailable),"")
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =200
+                                                Width: =Parent.Width
+                                    - conRloSecurity:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Height: =120
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =4
+                                          LayoutMinHeight: =120
+                                          LayoutMinWidth: =200
+                                          Width: =Parent.Width
+                                        Children:
+                                          - lblRloSecurity:
+                                              Control: ModernText
+                                              Properties:
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =28
+                                                LayoutMinHeight: =28
+                                                Size: =12
+                                                Text: ="Security"
+                                                Width: =Parent.Width
+                                          - txtRloSecurity:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="Security"
+                                                Appearance: =Appearance.Outline
+                                                Default: =Coalesce(Text(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_securitysystemavailable),"")
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =200
+                                                Width: =Parent.Width
+                              - conRloDescription:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    Height: =120
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =4
+                                    LayoutMinHeight: =120
+                                    LayoutMinWidth: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - lblRloDescription:
+                                        Control: ModernText
+                                        Properties:
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =28
+                                          LayoutMinHeight: =28
+                                          Size: =12
+                                          Text: ="Description"
+                                          Width: =Parent.Width
+                                    - txtRloDescription:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Location description"
+                                          Appearance: =Appearance.Outline
+                                          Default: =Coalesce(LookUp('Risk Locations', new_risklocationsid = varRloSelectedId).new_locationdescription, "")
+                                          Height: =72
+                                          LayoutMinHeight: =72
+                                          LayoutMinWidth: =0
+                                          Type: =TextInputType.Multiline
+                                          Width: =Parent.Width
+                              - conRloFormActions:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    Height: =44
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =12
+                                    LayoutJustifyContent: =LayoutJustifyContent.End
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - btnRloCancel:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Cancel risk location form"
+                                          Appearance: =ButtonAppearance.Secondary
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          OnSelect: |-
+                                            =Set(varRloMode, "View");
+                                            Set(varRloConfirmDelete, false);
+                                            Set(varRloReceipt, Blank())
+                                          Text: ="Cancel"
+                                    - btnRloSave:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Save risk location"
+                                          BasePaletteColor: =RGBA(47, 84, 150, 1)
+                                          DisplayMode: =If(IsBlank(txtRloName.Text) || IsBlank(txtRloReference.Text) || IsBlank(txtRloLocationType.Text), DisplayMode.Disabled, DisplayMode.Edit)
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          OnSelect: |-
+                                            =If(
+                                              IsBlank(txtRloName.Text) || IsBlank(txtRloReference.Text) || IsBlank(txtRloLocationType.Text),
+                                              Set(varRloError, true),
+                                              If(
+                                                varRloMode = "New",
+                                                Patch('Risk Locations', Defaults('Risk Locations'), {
+                                                  new_locationname: txtRloName.Text,
+                                                  new_locationreference: txtRloReference.Text,
+                                                  new_locationdescription: txtRloDescription.Text,
+                                                  new_addressline1: txtRloAddress1.Text,
+                                                  new_addressline2: txtRloAddress2.Text,
+                                                  new_city: txtRloCity.Text,
+                                                  new_state: txtRloState.Text,
+                                                  new_postalcode: txtRloPostal.Text,
+                                                  new_country: txtRloCountry.Text,
+                                                  new_latitude: If(IsBlank(txtRloLatitude.Text), Blank(), Value(txtRloLatitude.Text)),
+                                                  new_longitude: If(IsBlank(txtRloLongitude.Text), Blank(), Value(txtRloLongitude.Text)),
+                                                  new_Submission: LookUp(Submissions, new_submissionsid = varIUMSSelectedSubmissionId)
+                                                });
+                                                If(IsEmpty(Errors('Risk Locations')),
+                                                  Set(varRloReceipt, "Risk location created"); Set(varRloMode, "View"); Set(varRloSelectedId, Blank()),
+                                                  Set(varRloError, true)),
+                                                Patch('Risk Locations', LookUp('Risk Locations', new_risklocationsid = varRloSelectedId), {
+                                                  new_locationname: txtRloName.Text,
+                                                  new_locationreference: txtRloReference.Text,
+                                                  new_locationdescription: txtRloDescription.Text,
+                                                  new_addressline1: txtRloAddress1.Text,
+                                                  new_addressline2: txtRloAddress2.Text,
+                                                  new_city: txtRloCity.Text,
+                                                  new_state: txtRloState.Text,
+                                                  new_postalcode: txtRloPostal.Text,
+                                                  new_country: txtRloCountry.Text,
+                                                  new_latitude: If(IsBlank(txtRloLatitude.Text), Blank(), Value(txtRloLatitude.Text)),
+                                                  new_longitude: If(IsBlank(txtRloLongitude.Text), Blank(), Value(txtRloLongitude.Text))
+                                                });
+                                                If(IsEmpty(Errors('Risk Locations')),
+                                                  Set(varRloReceipt, "Risk location updated"); Set(varRloMode, "View"),
+                                                  Set(varRloError, true))
+                                              )
+                                            )
+                                          Text: ="Save"
+                        - conRloDetail:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =360
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =8
+                              LayoutMaxHeight: =360
+                              LayoutMinHeight: =360
+                              LayoutMinWidth: =0
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =16
+                              Visible: =varRloMode = "View" && !IsBlank(varRloSelectedId)
+                              Width: =Parent.Width
+                            Children:
+                              - txtRloDetail:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Selected risk location details"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    Height: =240
+                                    LayoutMinHeight: =240
+                                    LayoutMinWidth: =0
+                                    Size: =14
+                                    Text: |-
+                                      =With(
+                                        {r: LookUp('Risk Locations', new_risklocationsid = varRloSelectedId)},
+                                        Coalesce(r.new_locationname, "Unnamed location") & Char(10) &
+                                        "Reference: " & Coalesce(r.new_locationreference, "") & Char(10) &
+                                        "Type: " & Coalesce(Text(r.new_locationtype),"") & "  |  Construction: " & Coalesce(Text(r.new_buildingconstructiontype),"") & Char(10) &
+                                        "Risk: " & Coalesce(Text(r.new_locationriskrating),"") & "  |  Earthquake: " & Coalesce(Text(r.new_earthquakeexposure),"") & "  |  Flood: " & Coalesce(Text(r.new_floodexposure),"") & Char(10) &
+                                        "Address: " & Coalesce(r.new_addressline1, "") & " " & Coalesce(r.new_addressline2, "") & Char(10) &
+                                        Coalesce(r.new_city, "") & ", " & Coalesce(r.new_state, "") & " " & Coalesce(r.new_postalcode, "") & " " & Coalesce(r.new_country, "") & Char(10) &
+                                        "Coordinates: " & Text(Coalesce(r.new_latitude, 0), "0.######") & ", " & Text(Coalesce(r.new_longitude, 0), "0.######") & Char(10) &
+                                        "Fire protection: " & Coalesce(Text(r.new_fireprotectionavailable),"") & "  |  Sprinkler: " & Coalesce(Text(r.new_sprinklersystemavailable),"") & "  |  Security: " & Coalesce(Text(r.new_securitysystemavailable),"")
+                                      )
+                                    Width: =Parent.Width
+                              - conRloDetailActions:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    Height: =44
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =12
+                                    LayoutJustifyContent: =LayoutJustifyContent.End
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - btnRloDetailEdit:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Edit selected risk location"
+                                          Appearance: =ButtonAppearance.Secondary
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          OnSelect: |-
+                                            =Set(varRloMode, "Edit");
+                                            Set(varRloConfirmDelete, false);
+                                            Set(varRloReceipt, Blank())
+                                          Text: ="Edit"
+                                    - btnRloDetailDelete:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Delete selected risk location"
+                                          Appearance: =ButtonAppearance.Outline
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          OnSelect: |-
+                                            =Set(varRloConfirmDelete, true);
+                                            Set(varRloReceipt, Blank())
+                                          Text: ="Delete"
+                        - conRloConfirmDelete:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =If(Parent.Width < 640, 220, 112)
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                              LayoutGap: =12
+                              LayoutMaxHeight: =220
+                              LayoutMinHeight: =If(Parent.Width < 640, 220, 112)
+                              LayoutMinWidth: =0
+                              PaddingBottom: =12
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =12
+                              Visible: =varRloConfirmDelete && !IsBlank(varRloSelectedId)
+                              Width: =Parent.Width
+                            Children:
+                              - txtRloConfirmDelete:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Confirm risk location deletion"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =RGBA(180, 35, 24, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =160
+                                    Size: =14
+                                    Text: ="Delete this risk location? This cannot be undone."
+                                    Width: =Parent.Width
+                              - btnRloDeleteCancel:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Cancel delete"
+                                    Appearance: =ButtonAppearance.Secondary
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    OnSelect: |-
+                                      =Set(varRloConfirmDelete, false);
+                                      Set(varRloReceipt, Blank())
+                                    Text: ="Cancel"
+                              - btnRloDeleteConfirm:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Confirm delete risk location"
+                                    BasePaletteColor: =RGBA(180, 35, 24, 1)
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    OnSelect: |-
+                                      =Remove(
+                                        'Risk Locations',
+                                        LookUp('Risk Locations', new_risklocationsid = varRloSelectedId)
+                                      );
+                                      If(IsEmpty(Errors('Risk Locations')),
+                                        Set(varRloConfirmDelete, false);
+                                        Set(varRloSelectedId, Blank());
+                                        Set(varRloMode, "View");
+                                        Set(varRloReceipt, "Risk location deleted"),
+                                        Set(varRloError, true);
+                                        Set(varRloConfirmDelete, false))
+                                    Text: ="Delete"

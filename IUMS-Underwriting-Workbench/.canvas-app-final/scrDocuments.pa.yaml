@@ -1,0 +1,1338 @@
+Screens:
+  scrDocuments:
+    Properties:
+      Fill: =RGBA(247, 249, 252, 1)
+      OnVisible: |-
+        =Set(varIUMSActiveDestination, "Documents");
+        Set(varIUMSNavOpen, false);
+        Set(varDocSelectedId, Blank());
+        Set(varDocFormMode, "View");
+        Set(varDocLoading, true);
+        Set(varDocError, false);
+        Set(varDocReceipt, Blank());
+        Refresh('Submission Documents');
+        Set(varDocError, CountRows(Errors('Submission Documents')) > 0);
+        Set(varDocLoading, false)
+    Children:
+      - conDocRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(247, 249, 252, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            Width: =Parent.Width
+          Children:
+            - conDocHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =116
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =116
+                  LayoutMinWidth: =0
+                  PaddingBottom: =8
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =8
+                  Width: =Parent.Width
+                Children:
+                  - conDocHeaderTop:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =44
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =0
+                        Width: =Parent.Width
+                      Children:
+                        - icoDocMenu:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Open or close navigation"
+                              Height: =44
+                              Icon: ="GlobalNavButton"
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              OnSelect: =Set(varIUMSNavOpen, !varIUMSNavOpen)
+                              Tooltip: ="Navigation"
+                              Visible: =If(Parent.Width < 640, true, false)
+                              Width: =44
+                        - txtDocPageTitle:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="Documents page"
+                              Color: =RGBA(31, 41, 55, 1)
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =120
+                              Size: =20
+                              Text: ="Documents"
+                              Width: =220
+                              Wrap: =false
+                        - icoDocNotifications:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Notifications"
+                              Height: =44
+                              Icon: ="Ringer"
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              Tooltip: ="Notifications"
+                              Width: =44
+                        - avtDocProfile:
+                            Control: ModernAvatar
+                            Properties:
+                              AccessibleLabel: ="User profile"
+                              Badge: =PresenceBadge.None
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              Tooltip: ="Profile"
+                              Width: =44
+                  - conDocHeaderSearch:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =44
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =0
+                        Width: =Parent.Width
+                      Children:
+                        - txtDocSearch:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Search Documents"
+                              Appearance: =Appearance.Outline
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              Placeholder: ="Search"
+                              Type: =TextInputType.Search
+                              Width: =If(Parent.Width < 352, Parent.Width, 320)
+            - conDocBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(247, 249, 252, 1)
+                  FillPortions: =0
+                  Height: =If(Parent.Width < 640, If(varIUMSNavOpen, 2400, 1844), Max(Parent.Height - 116, 1800))
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                  LayoutMinHeight: =1800
+                  LayoutMinWidth: =0
+                  Width: =Parent.Width
+                Children:
+                  - conDocSidebar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =If(Parent.Width < 640, If(varIUMSNavOpen, 592, 44), Parent.Height)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =0
+                        PaddingBottom: =8
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        PaddingTop: =8
+                        Width: =If(Parent.Width < 640, Parent.Width, 220)
+                      Children:
+                        - txtDocBrand:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="IUMS"
+                              Color: =RGBA(47, 84, 150, 1)
+                              Fill: =RGBA(255, 255, 255, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =120
+                              Size: =20
+                              Text: ="IUMS"
+                              Wrap: =false
+                        - conDocNav:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =524
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              LayoutMinHeight: =524
+                              LayoutMinWidth: =0
+                              Visible: =If(icoDocMenu.Visible, varIUMSNavOpen, true)
+                              Width: =Parent.Width
+                            Children:
+                              - btnDocNavDashboard:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Dashboard"
+                                    Appearance: =If(varIUMSActiveDestination = "Dashboard", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Dashboard");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(Screen1, ScreenTransition.Fade)
+                                    Size: =14
+                                    Text: ="Dashboard"
+                                    Width: =Parent.Width
+                              - btnDocNavSubmissions:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Submissions"
+                                    Appearance: =If(varIUMSActiveDestination = "Submissions", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Submissions");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrSubmissions, ScreenTransition.Fade)
+                                    Size: =14
+                                    Text: ="Submissions"
+                                    Width: =Parent.Width
+                              - btnDocNavBrokers:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Brokers"
+                                    Appearance: =If(varIUMSActiveDestination = "Brokers", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Brokers");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrBrokers, ScreenTransition.Fade)
+                                    Size: =14
+                                    Text: ="Brokers"
+                                    Width: =Parent.Width
+                              - btnDocNavBrokerages:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Brokerages"
+                                    Appearance: =If(varIUMSActiveDestination = "Brokerages", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Brokerages");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrBrokerages, ScreenTransition.Fade)
+                                    Size: =14
+                                    Text: ="Brokerages"
+                                    Width: =Parent.Width
+                              - btnDocNavInsuredAccounts:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Insured Accounts"
+                                    Appearance: =If(varIUMSActiveDestination = "Insured Accounts", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Insured Accounts");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrInsuredAccounts, ScreenTransition.Fade)
+                                    Size: =14
+                                    Text: ="Insured Accounts"
+                                    Width: =Parent.Width
+                              - btnDocNavRiskLocations:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Risk Locations"
+                                    Appearance: =If(varIUMSActiveDestination = "Risk Locations", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Risk Locations");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrRiskLocations, ScreenTransition.Fade)
+                                    Size: =14
+                                    Text: ="Risk Locations"
+                                    Width: =Parent.Width
+                              - btnDocNavDocuments:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Documents"
+                                    Appearance: =If(varIUMSActiveDestination = "Documents", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Documents");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrDocuments, ScreenTransition.Fade)
+                                    Size: =14
+                                    Text: ="Documents"
+                                    Width: =Parent.Width
+                              - btnDocNavUnderwritingReviews:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Underwriting Reviews"
+                                    Appearance: =If(varIUMSActiveDestination = "Underwriting Reviews", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Underwriting Reviews");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrUnderwritingReviews, ScreenTransition.Fade)
+                                    Size: =14
+                                    Text: ="Underwriting Reviews"
+                                    Width: =Parent.Width
+                              - btnDocNavAIRiskAssessments:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="AI Risk Assessments"
+                                    Appearance: =If(varIUMSActiveDestination = "AI Risk Assessments", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "AI Risk Assessments");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrAIRiskAssessments, ScreenTransition.Fade)
+                                    Size: =14
+                                    Text: ="AI Risk Assessments"
+                                    Width: =Parent.Width
+                              - btnDocNavActivities:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Activities"
+                                    Appearance: =If(varIUMSActiveDestination = "Activities", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Activities");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrActivities, ScreenTransition.Fade)
+                                    Size: =14
+                                    Text: ="Activities"
+                                    Width: =Parent.Width
+                              - btnDocNavCoverages:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Coverages"
+                                    Appearance: =If(varIUMSActiveDestination = "Coverages", ButtonAppearance.Secondary, ButtonAppearance.Subtle)
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Set(varIUMSActiveDestination, "Coverages");
+                                      Set(varIUMSNavOpen, false);
+                                      Navigate(scrCoverages, ScreenTransition.Fade)
+                                    Size: =14
+                                    Text: ="Coverages"
+                                    Width: =Parent.Width
+                  - conDocMain:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(247, 249, 252, 1)
+                        FillPortions: =0
+                        Height: =If(Parent.Width < 640, 1800, Max(Parent.Height, 1800))
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutMinHeight: =1800
+                        LayoutMinWidth: =0
+                        PaddingBottom: =24
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                        PaddingTop: =24
+                        Width: =If(Parent.Width < 640, Parent.Width, Max(Parent.Width - 220, 0))
+                      Children:
+                        - conDocTitleRow:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(247, 249, 252, 1)
+                              FillPortions: =0
+                              Height: =44
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =8
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              Width: =Parent.Width
+                            Children:
+                              - btnDocBack:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Back to submission details"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Secondary
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    OnSelect: |-
+                                      =Set(varDocSelectedId, Blank());
+                                      Set(varDocFormMode, "View");
+                                      Set(varDocReceipt, Blank());
+                                      Navigate(scrSubmissionDetails, ScreenTransition.Fade)
+                                    Text: ="Back"
+                              - txtDocTitle:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Submission documents"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    FillPortions: =1
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =120
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =16
+                                    Text: ="Submission Documents"
+                                    Wrap: =false
+                              - btnDocNew:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Create document metadata"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    DisplayMode: =If(IsBlank(varIUMSSelectedSubmissionId), DisplayMode.Disabled, DisplayMode.Edit)
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =120
+                                    OnSelect: |-
+                                      =Set(varDocSelectedId, Blank());
+                                      Set(varDocFormMode, "New");
+                                      Set(varDocReceipt, Blank())
+                                    Text: ="New Document"
+                                    Width: =120
+                        - conDocNoSelection:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =96
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutMinHeight: =96
+                              LayoutMinWidth: =0
+                              Visible: =IsBlank(varIUMSSelectedSubmissionId)
+                              Width: =Parent.Width
+                            Children:
+                              - txtDocNoSelection:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="No submission selected"
+                                    FillPortions: =1
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: ="Select a submission before viewing documents."
+                        - conDocLoading:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =52
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutMinHeight: =52
+                              LayoutMinWidth: =0
+                              Visible: =varDocLoading
+                              Width: =Parent.Width
+                            Children:
+                              - txtDocLoading:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Loading documents"
+                                    FillPortions: =1
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: ="Loading documents..."
+                                    Wrap: =false
+                        - conDocError:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 245, 245, 1)
+                              FillPortions: =0
+                              Height: =52
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutMinHeight: =52
+                              LayoutMinWidth: =0
+                              Visible: =varDocError && !varDocLoading
+                              Width: =Parent.Width
+                            Children:
+                              - txtDocError:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Document loading error"
+                                    Color: =RGBA(180, 35, 24, 1)
+                                    FillPortions: =1
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: ="Documents could not be loaded. Refresh to try again."
+                                    Wrap: =false
+                        - btnDocRefresh:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Refresh documents"
+                              AlignInContainer: =AlignInContainer.End
+                              Appearance: =ButtonAppearance.Secondary
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =120
+                              OnSelect: |-
+                                =Set(varDocLoading, true);
+                                Set(varDocError, false);
+                                Set(varDocReceipt, Blank());
+                                Refresh('Submission Documents');
+                                Set(varDocError, CountRows(Errors('Submission Documents')) > 0);
+                                Set(varDocLoading, false)
+                              Text: ="Refresh"
+                              Width: =120
+                        - txtDocContentSearch:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Search document name or reference"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =Appearance.Outline
+                              Height: =44
+                              LayoutMinHeight: =44
+                              Placeholder: ="Search document name or reference"
+                              Type: =TextInputType.Search
+                              Width: =Parent.Width
+                        - galDocDocuments:
+                            Control: Gallery
+                            Variant: Vertical
+                            Properties:
+                              AccessibleLabel: ="Submission documents"
+                              BorderColor: =RGBA(229, 231, 235, 1)
+                              BorderThickness: =1
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =440
+                              Items: =SortByColumns(Filter('Submission Documents', new_Submission.new_submissionsid = varIUMSSelectedSubmissionId && (IsBlank(txtDocContentSearch.Text) || txtDocContentSearch.Text in new_documentname || txtDocContentSearch.Text in new_documentreference)), "new_documentname", SortOrder.Ascending)
+                              LayoutMinHeight: =440
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varDocSelectedId, ThisItem.new_submissiondocumentsid);
+                                Set(varDocFormMode, "View");
+                                Set(varDocReceipt, Blank())
+                              TabIndex: =0
+                              TemplatePadding: =8
+                              TemplateSize: =If(Parent.Width < 800, 268, 112)
+                              Visible: =!varDocLoading && !varDocError && !IsBlank(varIUMSSelectedSubmissionId)
+                              Width: =Parent.Width
+                            Children:
+                              - conDocRow:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    Height: =If(Parent.Width < 800, 268, 112)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =If(Parent.Width < 800, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                                    LayoutGap: =8
+                                    PaddingBottom: =8
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    PaddingTop: =8
+                                    Width: =Parent.TemplateWidth
+                                  Children:
+                                    - txtDocRowIdentity:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Document name and reference"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          FillPortions: =1
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =160
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =Coalesce(ThisItem.new_documentname, "(Unnamed)") & " • " & Coalesce(ThisItem.new_documentreference, "No reference")
+                                          Wrap: =false
+                                    - txtDocRowType:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Document type"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =160
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Text: |-
+                                            ="Type: " & Coalesce(Text(ThisItem.new_documenttype), "Not set")
+                                          Wrap: =false
+                                    - txtDocRowStatus:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Document status"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =160
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Text: |-
+                                            ="Status: " & Coalesce(Text(ThisItem.new_documentstatus), "Not set")
+                                          Wrap: =false
+                                    - txtDocRowMandatory:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Mandatory"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Height: =44
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =120
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Text: |-
+                                            ="Mandatory: " & Coalesce(Text(ThisItem.new_ismandatory), "Not set")
+                                          Wrap: =false
+                                    - btnDocEdit:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Edit document"
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Appearance: =ButtonAppearance.Secondary
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          OnSelect: |-
+                                            =Set(varDocSelectedId, ThisItem.new_submissiondocumentsid);
+                                            Set(varDocFormMode, "Edit");
+                                            Set(varDocReceipt, Blank())
+                                          Text: ="Edit"
+                        - txtDocEmpty:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="No documents"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Fill: =RGBA(255, 255, 255, 1)
+                              Height: =96
+                              LayoutMinHeight: =96
+                              LayoutMinWidth: =0
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =16
+                              Text: ="No documents match this submission."
+                              Visible: =!varDocLoading && !varDocError && !IsBlank(varIUMSSelectedSubmissionId) && CountRows(Filter('Submission Documents', new_Submission.new_submissionsid = varIUMSSelectedSubmissionId)) = 0
+                        - conDocDetail:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =440
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =8
+                              LayoutMinHeight: =440
+                              LayoutMinWidth: =0
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =16
+                              Visible: =varDocFormMode = "View" && !IsBlank(varDocSelectedId)
+                              Width: =Parent.Width
+                            Children:
+                              - txtDocDetailTitle:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Selected document details"
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =16
+                                    Text: =Coalesce(LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_documentname, "Document")
+                                    Wrap: =false
+                              - txtDocDetailMetadata:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Document metadata"
+                                    Height: =96
+                                    LayoutMinHeight: =96
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: |-
+                                      ="Reference: " & Coalesce(LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_documentreference, "—") & Char(10) &
+                                      "Type: " & Coalesce(Text(LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_documenttype), "Not set") & Char(10) &
+                                      "Status: " & Coalesce(Text(LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_documentstatus), "Not set") & Char(10) &
+                                      "Mandatory: " & Coalesce(Text(LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_ismandatory), "Not set")
+                              - txtDocDetailReview:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Document review"
+                                    Height: =96
+                                    LayoutMinHeight: =96
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: |-
+                                      ="Comments: " & Coalesce(LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_reviewcomments, "—") & Char(10) &
+                                      "Review date: " & If(IsBlank(LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_reviewdate), "—", Text(LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_reviewdate, DateTimeFormat.ShortDate)) & Char(10) &
+                                      "Reviewed by: " & Coalesce(LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_ReviewedBy.new_underwritername, "—")
+                              - btnDocDownload:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Download existing document file"
+                                    Appearance: =ButtonAppearance.Secondary
+                                    DisplayMode: =If(IsBlank(LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_documentfile), DisplayMode.Disabled, DisplayMode.Edit)
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =160
+                                    OnSelect: |-
+                                      =If(
+                                        !IsBlank(LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_documentfile),
+                                        Launch(Text(LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_documentfile.Value))
+                                      )
+                                    Text: ="Download Existing File"
+                                    Width: =180
+                              - txtDocUploadLimitation:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Native upload limitation"
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: |-
+                                      ="Native upload is not enabled: this source is exposed as a file record with no verified write mapping."
+                              - conDocDetailActions:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =0
+                                    Height: =44
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - btnDocEditDetail:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Edit selected document"
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =120
+                                          OnSelect: =Set(varDocFormMode, "Edit")
+                                          Text: ="Edit Metadata"
+                                          Width: =120
+                                    - btnDocReview:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Review selected document"
+                                          Appearance: =ButtonAppearance.Secondary
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =120
+                                          OnSelect: =Set(varDocFormMode, "Review")
+                                          Text: ="Review"
+                                          Width: =120
+                        - conDocForm:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =820
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =8
+                              LayoutMinHeight: =820
+                              LayoutMinWidth: =0
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =16
+                              Visible: =varDocFormMode = "New" || varDocFormMode = "Edit"
+                              Width: =Parent.Width
+                            Children:
+                              - txtDocNameLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Document name label"
+                                    Height: =20
+                                    LayoutMinHeight: =20
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: ="Document Name"
+                                    Wrap: =false
+                              - txtDocName:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: ="Document name"
+                                    Appearance: =Appearance.Outline
+                                    Default: =If(varDocFormMode="Edit", LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_documentname, "")
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Required: =true
+                                    ValidationState: =If(IsBlank(Self.Text), ValidationState.Error, ValidationState.None)
+                                    Width: =Parent.Width
+                              - txtDocReferenceLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Document reference label"
+                                    Height: =20
+                                    LayoutMinHeight: =20
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: ="Document Reference"
+                                    Wrap: =false
+                              - txtDocReference:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: ="Document reference"
+                                    Appearance: =Appearance.Outline
+                                    Default: =If(varDocFormMode="Edit", LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_documentreference, "")
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Width: =Parent.Width
+                              - txtDocDescriptionLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Document description label"
+                                    Height: =20
+                                    LayoutMinHeight: =20
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: ="Description"
+                                    Wrap: =false
+                              - txtDocDescription:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: ="Document description"
+                                    Appearance: =Appearance.Outline
+                                    Default: =If(varDocFormMode="Edit", LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_documentdescription, "")
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Type: =TextInputType.Multiline
+                                    Width: =Parent.Width
+                              - cmbDocTypeLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Document type label"
+                                    Height: =20
+                                    LayoutMinHeight: =20
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: ="Document Type"
+                                    Wrap: =false
+                              - cmbDocType:
+                                  Control: ModernCombobox
+                                  Properties:
+                                    AccessibleLabel: ="Document type"
+                                    Appearance: =Appearance.Outline
+                                    Height: =44
+                                    IsSearchable: =false
+                                    ItemDisplayText: =ThisItem.Value
+                                    Items: =Choices('Submission Documents'.new_documenttype)
+                                    LayoutMinHeight: =44
+                                    SelectMultiple: =false
+                                    Width: =Parent.Width
+                              - cmbDocStatusLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Document status label"
+                                    Height: =20
+                                    LayoutMinHeight: =20
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: ="Document Status"
+                                    Wrap: =false
+                              - cmbDocStatus:
+                                  Control: ModernCombobox
+                                  Properties:
+                                    AccessibleLabel: ="Document status"
+                                    Appearance: =Appearance.Outline
+                                    Height: =44
+                                    IsSearchable: =false
+                                    ItemDisplayText: =ThisItem.Value
+                                    Items: =Choices('Submission Documents'.new_documentstatus)
+                                    LayoutMinHeight: =44
+                                    SelectMultiple: =false
+                                    Width: =Parent.Width
+                              - cmbDocMandatoryLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Mandatory choice label"
+                                    Height: =20
+                                    LayoutMinHeight: =20
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: ="Mandatory"
+                                    Wrap: =false
+                              - cmbDocMandatory:
+                                  Control: ModernCombobox
+                                  Properties:
+                                    AccessibleLabel: ="Mandatory"
+                                    Appearance: =Appearance.Outline
+                                    Height: =44
+                                    IsSearchable: =false
+                                    ItemDisplayText: =ThisItem.Value
+                                    Items: =Choices('Submission Documents'.new_ismandatory)
+                                    LayoutMinHeight: =44
+                                    SelectMultiple: =false
+                                    Width: =Parent.Width
+                              - lblDocReceivedDate:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Document received date label"
+                                    Height: =20
+                                    LayoutMinHeight: =20
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: ="Received Date"
+                                    Wrap: =false
+                              - dpdDocReceivedDate:
+                                  Control: ModernDatePicker
+                                  Properties:
+                                    AccessibleLabel: ="Document received date"
+                                    Appearance: =Appearance.Outline
+                                    DefaultDate: =If(varDocFormMode="Edit", LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_documentreceiveddate, Today())
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Width: =Parent.Width
+                              - lblDocExpiryDate:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Document expiry date label"
+                                    Height: =20
+                                    LayoutMinHeight: =20
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: ="Expiry Date"
+                                    Wrap: =false
+                              - dpdDocExpiryDate:
+                                  Control: ModernDatePicker
+                                  Properties:
+                                    AccessibleLabel: ="Document expiry date"
+                                    Appearance: =Appearance.Outline
+                                    DefaultDate: =If(varDocFormMode="Edit", LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_documentexpirydate, Blank())
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Width: =Parent.Width
+                              - lblDocReviewer:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Reviewed by label"
+                                    Height: =20
+                                    LayoutMinHeight: =20
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: ="Reviewed By"
+                                    Wrap: =false
+                              - cmbDocReviewer:
+                                  Control: ModernCombobox
+                                  Properties:
+                                    AccessibleLabel: ="Reviewed by"
+                                    Appearance: =Appearance.Outline
+                                    Height: =44
+                                    ItemDisplayText: =ThisItem.new_underwritername
+                                    Items: =Underwriters
+                                    LayoutMinHeight: =44
+                                    SelectMultiple: =false
+                                    Width: =Parent.Width
+                              - conDocFormActions:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =0
+                                    Height: =44
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - btnDocSave:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Save document metadata"
+                                          DisplayMode: =If(IsBlank(txtDocName.Text) || IsBlank(cmbDocType.Selected) || IsBlank(cmbDocStatus.Selected), DisplayMode.Disabled, DisplayMode.Edit)
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =120
+                                          OnSelect: |-
+                                            =If(
+                                              varDocFormMode="New",
+                                              Set(varDocResult, IfError(Patch('Submission Documents', Defaults('Submission Documents'), {
+                                                new_documentname: txtDocName.Text,
+                                                new_documentreference: txtDocReference.Text,
+                                                new_documentdescription: txtDocDescription.Text,
+                                                new_documentreceiveddate: dpdDocReceivedDate.SelectedDate,
+                                                new_documentexpirydate: dpdDocExpiryDate.SelectedDate,
+                                                new_ReviewedBy: cmbDocReviewer.Selected,
+                                                new_Submission: LookUp(Submissions, new_submissionsid = varIUMSSelectedSubmissionId)
+                                              }), Blank())),
+                                              Set(varDocResult, IfError(Patch('Submission Documents',
+                                                LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId),
+                                                {
+                                                  new_documentname: txtDocName.Text,
+                                                  new_documentreference: txtDocReference.Text,
+                                                  new_documentdescription: txtDocDescription.Text,
+                                                  new_documentreceiveddate: dpdDocReceivedDate.SelectedDate,
+                                                  new_documentexpirydate: dpdDocExpiryDate.SelectedDate,
+                                                  new_ReviewedBy: cmbDocReviewer.Selected,
+                                                  new_Submission: LookUp(Submissions, new_submissionsid = varIUMSSelectedSubmissionId)
+                                                }), Blank()))
+                                            );
+                                            If(
+                                              !IsBlank(varDocResult),
+                                              Set(varDocSelectedId, varDocResult.new_submissiondocumentsid);
+                                              Set(varDocFormMode, "View");
+                                              Set(varDocReceipt, "Saved " & varDocResult.new_documentname);
+                                              Refresh('Submission Documents'),
+                                              Set(varDocError, true);
+                                              Set(varDocReceipt, "Save failed")
+                                            )
+                                          Text: ="Save"
+                                          Width: =120
+                                    - btnDocCancel:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Cancel document metadata"
+                                          Appearance: =ButtonAppearance.Secondary
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =120
+                                          OnSelect: |-
+                                            =Set(varDocFormMode, "View");
+                                            Set(varDocReceipt, Blank())
+                                          Text: ="Cancel"
+                                          Width: =120
+                        - conDocReviewForm:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =420
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =8
+                              LayoutMinHeight: =420
+                              LayoutMinWidth: =0
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =16
+                              Visible: =varDocFormMode = "Review" && !IsBlank(varDocSelectedId)
+                              Width: =Parent.Width
+                            Children:
+                              - lblDocReviewStatus:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Review status label"
+                                    Height: =20
+                                    LayoutMinHeight: =20
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: ="Review Status"
+                                    Wrap: =false
+                              - cmbDocReviewStatus:
+                                  Control: ModernCombobox
+                                  Properties:
+                                    AccessibleLabel: ="Review status"
+                                    Appearance: =Appearance.Outline
+                                    Height: =44
+                                    ItemDisplayText: =ThisItem.Value
+                                    Items: =Choices('Submission Documents'.new_documentstatus)
+                                    LayoutMinHeight: =44
+                                    SelectMultiple: =false
+                                    Width: =Parent.Width
+                              - lblDocReviewComments:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Review comments label"
+                                    Height: =20
+                                    LayoutMinHeight: =20
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: ="Review Comments"
+                                    Wrap: =false
+                              - txtDocReviewComments:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: ="Review comments"
+                                    Appearance: =Appearance.Outline
+                                    Default: =LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_reviewcomments
+                                    Height: =88
+                                    LayoutMinHeight: =88
+                                    Type: =TextInputType.Multiline
+                                    Width: =Parent.Width
+                              - lblDocReviewDate:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Review date label"
+                                    Height: =20
+                                    LayoutMinHeight: =20
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: ="Review Date"
+                                    Wrap: =false
+                              - dpdDocReviewDate:
+                                  Control: ModernDatePicker
+                                  Properties:
+                                    AccessibleLabel: ="Review date"
+                                    Appearance: =Appearance.Outline
+                                    DefaultDate: =Coalesce(LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId).new_reviewdate, Today())
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Width: =Parent.Width
+                              - lblDocReviewReviewer:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Review reviewer label"
+                                    Height: =20
+                                    LayoutMinHeight: =20
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Text: ="Reviewed By"
+                                    Wrap: =false
+                              - cmbDocReviewReviewer:
+                                  Control: ModernCombobox
+                                  Properties:
+                                    AccessibleLabel: ="Reviewed by"
+                                    Appearance: =Appearance.Outline
+                                    Height: =44
+                                    ItemDisplayText: =ThisItem.new_underwritername
+                                    Items: =Underwriters
+                                    LayoutMinHeight: =44
+                                    SelectMultiple: =false
+                                    Width: =Parent.Width
+                              - conDocReviewActions:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =0
+                                    Height: =44
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    Width: =Parent.Width
+                                  Children:
+                                    - btnDocReviewSave:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Save document review"
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =120
+                                          OnSelect: |-
+                                            =Set(varDocResult, IfError(Patch('Submission Documents',
+                                              LookUp('Submission Documents', new_submissiondocumentsid = varDocSelectedId),
+                                              {
+                                                new_reviewcomments: txtDocReviewComments.Text,
+                                                new_reviewdate: dpdDocReviewDate.SelectedDate,
+                                                new_ReviewedBy: cmbDocReviewReviewer.Selected
+                                              }), Blank()));
+                                            If(
+                                              !IsBlank(varDocResult),
+                                              Set(varDocFormMode, "View");
+                                              Set(varDocReceipt, "Review saved");
+                                              Refresh('Submission Documents'),
+                                              Set(varDocError, true);
+                                              Set(varDocReceipt, "Review save failed")
+                                            )
+                                          Text: ="Save Review"
+                                          Width: =120
+                                    - btnDocReviewCancel:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Cancel document review"
+                                          Appearance: =ButtonAppearance.Secondary
+                                          Height: =44
+                                          Layout: =ButtonLayout.TextOnly
+                                          LayoutMinHeight: =44
+                                          LayoutMinWidth: =120
+                                          OnSelect: |-
+                                            =Set(varDocFormMode, "View");
+                                            Set(varDocReceipt, Blank())
+                                          Text: ="Cancel"
+                                          Width: =120
+                        - txtDocReceipt:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="Document action result"
+                              Color: =If(varDocReceipt = "Save failed" || varDocReceipt = "Review save failed", RGBA(180,35,24,1), RGBA(31,41,55,1))
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Text: =Coalesce(varDocReceipt, "")
+                              Visible: =!IsBlank(varDocReceipt)

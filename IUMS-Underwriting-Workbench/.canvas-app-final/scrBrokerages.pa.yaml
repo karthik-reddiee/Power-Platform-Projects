@@ -1,0 +1,487 @@
+Screens:
+  scrBrokerages:
+    Properties:
+      Fill: =RGBA(247, 249, 252, 1)
+      OnVisible: |-
+        =Set(varIUMSNavOpen, false);
+        Set(varIUMSActiveDestination, "Brokerages")
+    Children:
+      - conBrgRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(247, 249, 252, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            Width: =Parent.Width
+          Children:
+            - conBrgHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =If(Parent.Width<640,104,72)
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  Width: =Parent.Width
+                Children:
+                  - conBrgHeaderDesktop:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =72
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =8
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =8
+                        Visible: =If(Parent.Width<640,false,true)
+                        Width: =Parent.Width
+                      Children:
+                        - txtBrgBrand:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="IUMS"
+                              AlignInContainer: =AlignInContainer.Center
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =72
+                              Size: =14
+                              Text: ="IUMS"
+                              Width: =140
+                              Wrap: =false
+                        - txtBrgPageTitle:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="Brokerages"
+                              AlignInContainer: =AlignInContainer.Center
+                              Color: =RGBA(31, 41, 55, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =88
+                              Size: =20
+                              Text: ="Brokerages"
+                              Wrap: =false
+                        - txtBrgSearch:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Search Brokerages"
+                              AlignInContainer: =AlignInContainer.Center
+                              Appearance: =Appearance.Outline
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =180
+                              Placeholder: ="Search"
+                              Type: =TextInputType.Search
+                              Width: =260
+                        - icoBrgNotifications:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Notifications"
+                              AlignInContainer: =AlignInContainer.Center
+                              DisplayMode: =DisplayMode.View
+                              Height: =44
+                              Icon: ="Bell"
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              Tooltip: ="Notifications"
+                              Width: =44
+                        - avtBrgProfile:
+                            Control: ModernAvatar
+                            Properties:
+                              AccessibleLabel: ="Profile"
+                              AlignInContainer: =AlignInContainer.Center
+                              Badge: =PresenceBadge.None
+                              DisplayMode: =DisplayMode.View
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              Name: ="IUMS"
+                              Size: =14
+                              Tooltip: ="Profile"
+                              Width: =44
+                  - conBrgHeaderMobile:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =104
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =4
+                        LayoutMinHeight: =104
+                        LayoutMinWidth: =0
+                        PaddingBottom: =4
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        PaddingTop: =4
+                        Visible: =If(Parent.Width<640,true,false)
+                        Width: =Parent.Width
+                      Children:
+                        - conBrgMobileTop:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =44
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =4
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              Width: =Parent.Width
+                            Children:
+                              - txtBrgBrandMobile:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="IUMS"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =72
+                                    Size: =14
+                                    Text: ="IUMS"
+                                    Width: =72
+                                    Wrap: =false
+                              - icoBrgMenu:
+                                  Control: ModernIcon
+                                  Properties:
+                                    AccessibleLabel: ="Open navigation"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Height: =44
+                                    Icon: ="GlobalNavButton"
+                                    IconColor: =RGBA(31, 41, 55, 1)
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =44
+                                    OnSelect: =Set(varIUMSNavOpen, !varIUMSNavOpen)
+                                    Tooltip: ="Navigation"
+                                    Width: =44
+                              - txtBrgPageTitleMobile:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Brokerages"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =40
+                                    Size: =20
+                                    Text: ="Brokerages"
+                                    Wrap: =false
+                              - icoBrgNotificationsMobile:
+                                  Control: ModernIcon
+                                  Properties:
+                                    AccessibleLabel: ="Notifications"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    DisplayMode: =DisplayMode.View
+                                    Height: =44
+                                    Icon: ="Bell"
+                                    IconColor: =RGBA(31, 41, 55, 1)
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =44
+                                    Tooltip: ="Notifications"
+                                    Width: =44
+                              - avtBrgProfileMobile:
+                                  Control: ModernAvatar
+                                  Properties:
+                                    AccessibleLabel: ="Profile"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Badge: =PresenceBadge.None
+                                    DisplayMode: =DisplayMode.View
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =44
+                                    Name: ="IUMS"
+                                    Size: =14
+                                    Tooltip: ="Profile"
+                                    Width: =44
+                        - txtBrgSearchMobile:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Search Brokerages"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =Appearance.Outline
+                              Color: =RGBA(31, 41, 55, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              Placeholder: ="Search"
+                              Type: =TextInputType.Search
+                              Width: =Parent.Width
+            - conBrgBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(247, 249, 252, 1)
+                  FillPortions: =0
+                  Height: =If(Parent.Width<640,944,Max(Parent.Height-72,568))
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =If(Parent.Width<640,LayoutDirection.Vertical,LayoutDirection.Horizontal)
+                  LayoutMinHeight: =568
+                  LayoutMinWidth: =0
+                  Width: =Parent.Width
+                Children:
+                  - conBrgSidebar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =If(Parent.Width<640,568,Parent.Height)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        LayoutMinHeight: =568
+                        LayoutMinWidth: =0
+                        PaddingBottom: =16
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =16
+                        Visible: =If(Parent.Width<640,varIUMSNavOpen,true)
+                        Width: =If(Parent.Width<640,Parent.Width,220)
+                      Children:
+                        - btnBrgNavDashboard:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Dashboard"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Dashboard",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Dashboard");
+                                Navigate(Screen1)
+                              Size: =14
+                              Text: ="Dashboard"
+                              Tooltip: ="Dashboard"
+                        - btnBrgNavSubmissions:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Submissions"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Submissions",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Submissions");
+                                Navigate(scrSubmissions)
+                              Size: =14
+                              Text: ="Submissions"
+                              Tooltip: ="Submissions"
+                        - btnBrgNavBrokers:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Brokers"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Brokers",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Brokers");
+                                Navigate(scrBrokers)
+                              Size: =14
+                              Text: ="Brokers"
+                              Tooltip: ="Brokers"
+                        - btnBrgNavBrokerages:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Brokerages"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Brokerages",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Brokerages");
+                                Navigate(scrBrokerages)
+                              Size: =14
+                              Text: ="Brokerages"
+                              Tooltip: ="Brokerages"
+                        - btnBrgNavInsuredAccounts:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Insured Accounts"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Insured Accounts",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Insured Accounts");
+                                Navigate(scrInsuredAccounts)
+                              Size: =14
+                              Text: ="Insured Accounts"
+                              Tooltip: ="Insured Accounts"
+                        - btnBrgNavRiskLocations:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Risk Locations"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Risk Locations",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Risk Locations");
+                                Navigate(scrRiskLocations)
+                              Size: =14
+                              Text: ="Risk Locations"
+                              Tooltip: ="Risk Locations"
+                        - btnBrgNavDocuments:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Documents"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Documents",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Documents");
+                                Navigate(scrDocuments)
+                              Size: =14
+                              Text: ="Documents"
+                              Tooltip: ="Documents"
+                        - btnBrgNavUnderwritingReviews:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Underwriting Reviews"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Underwriting Reviews",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Underwriting Reviews");
+                                Navigate(scrUnderwritingReviews)
+                              Size: =14
+                              Text: ="Underwriting Reviews"
+                              Tooltip: ="Underwriting Reviews"
+                        - btnBrgNavAIRiskAssessments:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="AI Risk Assessments"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="AI Risk Assessments",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "AI Risk Assessments");
+                                Navigate(scrAIRiskAssessments)
+                              Size: =14
+                              Text: ="AI Risk Assessments"
+                              Tooltip: ="AI Risk Assessments"
+                        - btnBrgNavActivities:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Activities"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Activities",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Activities");
+                                Navigate(scrActivities)
+                              Size: =14
+                              Text: ="Activities"
+                              Tooltip: ="Activities"
+                        - btnBrgNavCoverages:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Coverages"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination="Coverages",ButtonAppearance.Primary,ButtonAppearance.Subtle)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Coverages");
+                                Navigate(scrCoverages)
+                              Size: =14
+                              Text: ="Coverages"
+                              Tooltip: ="Coverages"
+                  - conBrgMain:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(247, 249, 252, 1)
+                        FillPortions: =0
+                        Height: =If(Parent.Width<640,376,Parent.Height)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutMinHeight: =376
+                        LayoutMinWidth: =0
+                        PaddingBottom: =24
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                        PaddingTop: =24
+                        Width: =If(Parent.Width<640,Parent.Width,Parent.Width-220)

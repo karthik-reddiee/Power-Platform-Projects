@@ -1,0 +1,1169 @@
+Screens:
+  Screen1:
+    Properties:
+      Fill: =RGBA(247, 249, 252, 1)
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |-
+        =Set(varIUMSActiveDestination, "Dashboard");
+        Set(varIUMSNavOpen, false);
+        Set(varDshLoading, true);
+        Set(varDshError, false);
+        ClearCollect(colDshRecentSubmissions, FirstN(SortByColumns(Submissions, "new_submissionreceiveddate", SortOrder.Descending),10));
+        ClearCollect(colDshRecentActivities, FirstN(SortByColumns('Submission Activities', "new_activitydate", SortOrder.Descending),10));
+        Set(varDshError, !IsEmpty(Errors(Submissions)) || !IsEmpty(Errors('Submission Activities')));
+        Set(varDshLoading, false)
+    Children:
+      - conDshRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(247, 249, 252, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            Width: =Parent.Width
+          Children:
+            - conDshHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =128
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  Width: =Parent.Width
+                Children:
+                  - conDshHeaderTop:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =72
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =16
+                        LayoutMinHeight: =72
+                        LayoutMinWidth: =0
+                        Width: =Parent.Width
+                      Children:
+                        - icoDshMenu:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Toggle navigation menu"
+                              Height: =44
+                              Icon: ="Navigation"
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              OnSelect: =Set(varIUMSNavOpen, !varIUMSNavOpen)
+                              Tooltip: ="Navigation menu"
+                              Visible: =Parent.Width < 640
+                              Width: =44
+                        - txtDshBrand:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="IUMS"
+                              Color: =RGBA(47, 84, 150, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =180
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              Size: =20
+                              Text: ="IUMS"
+                              Visible: =Parent.Width >= 640
+                              Width: =180
+                              Wrap: =false
+                        - txtDshPageTitle:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="Dashboard"
+                              Color: =RGBA(31, 41, 55, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =120
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              Size: =20
+                              Text: ="Dashboard"
+                              Wrap: =false
+                        - icoDshNotifications:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Notifications"
+                              Height: =44
+                              Icon: ="Bell"
+                              IconColor: =RGBA(31, 41, 55, 1)
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              Tooltip: ="Notifications"
+                              Width: =44
+                        - avtDshProfile:
+                            Control: ModernAvatar
+                            Properties:
+                              AccessibleLabel: ="Current user profile"
+                              Badge: =PresenceBadge.None
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =44
+                              Tooltip: ="Profile"
+                              Width: =44
+                  - conDshHeaderTools:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =56
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutMinHeight: =56
+                        LayoutMinWidth: =0
+                        Width: =Parent.Width
+                      Children:
+                        - txtDshSearch:
+                            Control: ModernTextInput
+                            Properties:
+                              AccessibleLabel: ="Search IUMS"
+                              Appearance: =Appearance.Outline
+                              BasePaletteColor: =RGBA(47, 84, 150, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                              Placeholder: ="Search IUMS"
+                              Type: =TextInputType.Search
+            - conDshBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(247, 249, 252, 1)
+                  FillPortions: =0
+                  Height: =If(Parent.Width < 640, If(varIUMSNavOpen, 1020, 400), Max(620, Parent.Height - 128))
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =If(Parent.Width < 640, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                  LayoutMinHeight: =400
+                  LayoutMinWidth: =0
+                  Width: =Parent.Width
+                Children:
+                  - conDshSidebar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        Height: =If(Parent.Width < 640, 620, Parent.Height)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =4
+                        LayoutMinHeight: =620
+                        LayoutMinWidth: =0
+                        PaddingBottom: =16
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =16
+                        Visible: =Or(Parent.Width >= 640, varIUMSNavOpen)
+                        Width: =If(Parent.Width < 640, Parent.Width, 240)
+                      Children:
+                        - txtDshSidebarTitle:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: ="IUMS navigation"
+                              Color: =RGBA(107, 114, 128, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              LayoutMinWidth: =208
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              Size: =12
+                              Text: ="Navigation"
+                              Width: =208
+                              Wrap: =false
+                        - btnDshNavDashboard:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Dashboard"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination = "Dashboard", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Normal
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =208
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Dashboard");
+                                Navigate(Screen1)
+                              Size: =14
+                              Text: ="Dashboard"
+                              Tooltip: ="Dashboard"
+                              Width: =208
+                        - btnDshNavSubmissions:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Submissions"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination = "Submissions", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =208
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Submissions");
+                                Navigate(scrSubmissions)
+                              Size: =14
+                              Text: ="Submissions"
+                              Tooltip: ="Submissions"
+                              Width: =208
+                        - btnDshNavBrokers:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Brokers"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination = "Brokers", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =208
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Brokers");
+                                Navigate(scrBrokers)
+                              Size: =14
+                              Text: ="Brokers"
+                              Tooltip: ="Brokers"
+                              Width: =208
+                        - btnDshNavBrokerages:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Brokerages"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination = "Brokerages", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =208
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Brokerages");
+                                Navigate(scrBrokerages)
+                              Size: =14
+                              Text: ="Brokerages"
+                              Tooltip: ="Brokerages"
+                              Width: =208
+                        - btnDshNavInsuredAccounts:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Insured Accounts"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination = "Insured Accounts", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =208
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Insured Accounts");
+                                Navigate(scrInsuredAccounts)
+                              Size: =14
+                              Text: ="Insured Accounts"
+                              Tooltip: ="Insured Accounts"
+                              Width: =208
+                        - btnDshNavRiskLocations:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Risk Locations"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination = "Risk Locations", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =208
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Risk Locations");
+                                Navigate(scrRiskLocations)
+                              Size: =14
+                              Text: ="Risk Locations"
+                              Tooltip: ="Risk Locations"
+                              Width: =208
+                        - btnDshNavDocuments:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Documents"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination = "Documents", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =208
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Documents");
+                                Navigate(scrDocuments)
+                              Size: =14
+                              Text: ="Documents"
+                              Tooltip: ="Documents"
+                              Width: =208
+                        - btnDshNavUnderwritingReviews:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Underwriting Reviews"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination = "Underwriting Reviews", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =208
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Underwriting Reviews");
+                                Navigate(scrUnderwritingReviews)
+                              Size: =14
+                              Text: ="Underwriting Reviews"
+                              Tooltip: ="Underwriting Reviews"
+                              Width: =208
+                        - btnDshNavAIRiskAssessments:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="AI Risk Assessments"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination = "AI Risk Assessments", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =208
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "AI Risk Assessments");
+                                Navigate(scrAIRiskAssessments)
+                              Size: =14
+                              Text: ="AI Risk Assessments"
+                              Tooltip: ="AI Risk Assessments"
+                              Width: =208
+                        - btnDshNavActivities:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Activities"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination = "Activities", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =208
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Activities");
+                                Navigate(scrActivities)
+                              Size: =14
+                              Text: ="Activities"
+                              Tooltip: ="Activities"
+                              Width: =208
+                        - btnDshNavCoverages:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Coverages"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =If(varIUMSActiveDestination = "Coverages", ButtonAppearance.Primary, ButtonAppearance.Subtle)
+                              Height: =44
+                              Layout: =ButtonLayout.TextOnly
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =208
+                              OnSelect: |-
+                                =Set(varIUMSActiveDestination, "Coverages");
+                                Navigate(scrCoverages)
+                              Size: =14
+                              Text: ="Coverages"
+                              Tooltip: ="Coverages"
+                              Width: =208
+                  - conDshMain:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(247, 249, 252, 1)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutMinHeight: =400
+                        LayoutMinWidth: =0
+                        PaddingBottom: =24
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                        PaddingTop: =24
+                      Children:
+                        - conDshToolbar:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(247, 249, 252, 1)
+                              FillPortions: =0
+                              Height: =44
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =12
+                              LayoutMinHeight: =44
+                              LayoutMinWidth: =0
+                            Children:
+                              - txtDshOverviewTitle:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Dashboard overview"
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =120
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    Size: =16
+                                    Text: ="Dashboard overview"
+                                    Wrap: =false
+                              - btnDshRefresh:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Refresh dashboard"
+                                    Appearance: =ButtonAppearance.Secondary
+                                    BasePaletteColor: =RGBA(47, 84, 150, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    Layout: =ButtonLayout.TextOnly
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =150
+                                    OnSelect: |-
+                                      =Set(varDshLoading, true);
+                                      Set(varDshError, false);
+                                      ClearCollect(colDshRecentSubmissions, FirstN(SortByColumns(Submissions, "new_submissionreceiveddate", SortOrder.Descending),10));
+                                      ClearCollect(colDshRecentActivities, FirstN(SortByColumns('Submission Activities', "new_activitydate", SortOrder.Descending),10));
+                                      Set(varDshError, !IsEmpty(Errors(Submissions)) || !IsEmpty(Errors('Submission Activities')));
+                                      Set(varDshLoading, false)
+                                    Size: =14
+                                    Text: ="Refresh dashboard"
+                                    Tooltip: ="Refresh dashboard"
+                                    Width: =150
+                        - conDshLoading:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =64
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutMinHeight: =64
+                              LayoutMinWidth: =0
+                              Visible: =varDshLoading
+                            Children:
+                              - txtDshLoading:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Loading dashboard"
+                                    Align: =Align.Center
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =RGBA(107, 114, 128, 1)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    PaddingLeft: =8
+                                    PaddingRight: =8
+                                    Size: =14
+                                    Text: ="Loading dashboard data"
+                                    Wrap: =false
+                        - conDshError:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =64
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutMinHeight: =64
+                              LayoutMinWidth: =0
+                              Visible: =varDshError && !varDshLoading
+                            Children:
+                              - txtDshError:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Dashboard data error"
+                                    Align: =Align.Center
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =RGBA(180, 35, 24, 1)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    LayoutMinWidth: =0
+                                    PaddingLeft: =8
+                                    PaddingRight: =8
+                                    Size: =14
+                                    Text: ="Unable to refresh dashboard data. Try Refresh again."
+                        - conDshKpis:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              Height: =If(Parent.Width < 700, 592, 192)
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =8
+                              LayoutMinHeight: =192
+                              LayoutMinWidth: =0
+                            Children:
+                              - conDshKpiRowOne:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    Height: =If(Parent.Width < 700, 292, 92)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =If(Parent.Width < 700, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =92
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - conDshKpiTotal:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderColor: =RGBA(226, 232, 240, 1)
+                                          BorderThickness: =1
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          FillPortions: =If(Parent.Width < 700, 0, 1)
+                                          Height: =92
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutMinHeight: =92
+                                          LayoutMinWidth: =120
+                                          PaddingBottom: =12
+                                          PaddingLeft: =12
+                                          PaddingRight: =12
+                                          PaddingTop: =12
+                                        Children:
+                                          - txtDshTotalValue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Total submissions"
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                LayoutMinWidth: =96
+                                                Size: =24
+                                                Text: =Text(CountIf(Submissions, true),"0")
+                                                Wrap: =false
+                                          - txtDshTotalLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Total submissions label"
+                                                Color: =RGBA(107, 114, 128, 1)
+                                                Font: =Font.'Segoe UI'
+                                                Height: =24
+                                                LayoutMinHeight: =24
+                                                LayoutMinWidth: =96
+                                                Size: =12
+                                                Text: ="Total"
+                                                Wrap: =false
+                                    - conDshKpiDraft:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderColor: =RGBA(226, 232, 240, 1)
+                                          BorderThickness: =1
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          FillPortions: =If(Parent.Width < 700, 0, 1)
+                                          Height: =92
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutMinHeight: =92
+                                          LayoutMinWidth: =120
+                                          PaddingBottom: =12
+                                          PaddingLeft: =12
+                                          PaddingRight: =12
+                                          PaddingTop: =12
+                                        Children:
+                                          - txtDshDraftValue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Draft submissions"
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Size: =24
+                                                Text: =Text(CountRows(Filter(Submissions, new_submissionstatus = 'Submission Status Choices'.Draft)),"0")
+                                                Wrap: =false
+                                          - txtDshDraftLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Draft label"
+                                                Color: =RGBA(107, 114, 128, 1)
+                                                Font: =Font.'Segoe UI'
+                                                Height: =24
+                                                LayoutMinHeight: =24
+                                                Size: =12
+                                                Text: ="Draft"
+                                                Wrap: =false
+                                    - conDshKpiUnderReview:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderColor: =RGBA(226, 232, 240, 1)
+                                          BorderThickness: =1
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          FillPortions: =If(Parent.Width < 700, 0, 1)
+                                          Height: =92
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutMinHeight: =92
+                                          LayoutMinWidth: =120
+                                          PaddingBottom: =12
+                                          PaddingLeft: =12
+                                          PaddingRight: =12
+                                          PaddingTop: =12
+                                        Children:
+                                          - txtDshUnderReviewValue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Under Review submissions"
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Size: =24
+                                                Text: =Text(CountRows(Filter(Submissions, new_submissionstatus = 'Submission Status Choices'.'Under Review')),"0")
+                                                Wrap: =false
+                                          - txtDshUnderReviewLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Under Review label"
+                                                Color: =RGBA(107, 114, 128, 1)
+                                                Font: =Font.'Segoe UI'
+                                                Height: =24
+                                                LayoutMinHeight: =24
+                                                Size: =12
+                                                Text: ="Under Review"
+                                                Wrap: =false
+                              - conDshKpiRowTwo:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    FillPortions: =0
+                                    Height: =If(Parent.Width < 700, 292, 92)
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =If(Parent.Width < 700, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =92
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - conDshKpiInformation:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderColor: =RGBA(226, 232, 240, 1)
+                                          BorderThickness: =1
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          FillPortions: =If(Parent.Width < 700, 0, 1)
+                                          Height: =92
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutMinHeight: =92
+                                          LayoutMinWidth: =120
+                                          PaddingBottom: =12
+                                          PaddingLeft: =12
+                                          PaddingRight: =12
+                                          PaddingTop: =12
+                                        Children:
+                                          - txtDshInformationValue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Information Required submissions"
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Size: =24
+                                                Text: =Text(CountRows(Filter(Submissions, new_submissionstatus = 'Submission Status Choices'.'Information Required')),"0")
+                                                Wrap: =false
+                                          - txtDshInformationLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Information Required label"
+                                                Color: =RGBA(107, 114, 128, 1)
+                                                Font: =Font.'Segoe UI'
+                                                Height: =24
+                                                LayoutMinHeight: =24
+                                                Size: =12
+                                                Text: ="Information Required"
+                                                Wrap: =false
+                                    - conDshKpiQuoted:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderColor: =RGBA(226, 232, 240, 1)
+                                          BorderThickness: =1
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          FillPortions: =If(Parent.Width < 700, 0, 1)
+                                          Height: =92
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutMinHeight: =92
+                                          LayoutMinWidth: =120
+                                          PaddingBottom: =12
+                                          PaddingLeft: =12
+                                          PaddingRight: =12
+                                          PaddingTop: =12
+                                        Children:
+                                          - txtDshQuotedValue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Quoted submissions"
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Size: =24
+                                                Text: =Text(CountRows(Filter(Submissions, new_submissionstatus = 'Submission Status Choices'.Quoted)),"0")
+                                                Wrap: =false
+                                          - txtDshQuotedLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Quoted label"
+                                                Color: =RGBA(107, 114, 128, 1)
+                                                Font: =Font.'Segoe UI'
+                                                Height: =24
+                                                LayoutMinHeight: =24
+                                                Size: =12
+                                                Text: ="Quoted"
+                                                Wrap: =false
+                                    - conDshKpiBound:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderColor: =RGBA(226, 232, 240, 1)
+                                          BorderThickness: =1
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          FillPortions: =If(Parent.Width < 700, 0, 1)
+                                          Height: =92
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutMinHeight: =92
+                                          LayoutMinWidth: =120
+                                          PaddingBottom: =12
+                                          PaddingLeft: =12
+                                          PaddingRight: =12
+                                          PaddingTop: =12
+                                        Children:
+                                          - txtDshBoundValue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Bound submissions"
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Size: =24
+                                                Text: =Text(CountRows(Filter(Submissions, new_submissionstatus = 'Submission Status Choices'.Bound)),"0")
+                                                Wrap: =false
+                                          - txtDshBoundLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Bound label"
+                                                Color: =RGBA(107, 114, 128, 1)
+                                                Font: =Font.'Segoe UI'
+                                                Height: =24
+                                                LayoutMinHeight: =24
+                                                Size: =12
+                                                Text: ="Bound"
+                                                Wrap: =false
+                        - conDshStatusOverview:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              BorderColor: =RGBA(226, 232, 240, 1)
+                              BorderThickness: =1
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =300
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              LayoutMinHeight: =300
+                              LayoutMinWidth: =0
+                              PaddingBottom: =16
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =16
+                            Children:
+                              - txtDshStatusTitle:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Submission status overview"
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Size: =16
+                                    Text: ="Status overview"
+                                    Wrap: =false
+                              - txtDshStatusDraft:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Draft status count"
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Size: =14
+                                    Text: |-
+                                      ="Draft: " & Text(CountRows(Filter(Submissions, new_submissionstatus = 'Submission Status Choices'.Draft)),"0")
+                                    Wrap: =false
+                              - txtDshStatusUnderReview:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Under Review status count"
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Size: =14
+                                    Text: |-
+                                      ="Under Review: " & Text(CountRows(Filter(Submissions, new_submissionstatus = 'Submission Status Choices'.'Under Review')),"0")
+                                    Wrap: =false
+                              - txtDshStatusInformation:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Information Required status count"
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Size: =14
+                                    Text: |-
+                                      ="Information Required: " & Text(CountRows(Filter(Submissions, new_submissionstatus = 'Submission Status Choices'.'Information Required')),"0")
+                                    Wrap: =false
+                              - txtDshStatusQuoted:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Quoted status count"
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Size: =14
+                                    Text: |-
+                                      ="Quoted: " & Text(CountRows(Filter(Submissions, new_submissionstatus = 'Submission Status Choices'.Quoted)),"0")
+                                    Wrap: =false
+                              - txtDshStatusBound:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Bound status count"
+                                    Color: =RGBA(31, 41, 55, 1)
+                                    Height: =44
+                                    LayoutMinHeight: =44
+                                    Size: =14
+                                    Text: |-
+                                      ="Bound: " & Text(CountRows(Filter(Submissions, new_submissionstatus = 'Submission Status Choices'.Bound)),"0")
+                                    Wrap: =false
+                        - conDshRecentRegion:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              Height: =If(Parent.Width < 900, 732, 360)
+                              LayoutDirection: =If(Parent.Width < 900, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                              LayoutGap: =12
+                              LayoutMinHeight: =360
+                              LayoutMinWidth: =0
+                            Children:
+                              - conDshRecentSubmissionsPanel:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =RGBA(226, 232, 240, 1)
+                                    BorderThickness: =1
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =If(Parent.Width < 900, 0, 1)
+                                    Height: =360
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =4
+                                    LayoutMinHeight: =360
+                                    LayoutMinWidth: =320
+                                    PaddingBottom: =8
+                                    PaddingLeft: =8
+                                    PaddingRight: =8
+                                    PaddingTop: =8
+                                  Children:
+                                    - txtDshRecentSubmissionsTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Recent submissions"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Size: =16
+                                          Text: ="Recent submissions"
+                                          Wrap: =false
+                                    - galDshRecentSubmissions:
+                                        Control: Gallery
+                                        Variant: Vertical
+                                        Properties:
+                                          AccessibleLabel: ="Recent submissions"
+                                          BorderColor: =RGBA(226, 232, 240, 1)
+                                          BorderThickness: =1
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          FillPortions: =0
+                                          Height: =300
+                                          Items: =colDshRecentSubmissions
+                                          LayoutMinHeight: =300
+                                          Selectable: =false
+                                          TemplatePadding: =6
+                                          TemplateSize: =152
+                                          Visible: =!varDshLoading && !varDshError
+                                        Children:
+                                          - txtDshSubReference:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Submission reference"
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =24
+                                                Size: =14
+                                                Text: =Coalesce(ThisItem.new_submissionreference,"—")
+                                                Wrap: =false
+                                                X: =12
+                                                Y: =8
+                                          - txtDshSubName:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Submission name"
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Height: =24
+                                                Size: =14
+                                                Text: =Coalesce(ThisItem.new_submissionname,"—")
+                                                Width: =290
+                                                X: =12
+                                                Y: =32
+                                          - txtDshSubStatus:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Submission status"
+                                                Color: =RGBA(47, 84, 150, 1)
+                                                Height: =24
+                                                Size: =12
+                                                Text: =Coalesce(Text(ThisItem.new_submissionstatus),"—")
+                                                Width: =145
+                                                Wrap: =false
+                                                X: =162
+                                                Y: =8
+                                          - txtDshSubInsured:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Insured account"
+                                                Color: =RGBA(107, 114, 128, 1)
+                                                Height: =24
+                                                Size: =12
+                                                Text: |-
+                                                  ="Insured: " & Coalesce(ThisItem.new_InsuredAccount.new_accountname,"—")
+                                                Width: =290
+                                                Wrap: =false
+                                                X: =12
+                                                Y: =56
+                                          - txtDshSubLine:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Line of business"
+                                                Color: =RGBA(107, 114, 128, 1)
+                                                Height: =24
+                                                Size: =12
+                                                Text: |-
+                                                  ="Line: " & Coalesce(Text(ThisItem.new_lineofbusiness),"—")
+                                                Width: =290
+                                                Wrap: =false
+                                                X: =12
+                                                Y: =80
+                                          - txtDshSubUnderwriter:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Assigned underwriter"
+                                                Color: =RGBA(107, 114, 128, 1)
+                                                Height: =24
+                                                Size: =12
+                                                Text: ="Underwriter"
+                                                Width: =0
+                                                Wrap: =false
+                                                X: =12
+                                                Y: =104
+                                          - txtDshSubDate:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Submission received date"
+                                                Color: =RGBA(107, 114, 128, 1)
+                                                Height: =24
+                                                Size: =12
+                                                Text: =Coalesce(Text(ThisItem.new_submissionreceiveddate, "mmm d, yyyy"),"—")
+                                                Width: =120
+                                                Wrap: =false
+                                                X: =162
+                                                Y: =104
+                                          - txtDshSubPremium:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Estimated annual premium"
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                Height: =24
+                                                Size: =12
+                                                Text: =If(IsBlank(ThisItem.new_estimatedannualpremium),"—",Text(ThisItem.new_estimatedannualpremium,"$#,##0"))
+                                                Width: =290
+                                                Wrap: =false
+                                                X: =12
+                                                Y: =128
+                                    - conDshRecentSubmissionsEmpty:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          FillPortions: =0
+                                          Height: =300
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutMinHeight: =300
+                                          LayoutMinWidth: =320
+                                          Visible: =!varDshLoading && !varDshError && CountRows(colDshRecentSubmissions)=0
+                                        Children:
+                                          - txtDshRecentSubmissionsEmpty:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="No recent submissions"
+                                                Align: =Align.Center
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =RGBA(107, 114, 128, 1)
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =0
+                                                Size: =14
+                                                Text: ="No submissions found"
+                                                Wrap: =false
+                              - conDshRecentActivitiesPanel:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =RGBA(226, 232, 240, 1)
+                                    BorderThickness: =1
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =If(Parent.Width < 900, 0, 1)
+                                    Height: =360
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =4
+                                    LayoutMinHeight: =360
+                                    LayoutMinWidth: =320
+                                    PaddingBottom: =8
+                                    PaddingLeft: =8
+                                    PaddingRight: =8
+                                    PaddingTop: =8
+                                  Children:
+                                    - txtDshRecentActivitiesTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: ="Recent activities"
+                                          Color: =RGBA(31, 41, 55, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Size: =16
+                                          Text: ="Recent activities"
+                                          Wrap: =false
+                                    - galDshRecentActivities:
+                                        Control: Gallery
+                                        Variant: Vertical
+                                        Properties:
+                                          AccessibleLabel: ="Recent submission activities"
+                                          BorderColor: =RGBA(226, 232, 240, 1)
+                                          BorderThickness: =1
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          FillPortions: =0
+                                          Height: =300
+                                          Items: =colDshRecentActivities
+                                          LayoutMinHeight: =300
+                                          Selectable: =false
+                                          TemplatePadding: =6
+                                          TemplateSize: =124
+                                          Visible: =!varDshLoading && !varDshError
+                                        Children:
+                                          - txtDshActName:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Activity name"
+                                                Color: =RGBA(31, 41, 55, 1)
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =24
+                                                Size: =14
+                                                Text: =Coalesce(ThisItem.new_activityname,"—")
+                                                Width: =290
+                                                Wrap: =false
+                                                X: =12
+                                                Y: =8
+                                          - txtDshActType:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Activity type"
+                                                Color: =RGBA(107, 114, 128, 1)
+                                                Height: =24
+                                                Size: =12
+                                                Text: |-
+                                                  ="Type: " & Coalesce(Text(ThisItem.new_activitytype),"—")
+                                                Width: =145
+                                                Wrap: =false
+                                                X: =12
+                                                Y: =32
+                                          - txtDshActStatus:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Activity status"
+                                                Color: =RGBA(47, 84, 150, 1)
+                                                Height: =24
+                                                Size: =12
+                                                Text: |-
+                                                  ="Status: " & Coalesce(Text(ThisItem.new_activitystatus),"—")
+                                                Width: =145
+                                                Wrap: =false
+                                                X: =157
+                                                Y: =32
+                                          - txtDshActDate:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Activity date"
+                                                Color: =RGBA(107, 114, 128, 1)
+                                                Height: =24
+                                                Size: =12
+                                                Text: =Coalesce(Text(ThisItem.new_activitydate, "mmm d, yyyy"),"—")
+                                                Width: =290
+                                                Wrap: =false
+                                                X: =12
+                                                Y: =56
+                                          - txtDshActSubmission:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Related submission"
+                                                Color: =RGBA(107, 114, 128, 1)
+                                                Size: =12
+                                                Text: |-
+                                                  ="Submission: " & Coalesce(ThisItem.new_Submission.new_submissionreference,"—")
+                                                Width: =290
+                                                X: =12
+                                                Y: =80
+                                    - conDshRecentActivitiesEmpty:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          FillPortions: =0
+                                          Height: =300
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutMinHeight: =300
+                                          LayoutMinWidth: =320
+                                          Visible: =!varDshLoading && !varDshError && CountRows(colDshRecentActivities)=0
+                                        Children:
+                                          - txtDshRecentActivitiesEmpty:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="No recent activities"
+                                                Align: =Align.Center
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =RGBA(107, 114, 128, 1)
+                                                Height: =44
+                                                LayoutMinHeight: =44
+                                                LayoutMinWidth: =0
+                                                Size: =14
+                                                Text: ="No activities found"
+                                                Wrap: =false

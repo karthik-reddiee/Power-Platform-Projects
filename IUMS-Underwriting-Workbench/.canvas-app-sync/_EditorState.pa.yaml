@@ -1,0 +1,13 @@
+EditorState:
+  ScreensOrder:
+    - Screen1
+    - scrSubmissions
+    - scrBrokers
+    - scrBrokerages
+    - scrInsuredAccounts
+    - scrRiskLocations
+    - scrDocuments
+    - scrUnderwritingReviews
+    - scrAIRiskAssessments
+    - scrActivities
+    - scrCoverages
